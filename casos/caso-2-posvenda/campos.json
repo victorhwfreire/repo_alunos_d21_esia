@@ -1,0 +1,24 @@
+{
+  "intencao": {
+    "valores": [
+      "troca",
+      "devolucao",
+      "atraso",
+      "rastreio",
+      "cancelamento",
+      "duvida_produto",
+      "outro"
+    ]
+  },
+  "pedido": {
+    "tipo": "texto",
+    "padrao": "^MD-\\d{5}$",
+    "nulo": true
+  },
+  "precisa_humano": {
+    "valores": [
+      true,
+      false
+    ]
+  }
+}

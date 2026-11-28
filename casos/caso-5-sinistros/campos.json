@@ -1,0 +1,25 @@
+{
+  "tipo": {
+    "valores": [
+      "colisao",
+      "roubo",
+      "furto",
+      "vidros",
+      "alagamento",
+      "incendio",
+      "outro"
+    ]
+  },
+  "terceiros": {
+    "valores": [
+      true,
+      false
+    ]
+  },
+  "feridos": {
+    "valores": [
+      true,
+      false
+    ]
+  }
+}

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Estudo dirigido · Aula 1</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&display=swap"><style>
+.diagrama{margin:24px 0;max-width:1120px;width:100%;position:relative}
+.diagrama .trilha{display:flex;align-items:stretch;gap:22px}
+.diagrama .no{min-width:0;border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--panel);display:flex;flex-direction:column;justify-content:center;gap:12px;position:relative;z-index:1}
+.diagrama .no strong{font-size:23px;line-height:1.22;font-weight:700}
+.diagrama .no span{font-size:22px;line-height:1.4;overflow-wrap:anywhere}
+.diagrama .trilha .no{flex:1}
+.diagrama .trilha .no:not(:last-child)::after{content:'→';position:absolute;right:-23px;top:42%;font-size:27px;color:var(--accent-soft)}
+.diagrama .no:last-child{border:2px solid var(--accent-soft);background:var(--panel-2)}
+.slide.mecanismo .diagrama .trilha .no{min-height:155px}
+.slide.caso .diagrama .trilha .no{min-height:245px;justify-content:flex-start}
+.slide.limite .diagrama .trilha .no{min-height:175px;justify-content:flex-start}
+.slide.limite .diagrama{margin:18px 0}
+.slide:not(.conceitual) .diagrama .no{min-height:110px}
+.forma-mapa .trilha{gap:13px}.forma-mapa .trilha .no{padding:15px 11px;justify-content:flex-start;gap:12px}
+.forma-mapa .trilha .no:not(:last-child)::after{right:-15px;font-size:23px}
+.forma-mapa .no strong{font-size:19px}.forma-mapa .no span{font-size:18px;line-height:1.35}
+.mapa-num{font-size:17px;color:var(--accent-soft);letter-spacing:.06em}
+.chegada{margin:2px 0 10px;padding:15px 20px;border-left:4px solid var(--accent-soft);background:var(--panel-2);font-size:24px;line-height:1.35;max-width:1120px}
+.retorno{height:62px;position:relative;text-align:center}.retorno svg{width:100%;height:32px;display:block}.retorno path{fill:none;stroke:var(--accent-soft);stroke-width:2}.retorno span{font-size:18px;line-height:1.3;color:var(--muted)}
+.rede{display:grid;grid-template-columns:43% 14% 43%;grid-template-rows:1fr 1fr;gap:22px 0;position:relative;min-height:270px}
+.arestas{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.arestas path{fill:none;stroke:var(--accent-soft);stroke-width:2;vector-effect:non-scaling-stroke}
+.seta-rede{position:absolute;transform:translate(-50%,-52%);font-size:25px;font-weight:400;color:var(--accent-soft);line-height:1}
+.rede .no{padding:17px 20px;min-height:0!important}.rede .no span{font-size:21px;line-height:1.35}
+.forma-convergencia .no-0{grid-area:1/1}.forma-convergencia .no-1{grid-area:2/1}.forma-convergencia .no-2{grid-area:1/3/3/4;align-self:center;min-height:160px!important}
+.forma-ramificacao .no-0{grid-area:1/1/3/2;align-self:center;min-height:160px!important}.forma-ramificacao .no-1{grid-area:1/3}.forma-ramificacao .no-2{grid-area:2/3}
+.forma-leque .rede{grid-template-rows:1fr 1fr 1fr;gap:15px 0;min-height:300px}.forma-leque .no-0{grid-area:1/1/4/2;align-self:center;min-height:160px!important}.forma-leque .no-1{grid-area:1/3}.forma-leque .no-2{grid-area:2/3}.forma-leque .no-3{grid-area:3/3}.forma-leque .no:not(:first-of-type){padding:12px 18px;gap:6px}.forma-leque .no span{font-size:20px}.forma-leque .no strong{font-size:21px}
+.forma-decisao .rede{grid-template-columns:25% 8% 27% 13% 27%;grid-template-rows:1fr 1fr;min-height:285px;gap:24px 0}
+.forma-decisao .no-0{grid-area:1/1/3/2;align-self:center}.forma-decisao .no-1{grid-area:1/3/3/4;align-self:center;background:transparent;border:0;padding:30px 24px;text-align:center;isolation:isolate;min-height:215px!important;justify-content:center;gap:8px}
+.contorno-decisao{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}.contorno-decisao polygon{fill:var(--panel);stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.forma-decisao .no-1 strong{font-size:19px;max-width:190px;align-self:center}.forma-decisao .no-1 span{font-size:18px;max-width:174px;margin:0 auto}
+.forma-decisao .no-2{grid-area:1/5}.forma-decisao .no-3{grid-area:2/5}.forma-decisao .no strong{font-size:21px}.forma-decisao .no span{font-size:20px}
+.slide.demonstracao .diagrama .no span{font-size:22px}.slide.demonstracao .step{font-size:19px}
+@media(max-width:700px){
+ .diagrama .trilha{flex-direction:column;gap:22px}.diagrama .trilha .no{padding:17px;min-height:0!important}.diagrama .trilha .no:not(:last-child)::after{content:'↓';right:48%;top:auto;bottom:-25px}.diagrama .no strong{font-size:21px}.diagrama .no span{font-size:19px}
+ .rede,.forma-leque .rede,.forma-decisao .rede{display:flex;flex-direction:column;gap:16px;min-height:0}.rede .no{width:100%;min-height:0!important;align-self:stretch}.arestas,.seta-rede{display:none}
+ .forma-decisao .no-1{padding:35px;min-height:200px!important}.forma-decisao .no-1 span{max-width:175px}.forma-decisao .no-1 strong{max-width:200px;margin:0 auto}.forma-leque .no-0{min-height:0!important}
+ .forma-convergencia .no-2::before{content:'As duas observações levam a';font-size:16px;color:var(--muted)}
+ .forma-ramificacao .no:not(.no-0)::before,.forma-leque .no:not(.no-0)::before{content:'A partir da mesma entrada';font-size:16px;color:var(--muted)}
+ .forma-ciclo .retorno svg{display:none}.retorno{height:auto;margin-top:16px;border-top:1px solid var(--accent-soft);padding-top:10px}.retorno span::before{content:'↶ '}.forma-orcamento .retorno span::before{content:''}
+ .chegada{font-size:21px}.forma-mapa .no span{font-size:19px}
+}
+@media print{
+ .diagrama .no,.diagrama .no:last-child{background:#f6f6f6;color:#111;border-color:#777}.diagrama .no:last-child{border-color:#9b2019}.diagrama .trilha .no::after,.mapa-num{color:#9b2019}.chegada{background:#f6f6f6;color:#111;border-color:#9b2019}.retorno span{color:#444}.arestas path,.retorno path{stroke:#9b2019}.contorno-decisao polygon{fill:#f6f6f6;stroke:#777}.forma-decisao .no-1{background:transparent}.forma-convergencia .rede,.forma-ramificacao .rede,.forma-leque .rede,.forma-decisao .rede{break-inside:avoid}
+}
+
+:root{
+  --papel:#FFFFFF; --superficie-2:#F8F7F6; --superficie-3:#F1F0EE;
+  --tinta:#0C0B0A; --texto:#2A2825; --tinta-2:#403E3B; --tinta-3:#5C5955;
+  --linha:#E4E2DF; --linha-forte:#A5A19C;
+  --marca:#FF6002; --marca-tx:#DD3805; --marca-forte:#B32C04; --marca-suave:#FFF2EB;
+  --aviso:#8A5A00; --aviso-suave:#FEF4E1; --certo:#1F7A45; --certo-suave:#E7F6EE;
+  --f-texto:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --f-codigo:"Cascadia Mono",Consolas,"SFMono-Regular",ui-monospace,monospace;
+  --raio:12px;
+  color-scheme:light;
+}
+@page{size:A4;margin:16mm 15mm 18mm}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--papel);color:var(--texto);font-family:var(--f-texto);font-size:16px;line-height:1.6}
+main{max-width:820px;margin:0 auto;padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{color:var(--tinta);line-height:1.18;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,5vw,2.5rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.3rem,3.4vw,1.6rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+a{color:var(--marca-tx);overflow-wrap:anywhere}
+code{font-family:var(--f-codigo);font-size:.86em;background:var(--superficie-2);border:1px solid var(--linha);border-radius:4px;padding:0 .3em;color:var(--tinta);overflow-wrap:anywhere}
+.sobre{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--marca-tx);font-weight:700}
+.capa{display:flex;flex-direction:column;gap:12px;padding-bottom:18px;border-bottom:3px solid var(--marca);margin-bottom:22px}
+.lide{font-size:1.1rem;color:var(--tinta-2)}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span{background:var(--superficie-2);border:1px solid var(--linha);border-radius:999px;padding:2px 11px;font-size:.84rem;color:var(--tinta-2)}
+section{display:flex;flex-direction:column;gap:12px;margin:0 0 30px}
+.quadro{border:1px solid var(--linha);border-radius:var(--raio);padding:12px 14px;background:var(--superficie-2);display:flex;flex-direction:column;gap:8px;min-width:0}
+.quadro.marca{background:var(--marca-suave);border-color:#FFD2B8}
+.quadro.certo{background:var(--certo-suave);border-color:#BFE3CD}
+.quadro.aviso{background:var(--aviso-suave);border-color:#F3D9A4}
+.rot{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--tinta-3)}
+.quadro.marca .rot{color:var(--marca-forte)}.quadro.certo .rot{color:var(--certo)}.quadro.aviso .rot{color:var(--aviso)}
+ul,ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.num{font-family:var(--f-codigo);font-size:.84rem;color:var(--marca-tx);font-weight:700}
+.termo{color:var(--tinta-3);font-size:.95rem}
+.definicao{font-size:1.06rem;font-weight:600;color:var(--tinta);border-left:4px solid var(--marca);padding:2px 0 2px 12px}
+figure.ilustra{margin:2px 0;break-inside:avoid;background:#fff;border:1px solid var(--linha);border-radius:10px;padding:10px;min-width:0;
+  --line:var(--linha-forte);--panel:#fff;--panel-2:var(--marca-suave);--accent-soft:var(--marca-tx);--ink:var(--tinta);--muted:var(--tinta-3)}
+figure.ilustra figcaption{font-size:.8rem;color:var(--tinta-3);margin-top:6px}
+.ilustra .diagrama{margin:2px 0}
+.ilustra .diagrama .no{min-height:0!important;padding:9px 10px;gap:4px;border-radius:9px}
+.ilustra .diagrama .no strong{font-size:.92rem}
+.ilustra .diagrama .no span{font-size:.8rem;line-height:1.35}
+.ilustra .diagrama .trilha{gap:16px}
+.ilustra .diagrama .trilha .no:not(:last-child)::after{font-size:16px;right:-14px}
+.ilustra .mapa-num{font-size:.74rem}
+.ilustra .rede{min-height:0;gap:12px 0}
+.ilustra .forma-decisao .rede{min-height:170px}
+.ilustra .forma-decisao .no-1{min-height:150px!important;padding:22px 16px}
+.ilustra .seta-rede{font-size:16px}
+.ilustra .retorno{height:auto}
+.ilustra .retorno span{font-size:.8rem}
+.passos-caso{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:0}
+.passos-caso dt{font-weight:700;color:var(--tinta);font-size:.9rem}
+.passos-caso dd{margin:0;min-width:0}
+.lado{display:grid;grid-template-columns:1fr 1fr;gap:10px;break-inside:avoid}
+.rolagem{overflow-x:auto;border:1px solid var(--linha);border-radius:var(--raio)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--linha)}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-3);background:var(--superficie-2)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;color:var(--tinta)}
+.cab-pratica{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:baseline;border-bottom:2px solid var(--marca);padding-bottom:6px}
+ol.passos{list-style:none;padding:0;counter-reset:p;gap:12px}
+ol.passos>li{counter-increment:p;display:grid;grid-template-columns:26px 1fr;gap:8px;break-inside:avoid}
+ol.passos>li::before{content:counter(p);display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--marca);color:#fff;font-weight:700;font-size:.8rem}
+ol.passos>li>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+pre{margin:0;font-family:var(--f-codigo);font-size:.82rem;line-height:1.5;background:#1E1C1A;color:#F4F2EF;border-radius:8px;padding:9px 11px;white-space:pre-wrap;overflow-wrap:anywhere}
+.pedido small{display:block;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--tinta-3);margin-bottom:4px}
+.obs{font-size:.88rem;color:var(--tinta-3)}
+.checklist{list-style:none;padding:0}
+.checklist li{display:grid;grid-template-columns:18px 1fr;gap:6px}
+.checklist li::before{content:"";width:11px;height:11px;border:1.5px solid var(--linha-forte);border-radius:2px;margin-top:6px}
+.resp{display:flex;flex-direction:column;gap:8px}
+.resp p{break-inside:avoid}
+.quadro,.definicao,pre,.pedido,.passos-caso,.cabeca{break-inside:avoid}
+.cabeca{display:flex;flex-direction:column;gap:8px;break-after:avoid}
+@media (max-width:560px){
+  body{font-size:15px}
+  .lado{grid-template-columns:1fr}
+  .passos-caso{grid-template-columns:1fr;gap:2px}
+  .passos-caso dd{margin-bottom:6px}
+  .ilustra .diagrama .trilha{flex-direction:column;gap:18px}
+  .ilustra .diagrama .trilha .no:not(:last-child)::after{content:'↓';right:auto;left:50%;top:auto;bottom:-20px}
+}
+@media print{
+  body{font-size:12.2pt}
+  main{max-width:none;padding:0}
+  .pratica,.secao{break-before:page}
+  .conceito{padding-top:16px;border-top:2px solid var(--linha)}
+  h1{font-size:28pt}h2{font-size:19pt}
+}
+
+td:first-child{white-space:nowrap}
+@media (max-width:560px){td:first-child{white-space:normal}}
+</style></head><body><main><header class="capa">
+<p class="sobre">Estudo dirigido · Aula 1 de 6 · D2.1 Arquitetura de Aplicações com LLMs</p>
+<h1>O modelo como componente de um sistema</h1>
+<p class="lide">Ao fim deste estudo você desenha os componentes em volta de uma chamada ao modelo e mostra, no esqueleto da Fila Clara, o que a validação muda quando a resposta sai do formato.</p>
+<div class="meta"><span>Aula de 27/11/2026</span><span>Caso Fila Clara</span><span>Revisão sem entrega</span></div>
+</header>
+<section><h2>Como usar este estudo</h2>
+<p>Leia os seis conceitos na ordem da aula: cada um prepara o seguinte. Depois faça as três práticas com a ferramenta do kit. As práticas 1 e 2 refazem os dois atos da demonstração na Fila Clara; a prática 3 leva a ideia para uma tarefa do seu trabalho ou para outro caso de <code>casos/</code>. No fim, marque a autoavaliação e confira as respostas das perguntas.</p><p>Este estudo é material de revisão. Ele não tem entrega, não vale nota e não conta nas 6h de estudo autônomo.</p><p>Saída registrada é resultado de execução real, guardado para comparação. Quando a prática ainda não tem saída registrada, compare a sua execução com a demonstração da aula pelos campos e números, não pela redação.</p>
+<div class="quadro"><span class="rot">Antes de começar</span><ul class="checklist"><li><span>O kit da turma extraído numa pasta sua. Os caminhos citados partem da pasta do kit, e os comandos rodam dentro de <code>ferramenta/</code>.</span></li><li><span>Python 3.9 ou mais novo. Confira com <code>python --version</code>; no macOS ou Linux, o comando pode ser <code>python3</code>.</span></li><li><span>A chave da Groq em <code>GROQ_API_KEY</code>, na mesma janela do terminal, como mostra o <code>guia-ambiente.md</code>. Teste sem gastar cota: <code>python medir.py --caso ../casos/fila-clara --provedor simulado --limite 3</code>.</span></li><li><span>Para cada resultado, anote a origem: execução real, gravação, simulação ou regra sem modelo. A ferramenta escreve a origem na saída ou no registro.</span></li></ul></div>
+</section>
+<section><h2>O mapa da aula</h2>
+<p>Pergunta da aula: <b>O que o resto do sistema precisa fazer para conviver com o modelo?</b></p>
+<figure class="ilustra"><figure class="diagrama forma-mapa" aria-label="Caminho numerado: 1. Sistema → 2. Chamada → 3. Imposições → 4. Fronteira → 5. Validação → 6. Dívida."><div class="trilha"><div class="no no-0" data-node="0"><b class="mapa-num">01</b><strong>Sistema</strong><span>Vejo a aplicação inteira, não só o modelo.</span></div><div class="no no-1" data-node="1"><b class="mapa-num">02</b><strong>Chamada</strong><span>Escolho como a aplicação fala com o modelo.</span></div><div class="no no-2" data-node="2"><b class="mapa-num">03</b><strong>Imposições</strong><span>Listo o que o modelo traz para o sistema.</span></div><div class="no no-3" data-node="3"><b class="mapa-num">04</b><strong>Fronteira</strong><span>Separo o que é regra do que é leitura.</span></div><div class="no no-4" data-node="4"><b class="mapa-num">05</b><strong>Validação</strong><span>Confiro a saída antes de usar.</span></div><div class="no no-5" data-node="5"><b class="mapa-num">06</b><strong>Dívida</strong><span>Conto o custo do que fica em volta.</span></div></div></figure><figcaption>Fluxograma do slide 2.</figcaption></figure>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 1 de 6</p>
+<h2>O modelo é uma peça entre várias</h2>
+<p class="termo">Anatomia de uma aplicação com LLM</p>
+<p class="definicao">Uma aplicação com LLM tem sete componentes: interface, aplicação, montagem de contexto, chamada ao modelo, validação, armazenamento e registro. O modelo entra só pela chamada ao modelo.</p></div>
+<p>Na D1.3, uma pessoa escrevia o pedido e lia a resposta. Nesta disciplina, quem escreve o pedido é um programa, e quem usa a resposta é outro programa. Ninguém está olhando no meio. Por isso cada componente em volta do modelo existe: ele faz o trabalho que a pessoa fazia quando lia e corrigia a resposta. Quando eu desenho a arquitetura, eu pergunto para cada caixa o que ela recebe, o que entrega e quem confere. Lu e colegas organizam essas escolhas numa taxonomia de 2023: onde o modelo roda, como recebe contexto e como a saída é conferida.</p>
+<figure class="ilustra"><figure class="diagrama forma-cadeia" aria-label="Entrada → Modelo → Saída."><div class="trilha"><div class="no no-0" data-node="0"><strong>Entrada</strong><span>A interface recebe o pedido e a aplicação junta os dados da tarefa.</span></div><div class="no no-1" data-node="1"><strong>Modelo</strong><span>A montagem de contexto prepara o prompt e a chamada o envia à API.</span></div><div class="no no-2" data-node="2"><strong>Saída</strong><span>A validação confere a resposta; o armazenamento guarda e o registro anota a chamada.</span></div></div></figure><figcaption>Fluxograma do slide 3.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · A triagem da Fila Clara em sete caixas</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>O formulário recebe &quot;Vazamento de gás perto da bancada 4 do Laboratório!&quot;. A tarefa é preencher departamento, impacto e urgência.</dd><dt>O que fazer</dt><dd>A interface recebe o texto; a aplicação busca o solicitante; a montagem junta instrução e texto; o modelo lê; a validação confere os três campos; o sistema grava o chamado; o registro anota modelo, tokens e tempo.</dd>
+<dt>Resultado</dt><dd>Só uma das sete caixas é probabilística. As outras seis são código comum, que a equipe já sabe testar.</dd></dl><p>Desenhar o sistema inteiro mostra onde mora o trabalho de engenharia.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · Diagrama com uma caixa só não é arquitetura</span><p>&quot;A arquitetura é usuário, modelo e resposta.&quot;</p><p>Esse desenho esconde quem monta o contexto, quem confere a saída e onde a chamada fica registrada. Sem essas caixas, ninguém consegue dizer o que acontece quando o modelo erra.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>O diagrama v1 do trio lista as sete caixas e diz o que entra e o que sai de cada uma.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>Num diagrama com usuário, modelo e resposta, onde a resposta é conferida antes de ser gravada?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 2 de 6</p>
+<h2>A aplicação chama a API ou passa por um serviço</h2>
+<p class="termo">Chamada direta e composição com serviços</p>
+<p class="definicao">Na chamada direta, o código da aplicação envia o pedido à API do provedor. Na composição, a chamada passa por um serviço próprio, como um gateway, um cache ou uma fila, antes de chegar ao modelo.</p></div>
+<p>A chamada direta é o caminho mais curto e serve bem para um sistema com uma chamada só. Ela tem um custo escondido: cada lugar do código que chama o modelo conhece o provedor, a chave e o formato. Quando a equipe precisar de cache, de limite de gasto ou de trocar de provedor, vai mexer em todos esses lugares. A composição põe um serviço no meio. Ele é mais uma peça para manter, mas concentra o que se repete. Eu escolho pelo número de chamadas e pela chance real de trocar de provedor. Na aula 5 essa decisão volta como camada de abstração.</p>
+<figure class="ilustra"><figure class="diagrama forma-cadeia" aria-label="Chamada direta → Serviço no meio → Troca."><div class="trilha"><div class="no no-0" data-node="0"><strong>Chamada direta</strong><span>Uma requisição HTTP da aplicação ao provedor, com chave e modelo no código.</span></div><div class="no no-1" data-node="1"><strong>Serviço no meio</strong><span>Um componente próprio recebe o pedido, aplica limite, cache ou registro e chama o provedor.</span></div><div class="no no-2" data-node="2"><strong>Troca</strong><span>Com o serviço no meio, mudar de modelo ou de provedor mexe num lugar só.</span></div></div></figure><figcaption>Fluxograma do slide 6.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · A Fila Clara com uma chamada e com três</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>Hoje a triagem faz uma chamada por chamado. A equipe planeja mais duas: resumir o chamado e sugerir a peça de reposição.</dd><dt>O que fazer</dt><dd>Com uma chamada, o código chama a API direto. Com três chamadas em três módulos, um serviço de modelo concentra chave, registro e limite de gasto.</dd>
+<dt>Resultado</dt><dd>Uma chamada justifica a chamada direta. Três chamadas em módulos diferentes justificam o serviço no meio.</dd></dl><p>A escolha depende de quantos lugares falam com o modelo.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · Gateway não é obrigatório</span><p>&quot;Todo sistema com LLM precisa de um gateway de modelos.&quot;</p><p>Um serviço no meio cobra manutenção, latência e um ponto novo de falha. Para uma chamada só, ele pode custar mais do que resolve.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>O trio marca no diagrama se a chamada é direta ou passa por um serviço, com o motivo em uma frase.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>Um sistema faz uma única chamada ao modelo, num só lugar do código. O que justificaria pôr um serviço no meio?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 3 de 6</p>
+<h2>O modelo traz cinco propriedades para o sistema</h2>
+<p class="termo">O que o componente de modelo impõe</p>
+<p class="definicao">O componente de modelo responde de forma não determinística, demora mais e varia mais que uma função comum, cobra por token, falha em parte das chamadas e entrega uma saída que precisa ser validada antes do uso.</p></div>
+<p>Uma função que calcula imposto devolve sempre o mesmo valor, em microssegundos, e não cobra por execução. O modelo quebra essas três garantias de uma vez. Isso não é defeito a corrigir: é a natureza do componente. A D1.1 tratou essas propriedades como conceito. Aqui elas viram requisitos: alguém precisa decidir quanto tempo esperar, quanto pagar por mês, o que fazer quando a resposta não vier e quem confere a saída. Cada decisão vira uma caixa ou uma regra no desenho. As aulas 3 a 6 tratam cada propriedade com números.</p>
+<figure class="ilustra"><figure class="diagrama forma-cadeia" aria-label="Varia → Demora → Custa → Falha → Saída a validar."><div class="trilha"><div class="no no-0" data-node="0"><strong>Varia</strong><span>A mesma entrada pode gerar respostas diferentes.</span></div><div class="no no-1" data-node="1"><strong>Demora</strong><span>De centenas de milissegundos a vários segundos.</span></div><div class="no no-2" data-node="2"><strong>Custa</strong><span>Cada chamada cobra tokens de entrada e de saída.</span></div><div class="no no-3" data-node="3"><strong>Falha</strong><span>A API pode ficar fora ou recusar por limite.</span></div><div class="no no-4" data-node="4"><strong>Saída a validar</strong><span>O texto pode vir fora do formato ou errado.</span></div></div></figure><figcaption>Fluxograma do slide 9.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · Cinco perguntas para a triagem</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>A triagem da Fila Clara chama o modelo para cada chamado. São 3.000 chamados por mês.</dd><dt>O que fazer</dt><dd>Varia: o mesmo chamado pode receber impacto 2 e depois 3? Demora: o formulário espera? Custa: quanto custam 3.000 chamadas? Falha: o que acontece sem resposta? Saída: quem confere os três campos?</dd>
+<dt>Resultado</dt><dd>Cada pergunta sem resposta é uma decisão de arquitetura pendente. O desenho da aula 1 registra a pergunta; as aulas seguintes respondem com número.</dd></dl><p>As propriedades do modelo viram perguntas que o desenho precisa responder.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · Temperatura zero não torna o modelo determinístico</span><p>&quot;Com temperatura zero, a resposta é sempre a mesma.&quot;</p><p>Temperatura baixa reduz a variação, mas o provedor pode mudar a versão e a infraestrutura. A Groq, por exemplo, troca temperatura 0 por 1e-8, um valor muito pequeno, segundo a documentação de compatibilidade com a OpenAI. O sistema continua precisando validar.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>O trio escreve, abaixo do diagrama, qual propriedade mais pesa no próprio caso e por quê.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>Se eu fixo a temperatura em zero, posso tirar a validação da saída?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 4 de 6</p>
+<h2>Regra fica no código; leitura fica no modelo</h2>
+<p class="termo">Fronteira entre lógica determinística e probabilística</p>
+<p class="definicao">Lógica determinística tem regra escrita e resultado único, como somar impacto e urgência. Lógica probabilística interpreta texto livre. Cada uma fica num lado da fronteira.</p></div>
+<p>Uma armadilha comum é pedir ao modelo a tarefa inteira, inclusive a parte que tem regra. Se eu peço &quot;classifique e calcule a prioridade&quot;, o modelo pode somar errado, e eu perco a garantia que a regra R1 me dava. Quando eu separo, o modelo devolve impacto e urgência, e o código soma. A soma passa a ter teste unitário. O ganho não é só de qualidade: o prompt fica menor, a saída fica menor e o custo cai. A pergunta que eu faço para cada parte é simples: existe uma regra que eu consigo escrever e testar?</p>
+<figure class="ilustra"><figure class="diagrama forma-decisao" aria-label="Para cada parte da tarefa, a pergunta é se existe regra escrita com resultado único. Se existe, a parte fica no código, que tem teste. Se não existe, a parte fica com o modelo, e o código recebe o que ele devolve."><div class="rede"><svg class="arestas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M 25 50 H 32 M 60 50 H 66 V 24 H 73 M 66 50 V 76 H 73"/></svg><b class="seta-rede" style="left:31%;top:50%" aria-hidden="true">→</b><b class="seta-rede" style="left:71%;top:24%" aria-hidden="true">→</b><b class="seta-rede" style="left:71%;top:76%" aria-hidden="true">→</b><div class="no no-0" data-node="0"><strong>Parte da tarefa</strong><span>Examino cada parte do que o sistema precisa fazer.</span></div><div class="no no-1" data-node="1"><svg class="contorno-decisao" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,1 99,50 50,99 1,50"/></svg><strong>Regra escrita e resultado único?</strong><span>Existe regra que eu consigo escrever e testar?</span></div><div class="no no-2" data-node="2"><strong>Sim: código</strong><span>Cálculo, consulta e política escrita ficam no código.</span></div><div class="no no-3" data-node="3"><strong>Não: modelo</strong><span>Ler texto livre e extrair campos fica com o modelo.</span></div></div></figure><figcaption>Fluxograma do slide 12.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · A prioridade sai do código</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>Versão 1 do prompt: &quot;Leia o chamado e devolva a prioridade: alta, media ou baixa&quot;.</dd><dt>O que fazer</dt><dd>Versão 2: o modelo devolve impacto e urgência de 1 a 3; o código aplica R1, que soma e converte em alta, media ou baixa.</dd>
+<dt>Resultado</dt><dd>Na versão 2, a regra R1 tem teste e não varia. Se a prioridade sair errada, a equipe sabe se o erro veio da leitura do modelo ou da regra.</dd></dl><p>Separar a regra da leitura torna o erro localizável.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · Nem toda regra cabe inteira no código</span><p>&quot;Então tudo que parece regra vai para o código.&quot;</p><p>Algumas regras dependem de interpretar texto, como &quot;há risco à segurança&quot;. O código aplica a regra; o modelo responde à pergunta de interpretação que a regra faz.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>No diagrama do trio, cada caixa recebe a marca regra ou modelo.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>Na regra &quot;urgente quando há risco à vida&quot;, qual parte fica no código e qual fica no modelo?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 5 de 6</p>
+<h2>Nada sai do modelo direto para o banco</h2>
+<p class="termo">Validação da saída como contrato</p>
+<p class="definicao">A validação confere a resposta do modelo contra um contrato, como o campos.json do caso, antes que outro componente a use. Ela decide entre aceitar, tentar de novo ou desviar para um caminho de reserva.</p></div>
+<p>Na D1.3, a saída estruturada era um contrato da especificação. Aqui o mesmo contrato vira código que roda em toda chamada. A validação tem três camadas. A primeira confere o formato: um texto simpático fora do JSON quebra o programa que lê. A segunda confere os valores: impacto 4 não existe. A terceira confere coerência com regras simples: se o texto fala de gás e o impacto veio 1, alguém precisa olhar. As duas primeiras são baratas e pegam os erros de formato. A terceira pega parte dos erros plausíveis, mas não todos; a resposta errada com aparência de certa volta na aula 5.</p>
+<figure class="ilustra"><figure class="diagrama forma-cadeia" aria-label="Formato → Valores → Coerência."><div class="trilha"><div class="no no-0" data-node="0"><strong>Formato</strong><span>A resposta é um JSON com os campos esperados?</span></div><div class="no no-1" data-node="1"><strong>Valores</strong><span>Cada campo está na lista de valores aceitos?</span></div><div class="no no-2" data-node="2"><strong>Coerência</strong><span>A resposta contradiz uma regra simples, como risco citado e impacto baixo?</span></div></div></figure><figcaption>Fluxograma do slide 15.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · Uma resposta educada que quebra o sistema</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>O modelo responde: &quot;Claro! Classifiquei como urgente e mandei para a área certa.&quot;</dd><dt>O que fazer</dt><dd>Sem validação, o código tenta ler JSON e para com erro. Com validação, a resposta reprova no formato, e o sistema tenta de novo ou usa a reserva.</dd>
+<dt>Resultado</dt><dd>O mesmo texto vira um erro de execução num desenho e um desvio previsto no outro.</dd></dl><p>A validação transforma falha do modelo em caminho conhecido do sistema.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · JSON válido não quer dizer resposta certa</span><p>&quot;Se passou na validação, está certo.&quot;</p><p>Formato e valores aceitam impacto 1 para um vazamento de gás, porque 1 é um valor permitido. Para isso existem a checagem de coerência, a medição da aula 3 e o humano no circuito.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>No diagrama do trio, a seta que sai do modelo passa por uma caixa de validação, com o contrato escrito ao lado.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>O modelo devolve departamento laboratorio, impacto 1 e urgência 1 para um vazamento de gás. Qual camada da validação pode pegar o erro?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 6 de 6</p>
+<h2>O modelo é a menor parte do sistema</h2>
+<p class="termo">Dívida técnica em volta do modelo</p>
+<p class="definicao">Sculley e colegas mostraram em 2015 que, num sistema de aprendizado de máquina, o código do modelo é uma parte pequena. O resto é configuração, dados, verificação, monitoramento e cola entre peças, e a dívida técnica mora nesse resto.</p></div>
+<p>O artigo trata de aprendizado de máquina em geral; a leitura de que ele vale para aplicações com LLM é desta disciplina. Em aplicação com LLM, a dívida aparece de formas conhecidas. O prompt vira configuração sem versão, editada direto em produção. A troca de modelo muda a saída, e um relatório que lia aquele campo quebra sem aviso. A cola que limpa a resposta cresce a cada caso estranho. Nenhum desses problemas está no modelo. Todos estão no que eu desenho em volta dele. O antídoto começa no diagrama: cada caixa com dono, cada configuração com versão e cada consumidor da saída listado.</p>
+<figure class="ilustra"><figure class="diagrama forma-cadeia" aria-label="Cola → Configuração → Dependência escondida."><div class="trilha"><div class="no no-0" data-node="0"><strong>Cola</strong><span>Código que adapta formatos entre o modelo e os outros componentes.</span></div><div class="no no-1" data-node="1"><strong>Configuração</strong><span>Prompt, modelo, temperatura e limites espalhados em vários lugares.</span></div><div class="no no-2" data-node="2"><strong>Dependência escondida</strong><span>Um componente usa a saída do modelo sem que ninguém saiba.</span></div></div></figure><figcaption>Fluxograma do slide 18.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · Um relatório que dependia do campo</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>Um relatório mensal da Fila Clara conta chamados com impacto 3. Ninguém registrou que ele lê a saída do modelo.</dd><dt>O que fazer</dt><dd>A equipe troca o modelo por um maior. O novo modelo usa impacto 3 com mais frequência, e a medição da triagem melhora.</dd>
+<dt>Resultado</dt><dd>O relatório mostra o dobro de chamados graves no mês da troca. A gerência pergunta o que aconteceu na Oficina.</dd></dl><p>Uma dependência que não está no desenho falha longe de onde a mudança aconteceu.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · Menor parte não quer dizer parte sem importância</span><p>&quot;Se o modelo é a menor parte, a escolha dele importa pouco.&quot;</p><p>A escolha do modelo importa e tem aula própria, a aula 3. O ponto é outro: o esforço de engenharia e a dívida ficam no resto do sistema, que existe para conviver com o modelo.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>O trio lista, abaixo do diagrama, quem consome a saída do modelo no seu caso.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>Que pergunta revela uma dependência escondida antes de trocar o modelo?</p></div>
+</section>
+<section class="secao"><h2>Glossário da aula</h2><div class="rolagem"><table><thead><tr><th>Termo</th><th>O que é</th></tr></thead><tbody><tr><td>LLM</td><td>Modelo de linguagem grande. Aqui é um componente do sistema, chamado por API.</td></tr><tr><td>Token</td><td>Pedaço de texto que o modelo lê e escreve. O provedor cobra por token de entrada e de saída.</td></tr><tr><td>Não determinismo</td><td>A mesma entrada pode gerar respostas diferentes em execuções diferentes.</td></tr><tr><td>Latência</td><td>Tempo entre o pedido e a resposta.</td></tr><tr><td>Validação de saída</td><td>Conferência da resposta do modelo contra um contrato antes de outro componente usá-la.</td></tr><tr><td>Saída estruturada</td><td>Resposta num formato que um programa lê, como JSON com campos definidos.</td></tr><tr><td>Critério de aceite</td><td>Condição verificável que diz se uma resposta serve.</td></tr><tr><td>Fallback</td><td>Caminho de reserva quando o caminho principal falha.</td></tr></tbody></table></div></section>
+<section class="pratica">
+<div class="cab-pratica"><h2>Prática 1 · A chamada direta</h2></div>
+<p><b>Objetivo.</b> Ver o que acontece quando a saída do modelo vai direto para o uso, sem validação no caminho.</p>
+<ol class="passos"><li><div><p>Abra o terminal na pasta <code>ferramenta/</code> do kit.</p></div></li><li><div><p>Rode as duas linhas do ato 1, uma por vez. A segunda injeta uma resposta fora do formato.</p><pre>python triagem.py &quot;Vazamento de gás perto da bancada 4 do Laboratório!&quot; --provedor groq --tratamento sem
+python triagem.py &quot;Vazamento de gás perto da bancada 4 do Laboratório!&quot; --provedor groq --tratamento sem --falha saida-invalida</pre></div></li><li><div><p>Depois de cada linha, confira se <code>resultados/registro.jsonl</code> ganhou uma linha nova.</p></div></li></ol>
+<div class="quadro"><span class="rot">O que observar</span><ul><li><span>Na primeira linha, a resposta chega em JSON, e a prioridade sai da regra R1, calculada no código.</span></li><li><span>Na segunda linha, o programa para com <code>JSONDecodeError</code> e não grava linha no registro.</span></li><li><span>Se a chamada real vier fora do formato sem a falha injetada, o fenômeno é o mesmo.</span></li></ul></div>
+<div class="quadro"><span class="rot">Saída registrada</span><p>Ainda não há saída registrada do ato 1: ela entra depois do ensaio do professor. Até lá, compare a sua execução com a demonstração da aula, campo a campo.</p></div>
+<div class="quadro aviso"><span class="rot">Plano B</span><ul><li><span>Sem chave da Groq: no ato 1, troque <code>--provedor groq</code> por <code>--provedor gemini</code> e acrescente <code>--modelo</code> e <code>--reserva</code> com o nome que o console do Google AI Studio mostra.</span></li><li><span>Sem nenhuma API: no ato 1, troque <code>--provedor groq</code> por <code>--provedor simulado</code>. O caminho e o registro são os mesmos, mas a resposta é a esperada do caso: anote simulação, não resultado de modelo.</span></li><li><span>O <code>triagem.py</code> não reproduz gravação: no ato 1, a opção <code>--gravado</code> não existe, porque ela é do <code>medir.py</code>.</span></li></ul></div>
+<div class="quadro certo"><span class="rot">Está pronto quando</span><p>Você anotou, para as duas linhas, onde o programa parou e se o registro ganhou linha nova.</p></div>
+
+</section>
+<section class="pratica">
+<div class="cab-pratica"><h2>Prática 2 · A chamada com componentes</h2></div>
+<p><b>Objetivo.</b> Rodar a mesma tarefa, com a mesma falha, no desenho que tem validação, reserva e registro.</p>
+<ol class="passos"><li><div><p>Rode o comando do ato 2: mesmo texto, mesma falha, agora com tratamento.</p><pre>python triagem.py &quot;Vazamento de gás perto da bancada 4 do Laboratório!&quot; --provedor groq --tratamento com --falha saida-invalida --zerar-disjuntor</pre></div></li><li><div><p>Abra a última linha do registro. No PowerShell, use o comando abaixo.</p><pre>Get-Content resultados/registro.jsonl -Tail 1</pre><p class="obs">No macOS ou Linux: <code>tail -n 1 resultados/registro.jsonl</code>.</p></div></li><li><div><p>Compare com a prática 1 e aponte o componente que evitou a parada.</p></div></li></ol>
+<div class="quadro"><span class="rot">O que observar</span><ul><li><span>Duas tentativas no modelo principal e uma no modelo de reserva, todas reprovadas pela validação.</span></li><li><span>A reserva do esqueleto responde: <code>laboratorio</code>, impacto 3, urgência 3, prioridade <code>alta</code>.</span></li><li><span>O registro anota o caminho usado e as três falhas.</span></li></ul></div>
+<div class="quadro"><span class="rot">Saída registrada</span><p>Ainda não há saída registrada do ato 2: ela entra depois do ensaio do professor. Até lá, compare a sua execução com a demonstração da aula, campo a campo.</p></div>
+<div class="quadro aviso"><span class="rot">Plano B</span><ul><li><span>Sem chave da Groq: no ato 2, troque <code>--provedor groq</code> por <code>--provedor gemini</code> e acrescente <code>--modelo</code> e <code>--reserva</code> com o nome que o console do Google AI Studio mostra.</span></li><li><span>Sem nenhuma API: no ato 2, troque <code>--provedor groq</code> por <code>--provedor simulado</code>. O caminho e o registro são os mesmos, mas a resposta é a esperada do caso: anote simulação, não resultado de modelo.</span></li><li><span>O <code>triagem.py</code> não reproduz gravação: no ato 2, a opção <code>--gravado</code> não existe, porque ela é do <code>medir.py</code>.</span></li></ul></div>
+<div class="quadro certo"><span class="rot">Está pronto quando</span><p>Você escreveu em uma frase qual componente mudou o resultado entre os atos, citando o campo <code>caminho</code> do registro.</p></div>
+<div class="quadro marca"><span class="rot">Para ir além</span><p>Rode o ato 2 sem <code>--falha saida-invalida</code> e compare o campo <code>caminho</code> das duas linhas do registro.</p></div>
+</section>
+<section class="pratica">
+<div class="cab-pratica"><h2>Prática 3 · Os componentes de uma tarefa sua</h2></div>
+<p><b>Objetivo.</b> Desenhar as sete caixas em volta de um modelo numa tarefa que você conhece.</p>
+<ol class="passos"><li><div><p>Escolha uma tarefa do seu trabalho em que um modelo lê texto livre, sem dado do empregador. Sem tarefa assim, use um caso de <code>casos/</code> diferente do caso do seu trio.</p></div></li><li><div><p>Monte uma tabela com as sete caixas da aula: interface, aplicação, montagem de contexto, modelo, validação, armazenamento e registro.</p></div></li><li><div><p>Em cada linha, escreva o que a caixa recebe, o que entrega e quem confere a saída. Marque cada caixa como regra ou modelo.</p></div></li><li><div><p>Abaixo da tabela, liste quem consome a saída do modelo.</p></div></li></ol>
+<div class="quadro"><span class="rot">O que observar</span><ul><li><span>A validação fica entre o modelo e o armazenamento?</span></li><li><span>Alguma conta com regra escrita, como uma soma ou um limite, ficou dentro do modelo?</span></li><li><span>Cada consumidor da saída aparece no desenho, inclusive relatórios?</span></li></ul></div>
+
+
+<div class="quadro certo"><span class="rot">Está pronto quando</span><p>A tabela tem as sete caixas, cada uma marcada como regra ou modelo, e a validação vem antes do armazenamento.</p></div>
+<div class="quadro marca"><span class="rot">Para ir além</span><p>Desenhe uma versão 2 com um serviço no meio da chamada e liste o que ele acrescenta de manutenção.</p></div>
+</section>
+<section class="secao"><h2>Autoavaliação</h2>
+<p>Marque o que você já consegue fazer sem consultar o material. O que ficar em branco indica o conceito para reler.</p>
+<ul class="checklist"><li><span>Consigo nomear os sete componentes de uma aplicação com LLM e dizer onde o modelo entra.</span></li><li><span>Consigo dizer o que um serviço no meio da chamada acrescenta e o que ele cobra de manutenção.</span></li><li><span>Consigo listar as propriedades que o componente de modelo traz para o sistema.</span></li><li><span>Consigo separar, num caso, a regra que fica no código da leitura que fica no modelo.</span></li><li><span>Consigo descrever as três saídas da validação: aceitar, tentar de novo ou desviar.</span></li><li><span>Consigo apontar quem consome a saída do modelo antes de trocar de modelo.</span></li></ul>
+<h2>Respostas das perguntas</h2><div class="resp"><p><b>1. Num diagrama com usuário, modelo e resposta, onde a resposta é conferida antes de ser gravada?</b><br>Em lugar nenhum. A conferência não tem caixa, então ela não existe no sistema. É a primeira peça que falta desenhar.</p><p><b>2. Um sistema faz uma única chamada ao modelo, num só lugar do código. O que justificaria pôr um serviço no meio?</b><br>Uma necessidade concreta: limite de gasto, cache, registro centralizado ou plano real de trocar de provedor. Sem uma delas, a chamada direta basta.</p><p><b>3. Se eu fixo a temperatura em zero, posso tirar a validação da saída?</b><br>Não. A variação diminui, mas não some, e a saída ainda pode vir fora do formato ou errada com aparência de certa. A validação continua no desenho.</p><p><b>4. Na regra &quot;urgente quando há risco à vida&quot;, qual parte fica no código e qual fica no modelo?</b><br>O modelo responde se o texto relata risco à vida. O código usa essa resposta para marcar urgente e encaminhar. A fronteira passa pela pergunta de interpretação.</p><p><b>5. O modelo devolve departamento laboratorio, impacto 1 e urgência 1 para um vazamento de gás. Qual camada da validação pode pegar o erro?</b><br>Só a camada de coerência: formato e valores estão corretos. Uma regra simples, como &quot;gás no texto exige impacto 3&quot;, marca a divergência para revisão humana.</p><p><b>6. Que pergunta revela uma dependência escondida antes de trocar o modelo?</b><br>Quem lê a saída deste componente? Se a resposta não estiver no desenho, a troca pode quebrar um consumidor que ninguém listou.</p></div>
+<h2>Para ler depois</h2><ul><li>Lu et al., “A Taxonomy of Foundation Model based Systems through the Lens of Software Architecture” (2023): as decisões de arquitetura de um sistema com modelo de fundação. <a href="https://arxiv.org/abs/2305.05352">https://arxiv.org/abs/2305.05352</a></li><li>Sculley et al., “Hidden Technical Debt in Machine Learning Systems” (NIPS 2015): o código do modelo é a menor parte do sistema, e a dívida fica no resto. <a href="https://proceedings.neurips.cc/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf">https://proceedings.neurips.cc/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf</a></li><li>Groq, compatibilidade com a API da OpenAI: o formato da chamada que <code>ferramenta/llm.py</code> envia. <a href="https://console.groq.com/docs/openai">https://console.groq.com/docs/openai</a></li></ul>
+</section></main></body></html>

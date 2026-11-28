@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Estudo dirigido · Aula 6</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&display=swap"><style>
+.diagrama{margin:24px 0;max-width:1120px;width:100%;position:relative}
+.diagrama .trilha{display:flex;align-items:stretch;gap:22px}
+.diagrama .no{min-width:0;border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--panel);display:flex;flex-direction:column;justify-content:center;gap:12px;position:relative;z-index:1}
+.diagrama .no strong{font-size:23px;line-height:1.22;font-weight:700}
+.diagrama .no span{font-size:22px;line-height:1.4;overflow-wrap:anywhere}
+.diagrama .trilha .no{flex:1}
+.diagrama .trilha .no:not(:last-child)::after{content:'→';position:absolute;right:-23px;top:42%;font-size:27px;color:var(--accent-soft)}
+.diagrama .no:last-child{border:2px solid var(--accent-soft);background:var(--panel-2)}
+.slide.mecanismo .diagrama .trilha .no{min-height:155px}
+.slide.caso .diagrama .trilha .no{min-height:245px;justify-content:flex-start}
+.slide.limite .diagrama .trilha .no{min-height:175px;justify-content:flex-start}
+.slide.limite .diagrama{margin:18px 0}
+.slide:not(.conceitual) .diagrama .no{min-height:110px}
+.forma-mapa .trilha{gap:13px}.forma-mapa .trilha .no{padding:15px 11px;justify-content:flex-start;gap:12px}
+.forma-mapa .trilha .no:not(:last-child)::after{right:-15px;font-size:23px}
+.forma-mapa .no strong{font-size:19px}.forma-mapa .no span{font-size:18px;line-height:1.35}
+.mapa-num{font-size:17px;color:var(--accent-soft);letter-spacing:.06em}
+.chegada{margin:2px 0 10px;padding:15px 20px;border-left:4px solid var(--accent-soft);background:var(--panel-2);font-size:24px;line-height:1.35;max-width:1120px}
+.retorno{height:62px;position:relative;text-align:center}.retorno svg{width:100%;height:32px;display:block}.retorno path{fill:none;stroke:var(--accent-soft);stroke-width:2}.retorno span{font-size:18px;line-height:1.3;color:var(--muted)}
+.rede{display:grid;grid-template-columns:43% 14% 43%;grid-template-rows:1fr 1fr;gap:22px 0;position:relative;min-height:270px}
+.arestas{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.arestas path{fill:none;stroke:var(--accent-soft);stroke-width:2;vector-effect:non-scaling-stroke}
+.seta-rede{position:absolute;transform:translate(-50%,-52%);font-size:25px;font-weight:400;color:var(--accent-soft);line-height:1}
+.rede .no{padding:17px 20px;min-height:0!important}.rede .no span{font-size:21px;line-height:1.35}
+.forma-convergencia .no-0{grid-area:1/1}.forma-convergencia .no-1{grid-area:2/1}.forma-convergencia .no-2{grid-area:1/3/3/4;align-self:center;min-height:160px!important}
+.forma-ramificacao .no-0{grid-area:1/1/3/2;align-self:center;min-height:160px!important}.forma-ramificacao .no-1{grid-area:1/3}.forma-ramificacao .no-2{grid-area:2/3}
+.forma-leque .rede{grid-template-rows:1fr 1fr 1fr;gap:15px 0;min-height:300px}.forma-leque .no-0{grid-area:1/1/4/2;align-self:center;min-height:160px!important}.forma-leque .no-1{grid-area:1/3}.forma-leque .no-2{grid-area:2/3}.forma-leque .no-3{grid-area:3/3}.forma-leque .no:not(:first-of-type){padding:12px 18px;gap:6px}.forma-leque .no span{font-size:20px}.forma-leque .no strong{font-size:21px}
+.forma-decisao .rede{grid-template-columns:25% 8% 27% 13% 27%;grid-template-rows:1fr 1fr;min-height:285px;gap:24px 0}
+.forma-decisao .no-0{grid-area:1/1/3/2;align-self:center}.forma-decisao .no-1{grid-area:1/3/3/4;align-self:center;background:transparent;border:0;padding:30px 24px;text-align:center;isolation:isolate;min-height:215px!important;justify-content:center;gap:8px}
+.contorno-decisao{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}.contorno-decisao polygon{fill:var(--panel);stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.forma-decisao .no-1 strong{font-size:19px;max-width:190px;align-self:center}.forma-decisao .no-1 span{font-size:18px;max-width:174px;margin:0 auto}
+.forma-decisao .no-2{grid-area:1/5}.forma-decisao .no-3{grid-area:2/5}.forma-decisao .no strong{font-size:21px}.forma-decisao .no span{font-size:20px}
+.slide.demonstracao .diagrama .no span{font-size:22px}.slide.demonstracao .step{font-size:19px}
+@media(max-width:700px){
+ .diagrama .trilha{flex-direction:column;gap:22px}.diagrama .trilha .no{padding:17px;min-height:0!important}.diagrama .trilha .no:not(:last-child)::after{content:'↓';right:48%;top:auto;bottom:-25px}.diagrama .no strong{font-size:21px}.diagrama .no span{font-size:19px}
+ .rede,.forma-leque .rede,.forma-decisao .rede{display:flex;flex-direction:column;gap:16px;min-height:0}.rede .no{width:100%;min-height:0!important;align-self:stretch}.arestas,.seta-rede{display:none}
+ .forma-decisao .no-1{padding:35px;min-height:200px!important}.forma-decisao .no-1 span{max-width:175px}.forma-decisao .no-1 strong{max-width:200px;margin:0 auto}.forma-leque .no-0{min-height:0!important}
+ .forma-convergencia .no-2::before{content:'As duas observações levam a';font-size:16px;color:var(--muted)}
+ .forma-ramificacao .no:not(.no-0)::before,.forma-leque .no:not(.no-0)::before{content:'A partir da mesma entrada';font-size:16px;color:var(--muted)}
+ .forma-ciclo .retorno svg{display:none}.retorno{height:auto;margin-top:16px;border-top:1px solid var(--accent-soft);padding-top:10px}.retorno span::before{content:'↶ '}.forma-orcamento .retorno span::before{content:''}
+ .chegada{font-size:21px}.forma-mapa .no span{font-size:19px}
+}
+@media print{
+ .diagrama .no,.diagrama .no:last-child{background:#f6f6f6;color:#111;border-color:#777}.diagrama .no:last-child{border-color:#9b2019}.diagrama .trilha .no::after,.mapa-num{color:#9b2019}.chegada{background:#f6f6f6;color:#111;border-color:#9b2019}.retorno span{color:#444}.arestas path,.retorno path{stroke:#9b2019}.contorno-decisao polygon{fill:#f6f6f6;stroke:#777}.forma-decisao .no-1{background:transparent}.forma-convergencia .rede,.forma-ramificacao .rede,.forma-leque .rede,.forma-decisao .rede{break-inside:avoid}
+}
+
+:root{
+  --papel:#FFFFFF; --superficie-2:#F8F7F6; --superficie-3:#F1F0EE;
+  --tinta:#0C0B0A; --texto:#2A2825; --tinta-2:#403E3B; --tinta-3:#5C5955;
+  --linha:#E4E2DF; --linha-forte:#A5A19C;
+  --marca:#FF6002; --marca-tx:#DD3805; --marca-forte:#B32C04; --marca-suave:#FFF2EB;
+  --aviso:#8A5A00; --aviso-suave:#FEF4E1; --certo:#1F7A45; --certo-suave:#E7F6EE;
+  --f-texto:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --f-codigo:"Cascadia Mono",Consolas,"SFMono-Regular",ui-monospace,monospace;
+  --raio:12px;
+  color-scheme:light;
+}
+@page{size:A4;margin:16mm 15mm 18mm}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--papel);color:var(--texto);font-family:var(--f-texto);font-size:16px;line-height:1.6}
+main{max-width:820px;margin:0 auto;padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{color:var(--tinta);line-height:1.18;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,5vw,2.5rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.3rem,3.4vw,1.6rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+a{color:var(--marca-tx);overflow-wrap:anywhere}
+code{font-family:var(--f-codigo);font-size:.86em;background:var(--superficie-2);border:1px solid var(--linha);border-radius:4px;padding:0 .3em;color:var(--tinta);overflow-wrap:anywhere}
+.sobre{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--marca-tx);font-weight:700}
+.capa{display:flex;flex-direction:column;gap:12px;padding-bottom:18px;border-bottom:3px solid var(--marca);margin-bottom:22px}
+.lide{font-size:1.1rem;color:var(--tinta-2)}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span{background:var(--superficie-2);border:1px solid var(--linha);border-radius:999px;padding:2px 11px;font-size:.84rem;color:var(--tinta-2)}
+section{display:flex;flex-direction:column;gap:12px;margin:0 0 30px}
+.quadro{border:1px solid var(--linha);border-radius:var(--raio);padding:12px 14px;background:var(--superficie-2);display:flex;flex-direction:column;gap:8px;min-width:0}
+.quadro.marca{background:var(--marca-suave);border-color:#FFD2B8}
+.quadro.certo{background:var(--certo-suave);border-color:#BFE3CD}
+.quadro.aviso{background:var(--aviso-suave);border-color:#F3D9A4}
+.rot{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--tinta-3)}
+.quadro.marca .rot{color:var(--marca-forte)}.quadro.certo .rot{color:var(--certo)}.quadro.aviso .rot{color:var(--aviso)}
+ul,ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.num{font-family:var(--f-codigo);font-size:.84rem;color:var(--marca-tx);font-weight:700}
+.termo{color:var(--tinta-3);font-size:.95rem}
+.definicao{font-size:1.06rem;font-weight:600;color:var(--tinta);border-left:4px solid var(--marca);padding:2px 0 2px 12px}
+figure.ilustra{margin:2px 0;break-inside:avoid;background:#fff;border:1px solid var(--linha);border-radius:10px;padding:10px;min-width:0;
+  --line:var(--linha-forte);--panel:#fff;--panel-2:var(--marca-suave);--accent-soft:var(--marca-tx);--ink:var(--tinta);--muted:var(--tinta-3)}
+figure.ilustra figcaption{font-size:.8rem;color:var(--tinta-3);margin-top:6px}
+.ilustra .diagrama{margin:2px 0}
+.ilustra .diagrama .no{min-height:0!important;padding:9px 10px;gap:4px;border-radius:9px}
+.ilustra .diagrama .no strong{font-size:.92rem}
+.ilustra .diagrama .no span{font-size:.8rem;line-height:1.35}
+.ilustra .diagrama .trilha{gap:16px}
+.ilustra .diagrama .trilha .no:not(:last-child)::after{font-size:16px;right:-14px}
+.ilustra .mapa-num{font-size:.74rem}
+.ilustra .rede{min-height:0;gap:12px 0}
+.ilustra .forma-decisao .rede{min-height:170px}
+.ilustra .forma-decisao .no-1{min-height:150px!important;padding:22px 16px}
+.ilustra .seta-rede{font-size:16px}
+.ilustra .retorno{height:auto}
+.ilustra .retorno span{font-size:.8rem}
+.passos-caso{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:0}
+.passos-caso dt{font-weight:700;color:var(--tinta);font-size:.9rem}
+.passos-caso dd{margin:0;min-width:0}
+.lado{display:grid;grid-template-columns:1fr 1fr;gap:10px;break-inside:avoid}
+.rolagem{overflow-x:auto;border:1px solid var(--linha);border-radius:var(--raio)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--linha)}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-3);background:var(--superficie-2)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;color:var(--tinta)}
+.cab-pratica{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:baseline;border-bottom:2px solid var(--marca);padding-bottom:6px}
+ol.passos{list-style:none;padding:0;counter-reset:p;gap:12px}
+ol.passos>li{counter-increment:p;display:grid;grid-template-columns:26px 1fr;gap:8px;break-inside:avoid}
+ol.passos>li::before{content:counter(p);display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--marca);color:#fff;font-weight:700;font-size:.8rem}
+ol.passos>li>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+pre{margin:0;font-family:var(--f-codigo);font-size:.82rem;line-height:1.5;background:#1E1C1A;color:#F4F2EF;border-radius:8px;padding:9px 11px;white-space:pre-wrap;overflow-wrap:anywhere}
+.pedido small{display:block;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--tinta-3);margin-bottom:4px}
+.obs{font-size:.88rem;color:var(--tinta-3)}
+.checklist{list-style:none;padding:0}
+.checklist li{display:grid;grid-template-columns:18px 1fr;gap:6px}
+.checklist li::before{content:"";width:11px;height:11px;border:1.5px solid var(--linha-forte);border-radius:2px;margin-top:6px}
+.resp{display:flex;flex-direction:column;gap:8px}
+.resp p{break-inside:avoid}
+.quadro,.definicao,pre,.pedido,.passos-caso,.cabeca{break-inside:avoid}
+.cabeca{display:flex;flex-direction:column;gap:8px;break-after:avoid}
+@media (max-width:560px){
+  body{font-size:15px}
+  .lado{grid-template-columns:1fr}
+  .passos-caso{grid-template-columns:1fr;gap:2px}
+  .passos-caso dd{margin-bottom:6px}
+  .ilustra .diagrama .trilha{flex-direction:column;gap:18px}
+  .ilustra .diagrama .trilha .no:not(:last-child)::after{content:'↓';right:auto;left:50%;top:auto;bottom:-20px}
+}
+@media print{
+  body{font-size:12.2pt}
+  main{max-width:none;padding:0}
+  .pratica,.secao{break-before:page}
+  .conceito{padding-top:16px;border-top:2px solid var(--linha)}
+  h1{font-size:28pt}h2{font-size:19pt}
+}
+
+td:first-child{white-space:nowrap}
+@media (max-width:560px){td:first-child{white-space:normal}}
+</style></head><body><main><header class="capa">
+<p class="sobre">Estudo dirigido · Aula 6 de 6 · D2.1 Arquitetura de Aplicações com LLMs</p>
+<h1>Privacidade, rastreabilidade e decisão registrada</h1>
+<p class="lide">Ao fim deste estudo você descreve o caminho de cada dado sensível, escolhe o que o registro guarda e escreve um ADR que outro engenheiro consegue contestar.</p>
+<div class="meta"><span>Aula de 12/12/2026</span><span>Caso Fila Clara</span><span>Revisão sem entrega</span></div>
+</header>
+<section><h2>Como usar este estudo</h2>
+<p>Leia os seis conceitos na ordem da aula: cada um prepara o seguinte. Depois faça as três práticas com a ferramenta do kit. As práticas 1 e 2 refazem os dois atos da demonstração na Fila Clara; a prática 3 leva a ideia para uma tarefa do seu trabalho ou para outro caso de <code>casos/</code>. No fim, marque a autoavaliação e confira as respostas das perguntas.</p><p>Este estudo é material de revisão. Ele não tem entrega, não vale nota e não conta nas 6h de estudo autônomo.</p><p>Saída registrada é resultado de execução real, guardado para comparação. Quando a prática ainda não tem saída registrada, compare a sua execução com a demonstração da aula pelos campos e números, não pela redação.</p>
+<div class="quadro"><span class="rot">Antes de começar</span><ul class="checklist"><li><span>O kit da turma extraído numa pasta sua. Os caminhos citados partem da pasta do kit, e os comandos rodam dentro de <code>ferramenta/</code>.</span></li><li><span>Python 3.9 ou mais novo. Confira com <code>python --version</code>; no macOS ou Linux, o comando pode ser <code>python3</code>.</span></li><li><span>A chave da Groq em <code>GROQ_API_KEY</code>, na mesma janela do terminal, como mostra o <code>guia-ambiente.md</code>. Teste sem gastar cota: <code>python medir.py --caso ../casos/fila-clara --provedor simulado --limite 3</code>.</span></li><li><span>Para cada resultado, anote a origem: execução real, gravação, simulação ou regra sem modelo. A ferramenta escreve a origem na saída ou no registro.</span></li></ul></div>
+</section>
+<section><h2>O mapa da aula</h2>
+<p>Pergunta da aula: <b>O que outro engenheiro precisa achar no documento para contestar uma decisão?</b></p>
+<figure class="ilustra"><figure class="diagrama forma-mapa" aria-label="Caminho numerado: 1. Destino do dado → 2. Minimização → 3. Local ou API → 4. Rastreabilidade → 5. ADR com modelo → 6. Revisão entre trios."><div class="trilha"><div class="no no-0" data-node="0"><b class="mapa-num">01</b><strong>Destino do dado</strong><span>Pergunto para onde vai cada dado sensível.</span></div><div class="no no-1" data-node="1"><b class="mapa-num">02</b><strong>Minimização</strong><span>Corto o dado antes de ele cruzar a fronteira.</span></div><div class="no no-2" data-node="2"><b class="mapa-num">03</b><strong>Local ou API</strong><span>Escolho onde o modelo roda pelo dado que ele lê.</span></div><div class="no no-3" data-node="3"><b class="mapa-num">04</b><strong>Rastreabilidade</strong><span>Registro o bastante para reconstituir cada chamada.</span></div><div class="no no-4" data-node="4"><b class="mapa-num">05</b><strong>ADR com modelo</strong><span>Escrevo a decisão com a versão e a condição de revisão.</span></div><div class="no no-5" data-node="5"><b class="mapa-num">06</b><strong>Revisão entre trios</strong><span>Entrego o documento a quem pode contestar.</span></div></div></figure><figcaption>Fluxograma do slide 2.</figcaption></figure>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 1 de 6</p>
+<h2>Privacidade é uma decisão sobre o caminho do dado</h2>
+<p class="termo">Privacidade como decisão de arquitetura</p>
+<p class="definicao">Privacidade, na arquitetura, é decidir para cada dado se ele sai da organização, para onde vai, quem o retém e por quanto tempo.</p></div>
+<p>Até aqui o desenho mostrou caixas e setas. Agora eu olho o que passa em cada seta. Barberá (2025) propõe avaliar o risco por fluxo de dado, sob a lei europeia; a ANPD (2024) faz a leitura pela LGPD. Nesta disciplina, a LGPD fica no nível da decisão de projeto: a finalidade da chamada, a necessidade de cada dado, se ele é sensível, se sai do país e quem o guarda.</p><p>O enquadramento jurídico fica com o encarregado de dados e o jurídico da organização. O engenheiro entrega o mapa que permite decidir. Um detalhe pesa: o dado não fica só no provedor. Ele fica também no registro e no banco da própria aplicação.</p>
+<figure class="ilustra"><figure class="diagrama forma-leque" aria-label="Um dado que entra na chamada abre três perguntas: se ele sai da organização, para onde vai e quem o retém, até quando. Cada resposta vira uma coluna da tabela da seção 6."><div class="rede"><svg class="arestas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M 43 50 H 49 V 16 H 57 M 49 50 H 57 M 49 50 V 84 H 57"/></svg><b class="seta-rede" style="left:55%;top:16%" aria-hidden="true">→</b><b class="seta-rede" style="left:55%;top:50%" aria-hidden="true">→</b><b class="seta-rede" style="left:55%;top:84%" aria-hidden="true">→</b><div class="no no-0" data-node="0"><strong>Dado na chamada</strong><span>Um campo ou trecho de texto que entra no prompt, como nome, CPF ou relato de saúde.</span></div><div class="no no-1" data-node="1"><strong>Sai da organização?</strong><span>O dado cruza a fronteira da rede e chega a um provedor?</span></div><div class="no no-2" data-node="2"><strong>Para onde vai</strong><span>O provedor, o país e o serviço que recebem o dado.</span></div><div class="no no-3" data-node="3"><strong>Quem retém e até quando</strong><span>Provedor, registro e banco da aplicação, cada um com o seu prazo.</span></div></div></figure><figcaption>Fluxograma do slide 3.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · O nome do solicitante na Fila Clara</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>O chamado diz &quot;Aqui é o Jonas Prado, da bancada 3 da Oficina: o fio da serra está desencapado e soltando faísca.&quot; O README lista nome do solicitante e local de trabalho como dados pessoais.</dd><dt>O que fazer</dt><dd>Sai da organização? Sim: o texto inteiro vai no prompt. Para onde? Para a API da Groq. Quem retém? O provedor, pelo prazo que a política dele declarar; o registro da triagem, se guardar o texto; o banco de chamados, pelo prazo da Fila Clara.</dd>
+<dt>Resultado</dt><dd>Uma linha da tabela mostra três lugares de retenção para o mesmo nome. A equipe controla dois deles. O terceiro depende do contrato e da política do provedor.</dd></dl><p>Seguir o dado revela retenções que o diagrama de componentes não mostra.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · Dado fictício no teste não dispensa a tabela</span><p>&quot;Os nossos casos são fictícios, então a seção de privacidade não se aplica.&quot;</p><p>As entradas de teste são fictícias para a turma poder usar a API. O documento descreve o sistema em produção, que vai receber nome, CPF e relato real. A tabela vale para esse sistema.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>O trio preenche na seção 6 uma linha por dado sensível do caso.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>No caso da Ouvidoria de Vila Serena, que dado do README pede a linha mais cuidadosa da tabela?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 2 de 6</p>
+<h2>O dado é cortado antes de cruzar a fronteira</h2>
+<p class="termo">Ponto de minimização no fluxo</p>
+<p class="definicao">Minimização é enviar ao modelo e guardar no registro só o dado que a tarefa usa. Na arquitetura, a decisão é onde ela acontece: antes da chamada, antes do registro ou nos dois.</p></div>
+<p>A minimização tem dois lugares naturais no desenho da aula 1. O primeiro é a montagem de contexto, a última caixa antes de o dado sair da organização. O segundo é o registro: ele guarda cada chamada e pode virar um depósito de dado pessoal sem que ninguém tenha decidido isso. Nesta aula eu decido o ponto e marco no diagrama. Como detectar e mascarar um nome no texto livre é implementação e fica para a D2.2. Uma pergunta orienta a decisão: algum campo da saída depende deste dado? Se nenhum depende, o dado não precisa cruzar a fronteira.</p>
+<figure class="ilustra"><figure class="diagrama forma-cadeia" aria-label="O que a tarefa usa → Antes da chamada → Antes do registro."><div class="trilha"><div class="no no-0" data-node="0"><strong>O que a tarefa usa</strong><span>Listo os campos da saída e o dado que sustenta cada um.</span></div><div class="no no-1" data-node="1"><strong>Antes da chamada</strong><span>A montagem de contexto tira o que a tarefa não usa antes de o prompt sair.</span></div><div class="no no-2" data-node="2"><strong>Antes do registro</strong><span>O registro guarda hash, tamanho e metadados da entrada, sem o texto.</span></div></div></figure><figcaption>Fluxograma do slide 6.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · Departamento, impacto e urgência não dependem do nome</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>A triagem da Fila Clara devolve departamento, impacto e urgência. O texto do chamado traz o nome de quem abriu e, às vezes, o de um colega.</dd><dt>O que fazer</dt><dd>Nenhum dos três campos depende do nome. A aplicação já sabe quem abriu o chamado pelo formulário. O desenho marca: nome cortado na montagem de contexto; registro com hash da entrada.</dd>
+<dt>Resultado</dt><dd>O nome deixa de sair para o provedor e deixa de ficar no registro. A triagem continua com tudo o que os três campos pedem. O esqueleto da demonstração ainda manda o texto inteiro; o corte é a decisão que o trio registra no desenho.</dd></dl><p>A pergunta sobre os campos da saída mostra o que pode ficar para trás.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · Minimizar não é cortar o que a tarefa usa</span><p>&quot;Então eu corto todo dado pessoal antes de chamar o modelo.&quot;</p><p>Às vezes a tarefa depende do dado. No pós-venda, o número do pedido é um campo da saída. Cortar o número quebra a tarefa; a decisão passa a ser para onde ele vai e quem o retém.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>No diagrama do trio, a montagem de contexto e o registro recebem a marca do que cada um corta.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>No Pós-venda da Loja Mandacaru, o CPF do cliente precisa chegar ao modelo?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 3 de 6</p>
+<h2>Onde o modelo roda é uma decisão de privacidade</h2>
+<p class="termo">Processamento local ou por API</p>
+<p class="definicao">Por API, o dado vai ao provedor. Local, um modelo aberto roda num servidor da organização, e o dado não sai. A escolha pesa privacidade, além de custo.</p></div>
+<p>Na aula 3, a matriz de seleção já tinha uma linha de privacidade. Aqui essa linha pode decidir sozinha. Modelo local não sai de graça: ele pede máquina, operação e atualização, e pode obrigar a usar um modelo menor. Os gpt-oss da disciplina têm pesos publicados, então podem rodar fora da Groq, e isso abre a opção local. A decisão também pode ser mista. A parte sensível segue por regra, por modelo local ou para uma pessoa, e o resto vai por API. O documento diz qual caminho cada dado segue e por quê.</p>
+<figure class="ilustra"><figure class="diagrama forma-decisao" aria-label="Depois da minimização, a pergunta é se o dado que sobra pode sair da organização. Se pode, a chamada vai por API, com retenção e país declarados. Se não pode, o modelo roda num servidor próprio, ou a parte sensível segue por outro caminho."><div class="rede"><svg class="arestas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M 25 50 H 32 M 60 50 H 66 V 24 H 73 M 66 50 V 76 H 73"/></svg><b class="seta-rede" style="left:31%;top:50%" aria-hidden="true">→</b><b class="seta-rede" style="left:71%;top:24%" aria-hidden="true">→</b><b class="seta-rede" style="left:71%;top:76%" aria-hidden="true">→</b><div class="no no-0" data-node="0"><strong>Dado que sobra</strong><span>O dado que a tarefa usa, depois da minimização.</span></div><div class="no no-1" data-node="1"><svg class="contorno-decisao" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,1 99,50 50,99 1,50"/></svg><strong>Pode sair da organização?</strong><span>Política, contrato e lei permitem enviar o dado?</span></div><div class="no no-2" data-node="2"><strong>Sim: API</strong><span>Retenção e país declarados.</span></div><div class="no no-3" data-node="3"><strong>Não: local</strong><span>Modelo aberto próprio, ou parte sensível sem modelo.</span></div></div></figure><figcaption>Fluxograma do slide 9.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · A Ouvidoria sem GPU e com parecer obrigatório</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>A prefeitura de Vila Serena não tem servidor com GPU. Contrato com provedor externo exige parecer do encarregado de dados. Os textos trazem dado de saúde.</dd><dt>O que fazer</dt><dd>Local exige comprar ou alugar máquina com GPU. API exige o parecer, com destino e retenção declarados. Um caminho misto manda à API o texto sem nome e CPF e deixa a identificação no sistema de protocolo.</dd>
+<dt>Resultado</dt><dd>O relato de saúde decide a urgência, então ele cruza a fronteira em qualquer caminho por API. Quem decide é o parecer do encarregado, e o documento do trio é o que ele lê.</dd></dl><p>Quando o dado sensível sustenta a tarefa, onde o modelo roda deixa de ser só uma conta de custo.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · Local não quer dizer seguro</span><p>&quot;Com modelo local, a privacidade está resolvida.&quot;</p><p>O dado não vai ao provedor, mas continua no registro, no banco e nos acessos da equipe. O modelo local tira um destino da tabela; as outras linhas continuam valendo.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>O trio escreve na seção 6 se a chamada vai por API, roda local ou separa a parte sensível.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>A Central de Serviços da Atlântico proíbe enviar chamado de segurança a provedor externo sem anonimização. Isso obriga a rodar tudo local?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 4 de 6</p>
+<h2>Cada chamada pode ser reconstituída depois</h2>
+<p class="termo">Rastreabilidade como requisito</p>
+<p class="definicao">Rastreabilidade é poder reconstituir cada chamada depois que ela aconteceu: identificador, modelo e versão, versão do prompt, parâmetros, tokens e custo, latência e caminho seguido.</p></div>
+<p>Na aula 1, o registro da triagem mostrou o caminho e as falhas de uma chamada. Aqui ele vira requisito. Imagine a pergunta: por que um chamado de terça-feira saiu com prioridade baixa? Para responder, a equipe precisa saber qual modelo respondeu, com qual prompt, quais parâmetros e qual caminho. O custo não precisa estar escrito em cada linha: os tokens e o modelo, com a tabela de preços datada, refazem a conta. A versão do prompt entra como hash, porque um prompt editado sem aviso muda o comportamento. A entrada é o ponto delicado: guardar o texto ajuda a reproduzir, mas guarda dado pessoal.</p>
+<figure class="ilustra"><figure class="diagrama forma-cadeia" aria-label="Identificar → Reproduzir → Explicar."><div class="trilha"><div class="no no-0" data-node="0"><strong>Identificar</strong><span>Identificador e data ligam a chamada à requisição do usuário.</span></div><div class="no no-1" data-node="1"><strong>Reproduzir</strong><span>Modelo, versão do prompt e parâmetros permitem refazer a chamada.</span></div><div class="no no-2" data-node="2"><strong>Explicar</strong><span>Tokens, latência, caminho e falhas mostram o que custou e o que aconteceu.</span></div></div></figure><figcaption>Fluxograma do slide 12.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · Uma linha do registro da triagem</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>Cada execução da triagem da Fila Clara acrescenta uma linha ao arquivo resultados/registro.jsonl.</dd><dt>O que fazer</dt><dd>A linha traz id, data, provedor, modelo, versão do prompt em hash, parâmetros, hash e tamanho da entrada, tokens, latências, caminho, falhas e resultado.</dd>
+<dt>Resultado</dt><dd>A equipe sabe qual modelo, prompt e parâmetros respondeu, e calcula o custo pelos tokens. Para refazer a chamada, busca o texto no banco de chamados e confere pelo hash.</dd></dl><p>O registro aponta para a entrada sem precisar copiá-la.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · Registrar tudo não é rastreabilidade</span><p>&quot;Para auditar, o registro guarda o prompt inteiro e a resposta completa de cada chamada.&quot;</p><p>Guardar tudo cria um segundo depósito de dado pessoal, com prazo e acesso que ninguém decidiu. Rastreabilidade pede os campos que reconstituem a chamada, cada um com motivo.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>O trio escreve, abaixo da tabela da seção 6, a lista de campos que cada chamada registra.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>O registro guarda só o hash da entrada. Como a equipe confere que um texto do banco foi o texto triado?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 5 de 6</p>
+<h2>O ADR de uma decisão com modelo tem validade</h2>
+<p class="termo">Registro de decisão com modelo</p>
+<p class="definicao">O ADR registra contexto, decisão, alternativas e consequências. Quando a decisão envolve modelo, ele registra também os modelos medidos como alternativa, o identificador exato e a condição que obriga a revisão.</p></div>
+<p>A turma conhece o formato desde Desenvolvimento Assistido por IA. O que muda com modelo é a validade. Uma decisão sobre banco de dados pode valer anos. Uma decisão sobre modelo vale até o provedor mudar a versão, o preço ou o catálogo. Por isso o modelo da disciplina, modelos/adr.md, tem duas seções a mais: modelo e versão, e condição de revisão. A condição precisa ser um fato que alguém consegue observar, como um aviso de descontinuação, um preço novo ou um volume acima de um número. &quot;Rever quando for preciso&quot; não é condição, porque ninguém sabe quando o fato aconteceu.</p>
+<figure class="ilustra"><figure class="diagrama forma-ciclo" aria-label="Decidir com evidência → Fixar a versão → Vigiar a condição. Retorno: A condição aconteceu: um novo ADR substitui o anterior."><div class="trilha"><div class="no no-0" data-node="0"><strong>Decidir com evidência</strong><span>A decisão cita a medição e os modelos considerados.</span></div><div class="no no-1" data-node="1"><strong>Fixar a versão</strong><span>O ADR traz o identificador exato do modelo, do provedor e do prompt.</span></div><div class="no no-2" data-node="2"><strong>Vigiar a condição</strong><span>Nova versão, preço, volume ou descontinuação reabrem a decisão.</span></div></div><div class="retorno"><svg viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><path d="M 960 5 V 25 H 40 V 5"/><path d="M32 13 L40 5 L48 13"/></svg><span>A condição aconteceu: um novo ADR substitui o anterior</span></div></figure><figcaption>Fluxograma do slide 15.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · Uma escolha de modelo que venceu em 16/08/2026</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>Imagine um ADR que escolheu llama-3.3-70b-versatile na Groq para a triagem. A condição de revisão dizia &quot;descontinuação do modelo no plano usado&quot;.</dd><dt>O que fazer</dt><dd>A Groq descontinuou esse modelo em 16/08/2026 nos planos gratuito e de desenvolvedor e sugeriu os gpt-oss como substitutos. A condição aconteceu.</dd>
+<dt>Resultado</dt><dd>A equipe sabe o que fazer: medir o substituto no mesmo critério de aceite e escrever um ADR novo, que substitui o anterior. Sem a condição escrita, a troca vira urgência sem histórico.</dd></dl><p>A condição de revisão transforma uma mudança do provedor em tarefa prevista.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · ADR não é ata de reunião</span><p>&quot;O ADR conta tudo o que o trio discutiu.&quot;</p><p>O ADR registra uma decisão, as alternativas reais e as consequências. Discussão sem decisão, ou alternativa que ninguém considerou de verdade, alonga o texto e não ajuda quem vai rever.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>Cada pessoa escolhe uma decisão do documento do trio e anota no registro individual o rascunho do ADR.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>&quot;Rever a escolha do modelo se a qualidade cair&quot; é uma condição de revisão que funciona?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 6 de 6</p>
+<h2>Outro trio tenta contestar cada decisão</h2>
+<p class="termo">Revisão de arquitetura entre pares</p>
+<p class="definicao">Na revisão entre pares, um trio de outro caso lê o documento com um checklist e procura decisão sem número ou sem critério. O trio autor responde a cada item e ajusta o documento.</p></div>
+<p>O checklist tem oito itens, um para cada promessa do documento: degrau, modelo, custo e latência, efeito das otimizações, falhas, destino do dado, registro e a chance de contestar. O revisor de outro caso é proposital. Quem tem o mesmo caso tende a aceitar as mesmas premissas; quem vem de fora pergunta o óbvio. A revisão não dá nota. Ela produz o revisao.md que entra na Atividade 2, com a resposta do trio a cada item. Um bom item de revisão aponta uma frase do documento e diz o que falta para conferir.</p>
+<figure class="ilustra"><figure class="diagrama forma-cadeia" aria-label="Ler com o checklist → Contestar com o documento → Responder e ajustar."><div class="trilha"><div class="no no-0" data-node="0"><strong>Ler com o checklist</strong><span>O trio revisor marca sim ou não em cada item e anota a evidência ou a lacuna.</span></div><div class="no no-1" data-node="1"><strong>Contestar com o documento</strong><span>Cada lacuna aponta a seção e o número que falta.</span></div><div class="no no-2" data-node="2"><strong>Responder e ajustar</strong><span>O trio autor responde item a item e muda o documento ou explica por que mantém.</span></div></div></figure><figcaption>Fluxograma do slide 18.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · Uma revisão no documento da Fila Clara</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>Num documento de exemplo da Fila Clara, a seção 4 diz &quot;custo mensal baixo e latência aceitável&quot;, e a seção 6 diz &quot;dados protegidos&quot;.</dd><dt>O que fazer</dt><dd>O revisor marca não em dois itens. Custo: faltam o número, a conta e o volume de 3.000 chamados por mês. Dado: falta dizer que o nome vai à Groq e quem o retém.</dd>
+<dt>Resultado</dt><dd>O trio autor responde com a conta da calculadora e com uma linha nova na tabela da seção 6. Cada uma das duas decisões passa a ter algo que outra pessoa confere.</dd></dl><p>A revisão troca adjetivo por número e por destino declarado.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · Revisão não é correção de texto</span><p>&quot;Revisar é corrigir português e formatação.&quot;</p><p>O checklist procura decisão sem evidência. Um documento bem escrito pode reprovar em todos os itens, e um documento seco pode passar em todos.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>O trio entrega o documento ao trio par que o professor indicar e revisa o documento que receber.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>O revisor discorda do degrau escolhido pelo trio. O trio autor precisa mudar a decisão?</p></div>
+</section>
+<section class="secao"><h2>Glossário da aula</h2><div class="rolagem"><table><thead><tr><th>Termo</th><th>O que é</th></tr></thead><tbody><tr><td>Minimização</td><td>Enviar ao modelo só o dado necessário para a tarefa.</td></tr><tr><td>LGPD</td><td>Lei Geral de Proteção de Dados Pessoais, Lei 13.709/2018.</td></tr><tr><td>Modelo aberto</td><td>Modelo com pesos publicados, que pode rodar fora do provedor original.</td></tr><tr><td>Rastreabilidade</td><td>Capacidade de reconstituir uma chamada: modelo, versão do prompt, parâmetros, custo, latência e identificador.</td></tr><tr><td>Versão fixada</td><td>Uso de um identificador de modelo que não muda sem aviso.</td></tr><tr><td>ADR</td><td>Architecture Decision Record: registro curto de uma decisão, com contexto, alternativas e consequências.</td></tr></tbody></table></div></section>
+<section class="pratica">
+<div class="cab-pratica"><h2>Prática 1 · O registro com o texto</h2></div>
+<p><b>Objetivo.</b> Ler a linha que uma chamada deixa no registro quando ele guarda o texto do chamado.</p>
+<ol class="passos"><li><div><p>Abra o terminal em <code>ferramenta/</code> e rode o comando do ato 1, que guarda o texto no registro.</p><pre>python triagem.py &quot;Aqui é o Jonas Prado, da bancada 3 da Oficina: o fio da serra está desencapado e soltando faísca.&quot; --provedor groq --registrar-texto --zerar-disjuntor</pre></div></li><li><div><p>Abra a última linha do registro. No PowerShell, use o comando abaixo.</p><pre>Get-Content resultados/registro.jsonl -Tail 1</pre><p class="obs">No macOS ou Linux: <code>tail -n 1 resultados/registro.jsonl</code>.</p></div></li><li><div><p>Marque os campos que reconstituem a chamada e os campos que guardam dado de uma pessoa.</p></div></li></ol>
+<div class="quadro"><span class="rot">O que observar</span><ul><li><span>A linha tem <code>id</code>, <code>quando</code>, <code>provedor</code>, <code>modelo</code>, <code>versao_prompt</code>, <code>parametros</code>, tokens, latências, <code>caminho</code>, <code>falhas</code> e <code>resultado</code>.</span></li><li><span>O campo <code>entrada_texto</code> guarda o nome Jonas Prado.</span></li><li><span>Com quais campos você reconstitui a chamada sem ler o texto?</span></li></ul></div>
+<div class="quadro"><span class="rot">Saída registrada</span><p>Ainda não há saída registrada do ato 1: ela entra depois do ensaio do professor. Até lá, compare a sua execução com a demonstração da aula, campo a campo.</p></div>
+<div class="quadro aviso"><span class="rot">Plano B</span><ul><li><span>Sem chave da Groq: no ato 1, troque <code>--provedor groq</code> por <code>--provedor gemini</code> e acrescente <code>--modelo</code> e <code>--reserva</code> com o nome que o console do Google AI Studio mostra.</span></li><li><span>Sem nenhuma API: no ato 1, troque <code>--provedor groq</code> por <code>--provedor simulado</code>. O caminho e o registro são os mesmos, mas a resposta é a esperada do caso: anote simulação, não resultado de modelo.</span></li><li><span>O <code>triagem.py</code> não reproduz gravação: no ato 1, a opção <code>--gravado</code> não existe, porque ela é do <code>medir.py</code>.</span></li><li><span>No simulado, um texto fora das entradas de teste recebe resposta fixa, <code>outro</code>, 1 e 1, e a checagem de coerência marca revisão humana. Isso é simulação, não resultado de modelo.</span></li></ul></div>
+<div class="quadro certo"><span class="rot">Está pronto quando</span><p>Você marcou, na linha do registro, os campos que reconstituem a chamada e os que guardam dado pessoal.</p></div>
+
+</section>
+<section class="pratica">
+<div class="cab-pratica"><h2>Prática 2 · O registro com hash</h2></div>
+<p><b>Objetivo.</b> Rodar a mesma chamada sem guardar o texto e comparar as duas linhas do registro.</p>
+<ol class="passos"><li><div><p>Rode o comando do ato 2: o mesmo texto, sem <code>--registrar-texto</code>.</p><pre>python triagem.py &quot;Aqui é o Jonas Prado, da bancada 3 da Oficina: o fio da serra está desencapado e soltando faísca.&quot; --provedor groq --zerar-disjuntor</pre></div></li><li><div><p>Ponha as duas últimas linhas do registro lado a lado. No PowerShell, use o comando abaixo.</p><pre>Get-Content resultados/registro.jsonl -Tail 2</pre><p class="obs">No macOS ou Linux: <code>tail -n 2 resultados/registro.jsonl</code>.</p></div></li><li><div><p>Compare as duas linhas campo a campo.</p></div></li></ol>
+<div class="quadro"><span class="rot">O que observar</span><ul><li><span>As duas linhas têm o mesmo <code>entrada_sha256</code>, o mesmo <code>entrada_caracteres</code> e a mesma <code>versao_prompt</code>; o <code>id</code> muda.</span></li><li><span>Só a linha do ato 1 tem <code>entrada_texto</code>.</span></li><li><span>O nome foi ao provedor nos dois atos: o registro mudou, o destino do dado não.</span></li><li><span>Hash de texto curto não é anonimização: quem tem o texto candidato recalcula o hash e confirma.</span></li></ul></div>
+<div class="quadro"><span class="rot">Saída registrada</span><p>Ainda não há saída registrada do ato 2: ela entra depois do ensaio do professor. Até lá, compare a sua execução com a demonstração da aula, campo a campo.</p></div>
+<div class="quadro aviso"><span class="rot">Plano B</span><ul><li><span>Sem chave da Groq: no ato 2, troque <code>--provedor groq</code> por <code>--provedor gemini</code> e acrescente <code>--modelo</code> e <code>--reserva</code> com o nome que o console do Google AI Studio mostra.</span></li><li><span>Sem nenhuma API: no ato 2, troque <code>--provedor groq</code> por <code>--provedor simulado</code>. O caminho e o registro são os mesmos, mas a resposta é a esperada do caso: anote simulação, não resultado de modelo.</span></li><li><span>O <code>triagem.py</code> não reproduz gravação: no ato 2, a opção <code>--gravado</code> não existe, porque ela é do <code>medir.py</code>.</span></li></ul></div>
+<div class="quadro certo"><span class="rot">Está pronto quando</span><p>Você escreveu em uma frase o que o registro deixou de guardar e para onde o nome foi nos dois atos.</p></div>
+<div class="quadro marca"><span class="rot">Para ir além</span><p>Escreva onde ficaria o ponto de minimização que tira o nome antes da chamada, e o que a triagem perderia com isso.</p></div>
+</section>
+<section class="pratica">
+<div class="cab-pratica"><h2>Prática 3 · Um ADR de uma decisão sua</h2></div>
+<p><b>Objetivo.</b> Registrar uma decisão com modelo de forma que outra pessoa consiga contestar.</p>
+<ol class="passos"><li><div><p>Escolha uma decisão com modelo do seu trabalho, sem dado do empregador. Sem decisão assim, use um caso de <code>casos/</code> diferente do caso do seu trio.</p></div></li><li><div><p>Desenhe o caminho de cada dado sensível: o que sai da organização, para onde vai, quem retém e por quanto tempo.</p></div></li><li><div><p>Marque o ponto de minimização: antes da chamada, antes do registro ou nos dois.</p></div></li><li><div><p>Copie <code>modelos/adr.md</code> e preencha contexto, decisão, alternativas, consequências, modelo e versão, e condição de revisão.</p></div></li></ol>
+<div class="quadro"><span class="rot">O que observar</span><ul><li><span>Cada alternativa descartada tem um número ou um critério?</span></li><li><span>A condição de revisão diz qual fato obriga a reabrir a decisão?</span></li><li><span>Prazo de retenção do provedor desconhecido vira N/D, com o nome de quem precisa informar.</span></li></ul></div>
+
+
+<div class="quadro certo"><span class="rot">Está pronto quando</span><p>O ADR tem as seis seções preenchidas, e cada alternativa descartada cita o número ou o critério que a descartou.</p></div>
+<div class="quadro marca"><span class="rot">Para ir além</span><p>Peça a um colega de outro trio que leia o ADR com <code>modelos/checklist-revisao.md</code> e responda a cada item que ele apontar.</p></div>
+</section>
+<section class="secao"><h2>Autoavaliação</h2>
+<p>Marque o que você já consegue fazer sem consultar o material. O que ficar em branco indica o conceito para reler.</p>
+<ul class="checklist"><li><span>Consigo dizer, para cada dado, se ele sai da organização, para onde vai e quem o retém.</span></li><li><span>Consigo escolher onde a minimização acontece: antes da chamada, antes do registro ou nos dois.</span></li><li><span>Consigo comparar processamento local e por API pelo destino do dado, além de custo e qualidade.</span></li><li><span>Consigo listar os campos que reconstituem uma chamada depois que ela aconteceu.</span></li><li><span>Consigo escrever um ADR com o identificador exato do modelo e a condição de revisão.</span></li><li><span>Consigo revisar o documento de outro trio e apontar decisão sem número ou sem critério.</span></li></ul>
+<h2>Respostas das perguntas</h2><div class="resp"><p><b>1. No caso da Ouvidoria de Vila Serena, que dado do README pede a linha mais cuidadosa da tabela?</b><br>O dado de saúde, que o README marca como dado pessoal sensível, e a identidade de quem denuncia. Para cada um, a tabela diz se sai, para onde vai e quem retém.</p><p><b>2. No Pós-venda da Loja Mandacaru, o CPF do cliente precisa chegar ao modelo?</b><br>Não. A saída tem intenção, pedido e precisa_humano, e nenhum desses campos usa o CPF. O número do pedido fica, porque é campo da saída.</p><p><b>3. A Central de Serviços da Atlântico proíbe enviar chamado de segurança a provedor externo sem anonimização. Isso obriga a rodar tudo local?</b><br>Não. A restrição vale para os chamados de segurança. O desenho pode separar esses chamados antes da chamada, por regra ou modelo local, e mandar o resto por API.</p><p><b>4. O registro guarda só o hash da entrada. Como a equipe confere que um texto do banco foi o texto triado?</b><br>Calcula o hash do texto do banco e compara com o do registro. Se forem iguais, o texto é o mesmo. O hash confirma a entrada sem guardar a entrada.</p><p><b>5. &quot;Rever a escolha do modelo se a qualidade cair&quot; é uma condição de revisão que funciona?</b><br>Ainda não: falta o número e o jeito de medir. &quot;Rever se a medição mensal nas 15 entradas da Fila Clara ficar abaixo do critério de aceite&quot; já pode ser conferida por outra pessoa.</p><p><b>6. O revisor discorda do degrau escolhido pelo trio. O trio autor precisa mudar a decisão?</b><br>Não precisa. Precisa responder com a evidência que sustenta a decisão. Se a evidência não existir, a resposta é ajustar o documento.</p></div>
+<h2>Para ler depois</h2><ul><li>Barberá, “AI Privacy Risks &amp; Mitigations: Large Language Models (LLMs)” (EDPB, 2025): risco de privacidade analisado por fluxo de dado, sob a lei europeia. <a href="https://www.edpb.europa.eu/our-work-tools/our-documents/support-pool-experts-projects/ai-privacy-risks-mitigations-large_en">https://www.edpb.europa.eu/our-work-tools/our-documents/support-pool-experts-projects/ai-privacy-risks-mitigations-large_en</a></li><li>ANPD, “Radar Tecnológico nº 3: IA Generativa” (2024): a leitura da IA generativa pela LGPD. <a href="https://www.gov.br/anpd/pt-br/centrais-de-conteudo/documentos-tecnicos-orientativos/radar_tecnologico_ia_generativa_anpd.pdf">https://www.gov.br/anpd/pt-br/centrais-de-conteudo/documentos-tecnicos-orientativos/radar_tecnologico_ia_generativa_anpd.pdf</a></li></ul>
+</section></main></body></html>

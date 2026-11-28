@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glossário · D2.1</title><link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="material.css">
+<style>:root{--accent:#e2231a;--accent-soft:#ff5a4d}</style></head><body><main>
+<header class="hero"><div class="kicker">CESAR School · Pós-graduação · 2026</div><h1>Glossário</h1><p class="sub">D2.1 · Arquitetura de Aplicações com LLMs</p></header>
+<section class="secao"><p>Termos em inglês aparecem como o mercado usa. A explicação vem primeiro em português.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Explicação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LLM</td>
+<td>Modelo de linguagem grande. Aqui é um componente do sistema, chamado por API.</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>Pedaço de texto que o modelo lê e escreve. O provedor cobra por token de entrada e de saída.</td>
+</tr>
+<tr>
+<td>Janela de contexto</td>
+<td>Quantidade máxima de tokens que o modelo lê numa chamada.</td>
+</tr>
+<tr>
+<td>Não determinismo</td>
+<td>A mesma entrada pode gerar respostas diferentes em execuções diferentes.</td>
+</tr>
+<tr>
+<td>Validação de saída</td>
+<td>Conferência da resposta do modelo contra um contrato antes de outro componente usá-la.</td>
+</tr>
+<tr>
+<td>Saída estruturada</td>
+<td>Resposta num formato que um programa lê, como JSON com campos definidos.</td>
+</tr>
+<tr>
+<td>Critério de aceite</td>
+<td>Condição verificável que diz se uma resposta serve.</td>
+</tr>
+<tr>
+<td>Degrau</td>
+<td>Nível da escada de decisão: sem modelo, chamada única, contexto montado, RAG, workflow, agente.</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>Retrieval-Augmented Generation: o sistema busca trechos numa base e os coloca no contexto antes de chamar o modelo.</td>
+</tr>
+<tr>
+<td>Workflow</td>
+<td>Sequência fixa de etapas, algumas com modelo. O código decide a ordem.</td>
+</tr>
+<tr>
+<td>Agente</td>
+<td>Sistema em que o modelo decide o próximo passo e as ferramentas que usa.</td>
+</tr>
+<tr>
+<td>Benchmark</td>
+<td>Conjunto público de testes que compara modelos numa tarefa genérica.</td>
+</tr>
+<tr>
+<td>Modelo aberto</td>
+<td>Modelo com pesos publicados, que pode rodar fora do provedor original.</td>
+</tr>
+<tr>
+<td>Cascata</td>
+<td>Padrão de custo: o modelo pequeno tenta primeiro, e o grande só recebe o que o pequeno não resolveu.</td>
+</tr>
+<tr>
+<td>Roteamento</td>
+<td>Aqui: escolher o modelo pela dificuldade ou pelo custo da entrada.</td>
+</tr>
+<tr>
+<td>Latência</td>
+<td>Tempo entre o pedido e a resposta.</td>
+</tr>
+<tr>
+<td>TTFT</td>
+<td>Time to first token: tempo até o primeiro token da resposta.</td>
+</tr>
+<tr>
+<td>Streaming</td>
+<td>Envio da resposta em partes, à medida que o modelo gera.</td>
+</tr>
+<tr>
+<td>Timeout</td>
+<td>Tempo máximo de espera antes de desistir da chamada.</td>
+</tr>
+<tr>
+<td>Cache de resposta</td>
+<td>Guardar a resposta de uma entrada repetida e devolver sem chamar o modelo.</td>
+</tr>
+<tr>
+<td>Cache de prefixo</td>
+<td>Desconto ou atalho do provedor quando o início do prompt se repete entre chamadas.</td>
+</tr>
+<tr>
+<td>Processamento em lote</td>
+<td>Batch: enviar muitas entradas para processar sem resposta imediata, em geral mais barato.</td>
+</tr>
+<tr>
+<td>Limite de taxa</td>
+<td>Rate limit: quantidade máxima de requisições ou tokens por minuto. O erro típico é 429.</td>
+</tr>
+<tr>
+<td>Retry com backoff</td>
+<td>Nova tentativa depois de uma espera que cresce a cada falha.</td>
+</tr>
+<tr>
+<td>Disjuntor</td>
+<td>Circuit breaker: depois de várias falhas seguidas, o sistema para de chamar o componente por um tempo.</td>
+</tr>
+<tr>
+<td>Fallback</td>
+<td>Caminho de reserva quando o caminho principal falha.</td>
+</tr>
+<tr>
+<td>Degradação controlada</td>
+<td>O sistema entrega menos, mas entrega, e avisa o usuário.</td>
+</tr>
+<tr>
+<td>Humano no circuito</td>
+<td>Uma pessoa confere ou decide quando o sistema não tem confiança.</td>
+</tr>
+<tr>
+<td>Dependência de fornecedor</td>
+<td>Lock-in: custo de trocar de provedor ou de modelo.</td>
+</tr>
+<tr>
+<td>Versão fixada</td>
+<td>Uso de um identificador de modelo que não muda sem aviso.</td>
+</tr>
+<tr>
+<td>Rastreabilidade</td>
+<td>Capacidade de reconstituir uma chamada: modelo, versão do prompt, parâmetros, custo, latência e identificador.</td>
+</tr>
+<tr>
+<td>Minimização</td>
+<td>Enviar ao modelo só o dado necessário para a tarefa.</td>
+</tr>
+<tr>
+<td>LGPD</td>
+<td>Lei Geral de Proteção de Dados Pessoais, Lei 13.709/2018.</td>
+</tr>
+<tr>
+<td>ADR</td>
+<td>Architecture Decision Record: registro curto de uma decisão, com contexto, alternativas e consequências.</td>
+</tr>
+</tbody>
+</table></div></section><footer>D2.1 · Victor Hugo Wanderley Freire · CESAR School · Material didático em português brasileiro.</footer>
+</main></body></html>

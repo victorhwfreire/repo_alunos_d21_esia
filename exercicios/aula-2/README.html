@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prática da aula 2: Escolher o degrau mínimo · D2.1</title><link rel="stylesheet" href="../../estilo.css"><link rel="stylesheet" href="../../material.css">
+<style>:root{--accent:#e2231a;--accent-soft:#ff5a4d}</style></head><body><main>
+<header class="hero"><div class="kicker">CESAR School · Pós-graduação · 2026</div><h1>Prática da aula 2: Escolher o degrau mínimo</h1><p class="sub">D2.1 · Arquitetura de Aplicações com LLMs</p></header>
+<section class="secao"><p>Disciplina: D2.1 Arquitetura de Aplicações com LLMs · Encontro: 28/11/2026, 9h · Professor: Victor Hugo Wanderley Freire</p>
+<h2 id="objetivo">Objetivo</h2>
+<p>Escolher o degrau mínimo que resolve cinco problemas curtos e o caso do trio, com o critério que impede o degrau abaixo.</p>
+<h2 id="vinculo-com-a-aula">Vínculo com a aula</h2>
+<ul>
+<li>conceito 1, slides 3 a 5: a escada de seis degraus, de 0 a 5;</li>
+<li>conceitos 2 e 3, slides 6 a 11: os seis critérios e o preço de cada degrau;</li>
+<li>conceitos 4 a 6, slides 12 a 20: RAG, workflow, agente e o degrau sem modelo;</li>
+<li>demonstração dos slides 21 e 22: a Fila Clara no degrau 0 e no degrau 1;</li>
+<li>prática acompanhada do slide 23: a seção 2 preenchida para a Fila Clara.</li>
+</ul>
+<h2 id="ponto-de-partida">Ponto de partida</h2>
+<ul>
+<li>os cinco problemas da seção Entrada;</li>
+<li>o caso do trio em <code>casos/</code> e o documento com a seção 1 da aula 1;</li>
+<li>o modelo <code>modelos/documento-arquitetura.md</code>, seção 2;</li>
+<li>o que o trio escreve: a tabela dos cinco problemas e a seção 2 do documento.</li>
+</ul>
+<h2 id="entrada">Entrada</h2>
+<p>Cinco problemas fictícios, fora dos casos da disciplina, e depois o <code>README.md</code> do caso do trio em <code>casos/</code>.</p>
+<ol>
+<li>
+<p>Uma rede de academias classifica os comentários da pesquisa mensal de satisfação em elogio, reclamação ou sugestão, com um tema: aparelhos, limpeza, professores ou horário. O relatório sai uma vez por mês, e um comentário mal classificado não muda a decisão da gerência.</p>
+</li>
+<li>
+<p>Uma transportadora recebe 200.000 notas fiscais eletrônicas por mês, em XML no leiaute oficial, e copia o CNPJ do destinatário, o peso e o valor do frete para a cobrança.</p>
+</li>
+<li>
+<p>A secretaria de uma universidade recebe pedidos de aproveitamento de disciplina, com o histórico escolar e as ementas cursadas. Em todo pedido, a equipe lista as disciplinas do histórico, compara cada ementa com a do curso e redige o parecer que o coordenador assina.</p>
+</li>
+<li>
+<p>Os advogados de um escritório querem perguntar em texto livre sobre os 40.000 pareceres internos e receber a resposta com o parecer de origem. Entram cerca de 100 pareceres novos por semana.</p>
+</li>
+<li>
+<p>No chat de uma distribuidora de energia, o cliente pergunta em texto livre sobre a própria conta, como "por que veio mais alta?". A resposta usa o consumo dos últimos 6 meses e a tarifa do cliente, que estão no sistema de faturamento.</p>
+</li>
+</ol>
+<h2 id="saida-esperada">Saída esperada</h2>
+<p>Na pasta <code>entregas/trio-N/</code>:</p>
+<ul>
+<li><code>documento-arquitetura.md</code>, com a seção 2 preenchida para o caso do trio;</li>
+<li><code>aula-2/cinco-problemas.md</code>, com uma linha por problema: degrau mínimo e critério decisivo;</li>
+<li><code>aula-2/registro-seu-nome.md</code>, um por pessoa, a partir de <code>exercicios/aula-2/registro.md</code>.</li>
+</ul>
+<h2 id="criterio-de-pronto">Critério de pronto</h2>
+<ul>
+<li>[ ] <code>cinco-problemas.md</code> tem os 5 problemas, cada um com o número do degrau, de 0 a 5;</li>
+<li>[ ] cada problema cita pelo menos 1 dos seis critérios como decisivo;</li>
+<li>[ ] cada problema com degrau acima de 0 diz, em uma frase, por que o degrau abaixo não resolve;</li>
+<li>[ ] os cinco degraus do trio foram postados no chat da aula;</li>
+<li>[ ] a tabela da seção 2 do documento tem as quatro linhas preenchidas;</li>
+<li>[ ] a seção 2 diz se alguma parte do caso sai com regra, sem modelo, e qual parte.</li>
+</ul>
+<h2 id="tempo-estimado">Tempo estimado</h2>
+<p>52 minutos em trio, depois de 25 de prática acompanhada: 20 para os cinco problemas, 25 para a seção 2 do caso, 7 para o registro. Divisão planejada, não cronometrada.</p>
+<h2 id="passos">Passos</h2>
+<ol>
+<li>Leia os cinco problemas e marque, em cada um, os critérios que empurram para cima e os que seguram embaixo.</li>
+<li>Escreva em <code>aula-2/cinco-problemas.md</code> o degrau mínimo de cada problema e o critério decisivo.</li>
+<li>Poste no chat da aula os cinco degraus do trio, na ordem dos problemas.</li>
+<li>Releia o README do caso e o diagrama v1 e preencha a tabela da seção 2 do documento.</li>
+<li>Marque se alguma parte do caso sai com regra. Cada pessoa preenche o registro.</li>
+</ol>
+<h2 id="plano-b">Plano B</h2>
+<ul>
+<li>trio com duas pessoas: uma redige e a outra confere cada degrau contra os seis critérios;</li>
+<li>trio sem consenso num problema: registre os dois degraus, com o critério de cada lado, e poste os dois no chat;</li>
+<li>sem o documento da aula 1 em mãos: preencha a seção 2 numa cópia nova do modelo e junte as duas depois;</li>
+<li>sem Python ou sem API: a prática não roda comando nem chama a API.</li>
+</ul>
+<h2 id="extensao-opcional">Extensão opcional</h2>
+<ul>
+<li>escreva em pseudocódigo a regra sem modelo para a parte do caso que ela resolve e liste 2 entradas de teste que ela erraria sem avisar. Não vale ponto extra.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>diagrama v1 e tabela de componentes da aula 1, na seção 1 do documento;</li>
+<li>leitura do README do caso do trio, com volume, tempo de resposta e custo do erro.</li>
+</ul>
+<h2 id="entrega">Entrega</h2>
+<p>A prática não tem nota nem prazo. Guarde o documento e o registro: as duas atividades avaliativas de <a href="../../avaliacao.html">avaliacao.md</a> partem deles.</p></section><footer>D2.1 · Victor Hugo Wanderley Freire · CESAR School · Material didático em português brasileiro.</footer>
+</main></body></html>

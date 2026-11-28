@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Estudo dirigido · Aula 2</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&display=swap"><style>
+.diagrama{margin:24px 0;max-width:1120px;width:100%;position:relative}
+.diagrama .trilha{display:flex;align-items:stretch;gap:22px}
+.diagrama .no{min-width:0;border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--panel);display:flex;flex-direction:column;justify-content:center;gap:12px;position:relative;z-index:1}
+.diagrama .no strong{font-size:23px;line-height:1.22;font-weight:700}
+.diagrama .no span{font-size:22px;line-height:1.4;overflow-wrap:anywhere}
+.diagrama .trilha .no{flex:1}
+.diagrama .trilha .no:not(:last-child)::after{content:'→';position:absolute;right:-23px;top:42%;font-size:27px;color:var(--accent-soft)}
+.diagrama .no:last-child{border:2px solid var(--accent-soft);background:var(--panel-2)}
+.slide.mecanismo .diagrama .trilha .no{min-height:155px}
+.slide.caso .diagrama .trilha .no{min-height:245px;justify-content:flex-start}
+.slide.limite .diagrama .trilha .no{min-height:175px;justify-content:flex-start}
+.slide.limite .diagrama{margin:18px 0}
+.slide:not(.conceitual) .diagrama .no{min-height:110px}
+.forma-mapa .trilha{gap:13px}.forma-mapa .trilha .no{padding:15px 11px;justify-content:flex-start;gap:12px}
+.forma-mapa .trilha .no:not(:last-child)::after{right:-15px;font-size:23px}
+.forma-mapa .no strong{font-size:19px}.forma-mapa .no span{font-size:18px;line-height:1.35}
+.mapa-num{font-size:17px;color:var(--accent-soft);letter-spacing:.06em}
+.chegada{margin:2px 0 10px;padding:15px 20px;border-left:4px solid var(--accent-soft);background:var(--panel-2);font-size:24px;line-height:1.35;max-width:1120px}
+.retorno{height:62px;position:relative;text-align:center}.retorno svg{width:100%;height:32px;display:block}.retorno path{fill:none;stroke:var(--accent-soft);stroke-width:2}.retorno span{font-size:18px;line-height:1.3;color:var(--muted)}
+.rede{display:grid;grid-template-columns:43% 14% 43%;grid-template-rows:1fr 1fr;gap:22px 0;position:relative;min-height:270px}
+.arestas{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.arestas path{fill:none;stroke:var(--accent-soft);stroke-width:2;vector-effect:non-scaling-stroke}
+.seta-rede{position:absolute;transform:translate(-50%,-52%);font-size:25px;font-weight:400;color:var(--accent-soft);line-height:1}
+.rede .no{padding:17px 20px;min-height:0!important}.rede .no span{font-size:21px;line-height:1.35}
+.forma-convergencia .no-0{grid-area:1/1}.forma-convergencia .no-1{grid-area:2/1}.forma-convergencia .no-2{grid-area:1/3/3/4;align-self:center;min-height:160px!important}
+.forma-ramificacao .no-0{grid-area:1/1/3/2;align-self:center;min-height:160px!important}.forma-ramificacao .no-1{grid-area:1/3}.forma-ramificacao .no-2{grid-area:2/3}
+.forma-leque .rede{grid-template-rows:1fr 1fr 1fr;gap:15px 0;min-height:300px}.forma-leque .no-0{grid-area:1/1/4/2;align-self:center;min-height:160px!important}.forma-leque .no-1{grid-area:1/3}.forma-leque .no-2{grid-area:2/3}.forma-leque .no-3{grid-area:3/3}.forma-leque .no:not(:first-of-type){padding:12px 18px;gap:6px}.forma-leque .no span{font-size:20px}.forma-leque .no strong{font-size:21px}
+.forma-decisao .rede{grid-template-columns:25% 8% 27% 13% 27%;grid-template-rows:1fr 1fr;min-height:285px;gap:24px 0}
+.forma-decisao .no-0{grid-area:1/1/3/2;align-self:center}.forma-decisao .no-1{grid-area:1/3/3/4;align-self:center;background:transparent;border:0;padding:30px 24px;text-align:center;isolation:isolate;min-height:215px!important;justify-content:center;gap:8px}
+.contorno-decisao{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}.contorno-decisao polygon{fill:var(--panel);stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.forma-decisao .no-1 strong{font-size:19px;max-width:190px;align-self:center}.forma-decisao .no-1 span{font-size:18px;max-width:174px;margin:0 auto}
+.forma-decisao .no-2{grid-area:1/5}.forma-decisao .no-3{grid-area:2/5}.forma-decisao .no strong{font-size:21px}.forma-decisao .no span{font-size:20px}
+.slide.demonstracao .diagrama .no span{font-size:22px}.slide.demonstracao .step{font-size:19px}
+@media(max-width:700px){
+ .diagrama .trilha{flex-direction:column;gap:22px}.diagrama .trilha .no{padding:17px;min-height:0!important}.diagrama .trilha .no:not(:last-child)::after{content:'↓';right:48%;top:auto;bottom:-25px}.diagrama .no strong{font-size:21px}.diagrama .no span{font-size:19px}
+ .rede,.forma-leque .rede,.forma-decisao .rede{display:flex;flex-direction:column;gap:16px;min-height:0}.rede .no{width:100%;min-height:0!important;align-self:stretch}.arestas,.seta-rede{display:none}
+ .forma-decisao .no-1{padding:35px;min-height:200px!important}.forma-decisao .no-1 span{max-width:175px}.forma-decisao .no-1 strong{max-width:200px;margin:0 auto}.forma-leque .no-0{min-height:0!important}
+ .forma-convergencia .no-2::before{content:'As duas observações levam a';font-size:16px;color:var(--muted)}
+ .forma-ramificacao .no:not(.no-0)::before,.forma-leque .no:not(.no-0)::before{content:'A partir da mesma entrada';font-size:16px;color:var(--muted)}
+ .forma-ciclo .retorno svg{display:none}.retorno{height:auto;margin-top:16px;border-top:1px solid var(--accent-soft);padding-top:10px}.retorno span::before{content:'↶ '}.forma-orcamento .retorno span::before{content:''}
+ .chegada{font-size:21px}.forma-mapa .no span{font-size:19px}
+}
+@media print{
+ .diagrama .no,.diagrama .no:last-child{background:#f6f6f6;color:#111;border-color:#777}.diagrama .no:last-child{border-color:#9b2019}.diagrama .trilha .no::after,.mapa-num{color:#9b2019}.chegada{background:#f6f6f6;color:#111;border-color:#9b2019}.retorno span{color:#444}.arestas path,.retorno path{stroke:#9b2019}.contorno-decisao polygon{fill:#f6f6f6;stroke:#777}.forma-decisao .no-1{background:transparent}.forma-convergencia .rede,.forma-ramificacao .rede,.forma-leque .rede,.forma-decisao .rede{break-inside:avoid}
+}
+
+:root{
+  --papel:#FFFFFF; --superficie-2:#F8F7F6; --superficie-3:#F1F0EE;
+  --tinta:#0C0B0A; --texto:#2A2825; --tinta-2:#403E3B; --tinta-3:#5C5955;
+  --linha:#E4E2DF; --linha-forte:#A5A19C;
+  --marca:#FF6002; --marca-tx:#DD3805; --marca-forte:#B32C04; --marca-suave:#FFF2EB;
+  --aviso:#8A5A00; --aviso-suave:#FEF4E1; --certo:#1F7A45; --certo-suave:#E7F6EE;
+  --f-texto:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --f-codigo:"Cascadia Mono",Consolas,"SFMono-Regular",ui-monospace,monospace;
+  --raio:12px;
+  color-scheme:light;
+}
+@page{size:A4;margin:16mm 15mm 18mm}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--papel);color:var(--texto);font-family:var(--f-texto);font-size:16px;line-height:1.6}
+main{max-width:820px;margin:0 auto;padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{color:var(--tinta);line-height:1.18;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,5vw,2.5rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.3rem,3.4vw,1.6rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+a{color:var(--marca-tx);overflow-wrap:anywhere}
+code{font-family:var(--f-codigo);font-size:.86em;background:var(--superficie-2);border:1px solid var(--linha);border-radius:4px;padding:0 .3em;color:var(--tinta);overflow-wrap:anywhere}
+.sobre{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--marca-tx);font-weight:700}
+.capa{display:flex;flex-direction:column;gap:12px;padding-bottom:18px;border-bottom:3px solid var(--marca);margin-bottom:22px}
+.lide{font-size:1.1rem;color:var(--tinta-2)}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span{background:var(--superficie-2);border:1px solid var(--linha);border-radius:999px;padding:2px 11px;font-size:.84rem;color:var(--tinta-2)}
+section{display:flex;flex-direction:column;gap:12px;margin:0 0 30px}
+.quadro{border:1px solid var(--linha);border-radius:var(--raio);padding:12px 14px;background:var(--superficie-2);display:flex;flex-direction:column;gap:8px;min-width:0}
+.quadro.marca{background:var(--marca-suave);border-color:#FFD2B8}
+.quadro.certo{background:var(--certo-suave);border-color:#BFE3CD}
+.quadro.aviso{background:var(--aviso-suave);border-color:#F3D9A4}
+.rot{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--tinta-3)}
+.quadro.marca .rot{color:var(--marca-forte)}.quadro.certo .rot{color:var(--certo)}.quadro.aviso .rot{color:var(--aviso)}
+ul,ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.num{font-family:var(--f-codigo);font-size:.84rem;color:var(--marca-tx);font-weight:700}
+.termo{color:var(--tinta-3);font-size:.95rem}
+.definicao{font-size:1.06rem;font-weight:600;color:var(--tinta);border-left:4px solid var(--marca);padding:2px 0 2px 12px}
+figure.ilustra{margin:2px 0;break-inside:avoid;background:#fff;border:1px solid var(--linha);border-radius:10px;padding:10px;min-width:0;
+  --line:var(--linha-forte);--panel:#fff;--panel-2:var(--marca-suave);--accent-soft:var(--marca-tx);--ink:var(--tinta);--muted:var(--tinta-3)}
+figure.ilustra figcaption{font-size:.8rem;color:var(--tinta-3);margin-top:6px}
+.ilustra .diagrama{margin:2px 0}
+.ilustra .diagrama .no{min-height:0!important;padding:9px 10px;gap:4px;border-radius:9px}
+.ilustra .diagrama .no strong{font-size:.92rem}
+.ilustra .diagrama .no span{font-size:.8rem;line-height:1.35}
+.ilustra .diagrama .trilha{gap:16px}
+.ilustra .diagrama .trilha .no:not(:last-child)::after{font-size:16px;right:-14px}
+.ilustra .mapa-num{font-size:.74rem}
+.ilustra .rede{min-height:0;gap:12px 0}
+.ilustra .forma-decisao .rede{min-height:170px}
+.ilustra .forma-decisao .no-1{min-height:150px!important;padding:22px 16px}
+.ilustra .seta-rede{font-size:16px}
+.ilustra .retorno{height:auto}
+.ilustra .retorno span{font-size:.8rem}
+.passos-caso{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:0}
+.passos-caso dt{font-weight:700;color:var(--tinta);font-size:.9rem}
+.passos-caso dd{margin:0;min-width:0}
+.lado{display:grid;grid-template-columns:1fr 1fr;gap:10px;break-inside:avoid}
+.rolagem{overflow-x:auto;border:1px solid var(--linha);border-radius:var(--raio)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--linha)}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-3);background:var(--superficie-2)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;color:var(--tinta)}
+.cab-pratica{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:baseline;border-bottom:2px solid var(--marca);padding-bottom:6px}
+ol.passos{list-style:none;padding:0;counter-reset:p;gap:12px}
+ol.passos>li{counter-increment:p;display:grid;grid-template-columns:26px 1fr;gap:8px;break-inside:avoid}
+ol.passos>li::before{content:counter(p);display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--marca);color:#fff;font-weight:700;font-size:.8rem}
+ol.passos>li>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+pre{margin:0;font-family:var(--f-codigo);font-size:.82rem;line-height:1.5;background:#1E1C1A;color:#F4F2EF;border-radius:8px;padding:9px 11px;white-space:pre-wrap;overflow-wrap:anywhere}
+.pedido small{display:block;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--tinta-3);margin-bottom:4px}
+.obs{font-size:.88rem;color:var(--tinta-3)}
+.checklist{list-style:none;padding:0}
+.checklist li{display:grid;grid-template-columns:18px 1fr;gap:6px}
+.checklist li::before{content:"";width:11px;height:11px;border:1.5px solid var(--linha-forte);border-radius:2px;margin-top:6px}
+.resp{display:flex;flex-direction:column;gap:8px}
+.resp p{break-inside:avoid}
+.quadro,.definicao,pre,.pedido,.passos-caso,.cabeca{break-inside:avoid}
+.cabeca{display:flex;flex-direction:column;gap:8px;break-after:avoid}
+@media (max-width:560px){
+  body{font-size:15px}
+  .lado{grid-template-columns:1fr}
+  .passos-caso{grid-template-columns:1fr;gap:2px}
+  .passos-caso dd{margin-bottom:6px}
+  .ilustra .diagrama .trilha{flex-direction:column;gap:18px}
+  .ilustra .diagrama .trilha .no:not(:last-child)::after{content:'↓';right:auto;left:50%;top:auto;bottom:-20px}
+}
+@media print{
+  body{font-size:12.2pt}
+  main{max-width:none;padding:0}
+  .pratica,.secao{break-before:page}
+  .conceito{padding-top:16px;border-top:2px solid var(--linha)}
+  h1{font-size:28pt}h2{font-size:19pt}
+}
+
+td:first-child{white-space:nowrap}
+@media (max-width:560px){td:first-child{white-space:normal}}
+</style></head><body><main><header class="capa">
+<p class="sobre">Estudo dirigido · Aula 2 de 6 · D2.1 Arquitetura de Aplicações com LLMs</p>
+<h1>Quanto de LLM o problema pede</h1>
+<p class="lide">Ao fim deste estudo você escolhe o degrau mínimo de um problema e defende a escolha com o critério que impede o degrau abaixo, apoiado numa medição.</p>
+<div class="meta"><span>Aula de 28/11/2026</span><span>Caso Fila Clara</span><span>Revisão sem entrega</span></div>
+</header>
+<section><h2>Como usar este estudo</h2>
+<p>Leia os seis conceitos na ordem da aula: cada um prepara o seguinte. Depois faça as três práticas com a ferramenta do kit. As práticas 1 e 2 refazem os dois atos da demonstração na Fila Clara; a prática 3 leva a ideia para uma tarefa do seu trabalho ou para outro caso de <code>casos/</code>. No fim, marque a autoavaliação e confira as respostas das perguntas.</p><p>Este estudo é material de revisão. Ele não tem entrega, não vale nota e não conta nas 6h de estudo autônomo.</p><p>Saída registrada é resultado de execução real, guardado para comparação. Quando a prática ainda não tem saída registrada, compare a sua execução com a demonstração da aula pelos campos e números, não pela redação.</p>
+<div class="quadro"><span class="rot">Antes de começar</span><ul class="checklist"><li><span>O kit da turma extraído numa pasta sua. Os caminhos citados partem da pasta do kit, e os comandos rodam dentro de <code>ferramenta/</code>.</span></li><li><span>Python 3.9 ou mais novo. Confira com <code>python --version</code>; no macOS ou Linux, o comando pode ser <code>python3</code>.</span></li><li><span>A chave da Groq em <code>GROQ_API_KEY</code>, na mesma janela do terminal, como mostra o <code>guia-ambiente.md</code>. Teste sem gastar cota: <code>python medir.py --caso ../casos/fila-clara --provedor simulado --limite 3</code>.</span></li><li><span>Para cada resultado, anote a origem: execução real, gravação, simulação ou regra sem modelo. A ferramenta escreve a origem na saída ou no registro.</span></li></ul></div>
+</section>
+<section><h2>O mapa da aula</h2>
+<p>Pergunta da aula: <b>Qual é o degrau mais baixo que resolve o problema do meu caso?</b></p>
+<figure class="ilustra"><figure class="diagrama forma-mapa" aria-label="Caminho numerado: 1. Escada → 2. Critérios → 3. Preço → 4. RAG → 5. Workflow e agente → 6. Sem modelo."><div class="trilha"><div class="no no-0" data-node="0"><b class="mapa-num">01</b><strong>Escada</strong><span>Ordeno as abordagens do menor ao maior uso de modelo.</span></div><div class="no no-1" data-node="1"><b class="mapa-num">02</b><strong>Critérios</strong><span>Confiro o que o problema pede antes de subir.</span></div><div class="no no-2" data-node="2"><b class="mapa-num">03</b><strong>Preço</strong><span>Somo o que cada degrau acrescenta.</span></div><div class="no no-3" data-node="3"><b class="mapa-num">04</b><strong>RAG</strong><span>Separo a base que cabe no prompt da que pede busca.</span></div><div class="no no-4" data-node="4"><b class="mapa-num">05</b><strong>Workflow e agente</strong><span>Deixo o modelo decidir o caminho só quando não dá para fixá-lo.</span></div><div class="no no-5" data-node="5"><b class="mapa-num">06</b><strong>Sem modelo</strong><span>Começo pela regra e meço onde ela erra.</span></div></div></figure><figcaption>Fluxograma do slide 2.</figcaption></figure>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 1 de 6</p>
+<h2>A escada ordena quanto modelo o sistema usa</h2>
+<p class="termo">Escada de decisão</p>
+<p class="definicao">A escada ordena seis abordagens pelo quanto o sistema depende do modelo: sem modelo, chamada única, chamada com contexto montado, RAG, workflow com etapas fixas e agente com decisão dinâmica. Os degraus vão de 0 a 5.</p></div>
+<p>Cada degrau acrescenta uma peça ao de baixo. No degrau 1, a instrução é fixa e só o texto do usuário muda. No degrau 2, a aplicação junta dados que já tem, como o cadastro do cliente ou uma tabela pequena. No degrau 3, uma busca escolhe os trechos de uma base grande. No degrau 4, o código fixa uma sequência de etapas.</p><p>No degrau 5, o modelo escolhe o próximo passo. Lu e colegas (2023) organizam essas escolhas como decisões de arquitetura, e Subramaniam e Fowler (2025) começam o catálogo de padrões pelo prompt direto. Eu uso a escada como vocabulário comum: quando um trio diz &quot;degrau 3&quot;, todos sabem que peça entra no desenho.</p>
+<figure class="ilustra"><figure class="diagrama forma-cadeia" aria-label="Degrau 0 → Degraus 1 e 2 → Degraus 3 a 5."><div class="trilha"><div class="no no-0" data-node="0"><strong>Degrau 0</strong><span>Regra, consulta ou busca comum resolvem sem chamar modelo.</span></div><div class="no no-1" data-node="1"><strong>Degraus 1 e 2</strong><span>Uma chamada ao modelo, só com a instrução fixa ou com dados que a aplicação junta antes.</span></div><div class="no no-2" data-node="2"><strong>Degraus 3 a 5</strong><span>Uma busca escolhe o contexto, o código encadeia etapas ou o modelo decide o próximo passo.</span></div></div></figure><figcaption>Fluxograma do slide 3.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · A mesma triagem em três degraus</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>A Fila Clara precisa de departamento, impacto e urgência para cada chamado. Há pelo menos três jeitos de fazer isso.</dd><dt>O que fazer</dt><dd>Degrau 0: regra.py procura o nome do departamento e palavras de risco. Degrau 1: uma chamada com o prompt do caso. Degrau 2: a mesma chamada, com a lista de equipamentos de cada departamento junto do texto.</dd>
+<dt>Resultado</dt><dd>Os três degraus devolvem os mesmos três campos. Muda o que cada um custa, quanto demora e onde erra.</dd></dl><p>O degrau descreve a abordagem, não a ferramenta.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · Degrau mais alto não quer dizer sistema melhor</span><p>&quot;Agente é a versão mais avançada; quem pode, usa agente.&quot;</p><p>A escada mede quanto o sistema depende do modelo, não a qualidade. Um degrau acima atende a mais tipos de entrada e traz mais custo, mais espera e mais jeitos de falhar.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>O trio escreve na seção 2 o número do degrau do caso e o nome da abordagem.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>Dois trios resolvem a mesma tarefa, um no degrau 1 e outro no degrau 4. Os dois passam no mesmo critério de aceite. Qual desenho fica?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 2 de 6</p>
+<h2>Seis critérios decidem se vale subir</h2>
+<p class="termo">Critérios para subir um degrau</p>
+<p class="definicao">Seis critérios decidem o degrau: variabilidade da entrada, verificabilidade da saída, custo do erro, conhecimento externo ou atualizado, volume e latência exigida. Uns empurram para cima; outros seguram embaixo.</p></div>
+<p>Variabilidade: se a entrada tem formato fixo, uma regra lê; se é texto livre escrito de qualquer jeito, a regra quebra. Conhecimento: se a resposta depende de documento interno ou de dado que muda, o modelo sozinho não sabe. Esses dois critérios empurram para cima. Volume e latência seguram embaixo, porque cada degrau multiplica chamadas e espera. Verificabilidade e custo do erro também seguram: se ninguém consegue conferir a saída e o erro é caro, cada passo que o modelo decide sozinho aumenta o risco. Eu leio os seis critérios no README do caso, que já traz volume, tempo de resposta e custo do erro.</p>
+<figure class="ilustra"><figure class="diagrama forma-convergencia" aria-label="Empurram para cima e Seguram embaixo convergem para Degrau mínimo."><div class="rede"><svg class="arestas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M 43 24 H 49 V 50 H 57 M 43 76 H 49 V 50"/></svg><b class="seta-rede" style="left:55%;top:50%" aria-hidden="true">→</b><div class="no no-0" data-node="0"><strong>Empurram para cima</strong><span>Entrada variada demais para uma regra e conhecimento que o modelo não traz.</span></div><div class="no no-1" data-node="1"><strong>Seguram embaixo</strong><span>Volume alto, latência curta, saída difícil de conferir e erro caro.</span></div><div class="no no-2" data-node="2"><strong>Degrau mínimo</strong><span>O mais baixo que atende à entrada dentro das restrições.</span></div></div></figure><figcaption>Fluxograma do slide 6.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · Ouvidoria e pós-venda pesam critérios diferentes</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>Ouvidoria: 9.000 manifestações por mês e protocolo classificado em até 1 hora. Pós-venda: 120.000 mensagens por mês e primeira resposta em até 3 segundos.</dd><dt>O que fazer</dt><dd>O texto livre empurra os dois para cima. No pós-venda, volume e latência seguram embaixo: cada chamada extra se repete 120.000 vezes por mês. Na ouvidoria, pesa o custo do erro urgente.</dd>
+<dt>Resultado</dt><dd>Os seis critérios são os mesmos nos dois casos, mas o critério que decide muda. Por isso o degrau sai do README do caso, não de uma tabela pronta.</dd></dl><p>O mesmo critério pesa diferente em cada caso.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · Critério não é ponto para somar</span><p>&quot;Dou um ponto por critério, e o degrau com mais pontos ganha.&quot;</p><p>Um critério sozinho pode decidir. Se a resposta precisa sair em 3 segundos, um workflow com quatro chamadas em série pode não caber, por mais que a entrada varie.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>O trio preenche, na seção 2, o critério decisivo: o que impede o degrau abaixo.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>Na Fila Clara são 3.000 chamados por mês, e a prioridade pode aparecer em até 1 minuto. Volume e latência seguram o degrau?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 3 de 6</p>
+<h2>Cada degrau acima tem um preço</h2>
+<p class="termo">O que cada degrau acrescenta</p>
+<p class="definicao">Subir um degrau acrescenta chamadas por requisição, tokens por chamada, tempo de espera e componentes que falham. Esse preço se repete em cada requisição e cresce com o volume.</p></div>
+<p>Eu faço a conta por requisição e depois multiplico pelo volume. No degrau 0, o custo por requisição é zero e a espera é a do código. No degrau 1, é uma chamada. Num workflow de três etapas, são três chamadas e três esperas em série. No agente, o número de chamadas muda a cada execução, então custo e latência viram uma faixa. A superfície de falha cresce do mesmo jeito: a busca pode trazer o trecho errado, uma etapa pode receber a saída ruim da anterior, e o agente pode repetir uma ferramenta sem parar. A aula 4 transforma essa conta em orçamento; hoje ela basta para comparar degraus.</p>
+<figure class="ilustra"><figure class="diagrama forma-orcamento" aria-label="Chamadas → Tokens → Espera → Falha."><div class="trilha"><div class="no no-0" data-node="0"><strong>Chamadas</strong><span>Workflow e agente fazem várias por requisição; o RAG soma uma busca.</span></div><div class="no no-1" data-node="1"><strong>Tokens</strong><span>Contexto montado e trechos recuperados aumentam a entrada.</span></div><div class="no no-2" data-node="2"><strong>Espera</strong><span>Etapas em série somam latência; o agente não sabe quantas fará.</span></div><div class="no no-3" data-node="3"><strong>Falha</strong><span>Cada peça nova falha de um jeito próprio.</span></div></div><div class="retorno"><svg viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><path d="M 10 5 V 25 H 990 V 5"/></svg><span>O preço se repete em cada requisição e cresce com o volume</span></div></figure><figcaption>Fluxograma do slide 9.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · Pós-venda: de uma chamada para três</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>O pós-venda recebe 120.000 mensagens por mês, e o cliente espera a primeira resposta em até 3 segundos. Uma proposta troca a chamada única por um workflow de três etapas.</dd><dt>O que fazer</dt><dd>Degrau 1: 120.000 chamadas por mês e uma espera por mensagem. Workflow de três etapas: 360.000 chamadas por mês, entrada maior em cada etapa e três esperas em série dentro dos mesmos 3 segundos.</dd>
+<dt>Resultado</dt><dd>O número de chamadas triplica antes de qualquer ganho de qualidade, e a latência passa a somar três chamadas. O ganho precisa pagar essa conta.</dd></dl><p>O preço do degrau aparece multiplicado pelo volume.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · O preço não fica só na fatura</span><p>&quot;Na camada gratuita a fatura é zero, então subir de degrau sai de graça.&quot;</p><p>A camada gratuita da Groq tem limite: 30 requisições por minuto e 1.000 por dia. Um degrau com três chamadas por pedido gasta esse limite três vezes mais rápido. Em produção, a tabela pública de preço cobra cada chamada.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>O trio escreve, na seção 2, o que o degrau acima acrescentaria de custo, latência e falha.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>Um workflow faz 3 chamadas ao modelo por pedido do usuário. Na camada gratuita da Groq, com 1.000 requisições à API por dia, quantos pedidos ele atende?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 4 de 6</p>
+<h2>RAG entra quando a base não cabe no prompt</h2>
+<p class="termo">Quando RAG resolve e quando só adiciona peça</p>
+<p class="definicao">RAG é o degrau em que uma busca escolhe, a cada pedido, os trechos de uma base que entram no contexto. Com base pequena e estável, ele só acrescenta peças.</p></div>
+<p>RAG traz peças que o degrau 2 não tem: ingestão da base, divisão em trechos, índice e a própria busca. Cada peça tem custo e falha própria. Se a busca traz o trecho errado, o modelo responde com confiança a partir do trecho errado. Subramaniam e Fowler (2025) mostram que o RAG chega com problemas próprios, que pedem padrões novos, como reescrever a consulta e reordenar os trechos.</p><p>Por isso eu pergunto primeiro se a base cabe no prompt. Se cabe e muda pouco, o degrau 2 é mais simples e não tem busca para falhar. Construir o RAG é assunto da disciplina RAG Aplicado; aqui eu decido se ele entra no desenho.</p>
+<figure class="ilustra"><figure class="diagrama forma-decisao" aria-label="A tarefa precisa de conhecimento que o modelo não traz. A pergunta é se a base cabe no prompt e muda pouco. Se cabe, a aplicação põe a base inteira no contexto, no degrau 2. Se não cabe ou muda muito, uma busca escolhe os trechos de cada pedido, no degrau 3."><div class="rede"><svg class="arestas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M 25 50 H 32 M 60 50 H 66 V 24 H 73 M 66 50 V 76 H 73"/></svg><b class="seta-rede" style="left:31%;top:50%" aria-hidden="true">→</b><b class="seta-rede" style="left:71%;top:24%" aria-hidden="true">→</b><b class="seta-rede" style="left:71%;top:76%" aria-hidden="true">→</b><div class="no no-0" data-node="0"><strong>Precisa de conhecimento</strong><span>A resposta depende de documentos que o modelo não traz do treino.</span></div><div class="no no-1" data-node="1"><svg class="contorno-decisao" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,1 99,50 50,99 1,50"/></svg><strong>Cabe no prompt e muda pouco?</strong><span>Tamanho da base e frequência de mudança.</span></div><div class="no no-2" data-node="2"><strong>Sim: contexto montado</strong><span>A aplicação põe a base inteira no prompt, no degrau 2.</span></div><div class="no no-3" data-node="3"><strong>Não: RAG</strong><span>Uma busca escolhe os trechos de cada pedido, no degrau 3.</span></div></div></figure><figcaption>Fluxograma do slide 12.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · Central de Serviços: RAG agora ou depois?</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>A Central de Serviços tem 12 artigos na base de conhecimento e recebe 6.000 chamados por mês. A TI planeja chegar a 3.000 artigos em dois anos.</dd><dt>O que fazer</dt><dd>Hoje os 12 artigos cabem no prompt, e o prompt.md do caso já os traz. Em dois anos, a base fica 250 vezes maior, e cada chamado levaria a base inteira na entrada.</dd>
+<dt>Resultado</dt><dd>Hoje o degrau 2 resolve sem busca. O RAG vira decisão para depois, com uma condição que obriga a revê-la.</dd></dl><p>RAG pode ser uma decisão registrada para depois, e não uma peça de hoje.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · RAG não corrige um modelo que lê mal</span><p>&quot;O modelo erra o artigo; vamos pôr RAG.&quot;</p><p>RAG resolve falta de conhecimento, não erro de leitura. Se o artigo certo já está no prompt e o modelo erra, a busca só acrescenta uma peça. O problema está na instrução, no modelo ou na tarefa.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>Se o caso tem base de conhecimento, o trio diz na seção 2 se ela cabe no prompt hoje.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>Num exemplo hipotético, o modelo indica KB-02 para &quot;esqueci minha senha&quot;, e o certo é KB-01. Os 12 artigos estão no prompt. RAG ajuda?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 5 de 6</p>
+<h2>Workflow fixa o caminho; agente escolhe o caminho</h2>
+<p class="termo">Workflow e agente como degraus</p>
+<p class="definicao">No workflow, o código fixa a ordem das etapas, e algumas etapas chamam o modelo. No agente, o modelo escolhe o próximo passo e a ferramenta, até decidir que terminou.</p></div>
+<p>Um workflow é um programa comum com chamadas ao modelo dentro. Eu sei quantas chamadas ele faz, testo cada etapa e localizo o erro. Um agente troca essa previsibilidade por flexibilidade. Ele serve quando o caminho não cabe numa lista, como investigar um problema que pede consultas diferentes a cada caso. O preço é alto: o número de chamadas vira faixa, o caminho muda a cada execução e o erro de um passo contamina os seguintes. Aqui o agente é um degrau com custo e risco. Construir workflows e agentes é assunto do Módulo 3.</p>
+<figure class="ilustra"><figure class="diagrama forma-cadeia" aria-label="Etapas conhecidas → Caminho que muda → Conta aberta."><div class="trilha"><div class="no no-0" data-node="0"><strong>Etapas conhecidas</strong><span>A sequência é sempre a mesma: o código fixa a ordem, e cada etapa tem entrada e saída conferíveis.</span></div><div class="no no-1" data-node="1"><strong>Caminho que muda</strong><span>O próximo passo depende do resultado do anterior e não dá para listar antes: o modelo decide.</span></div><div class="no no-2" data-node="2"><strong>Conta aberta</strong><span>No agente, número de chamadas, custo, tempo e caminho variam a cada execução.</span></div></div></figure><figcaption>Fluxograma do slide 15.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · A Fila Clara em etapas fixas</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>A Fila Clara planeja três tarefas por chamado: classificar, resumir e sugerir a peça de reposição. Uma proposta usa um agente com acesso ao estoque.</dd><dt>O que fazer</dt><dd>As tarefas têm ordem conhecida: o modelo classifica, o modelo resume e, se o chamado é da Oficina, o código consulta o estoque da peça citada. Nenhuma etapa depende de uma escolha do modelo.</dd>
+<dt>Resultado</dt><dd>Workflow com duas chamadas ao modelo e uma consulta comum, sempre na mesma ordem. O número de chamadas é conhecido, e cada etapa tem teste.</dd></dl><p>Se eu consigo listar as etapas, o degrau é workflow.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · Mais de uma chamada não faz um agente</span><p>&quot;Meu sistema chama o modelo três vezes, então é um agente.&quot;</p><p>O que faz o agente é quem decide o caminho, não o número de chamadas. Três chamadas em ordem fixa são um workflow. Uma chamada que escolhe entre duas ferramentas já é decisão dinâmica.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>Se o trio pensa em workflow ou agente, ele lista as etapas na seção 2; se consegue listá-las, o degrau é workflow, não agente.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>Uma aplicação sempre extrai os dados do pedido, consulta o cadastro e depois redige a resposta. É workflow ou agente?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 6 de 6</p>
+<h2>Às vezes o degrau certo é o zero</h2>
+<p class="termo">Quando a resposta é não usar modelo</p>
+<p class="definicao">O degrau 0 resolve com código comum: regra, expressão regular, consulta ou tabela. Ele vale quando a entrada tem formato previsível ou quando uma regra cobre a parte do problema que importa.</p></div>
+<p>A regra tem duas vantagens que o modelo não tem: é previsível e quase não custa nada. Ela também tem um defeito sério: não sabe quando erra. Uma regra de palavras dá impacto baixo a todo texto sem palavra de risco, mesmo quando o caso é grave. Por isso o degrau 0 pede a mesma medição que o modelo: entradas de teste com a resposta esperada. Muitas vezes a melhor resposta mistura degraus: a regra trata a parte previsível, e o modelo recebe o resto. Essa divisão reduz chamadas, custo e espera. É a fronteira entre regra e leitura da aula 1, agora aplicada ao problema inteiro.</p>
+<figure class="ilustra"><figure class="diagrama forma-cadeia" aria-label="Separar a parte com regra → Resolver com código → Mandar o resto ao modelo."><div class="trilha"><div class="no no-0" data-node="0"><strong>Separar a parte com regra</strong><span>Formato fixo, padrão conhecido ou lista fechada de valores.</span></div><div class="no no-1" data-node="1"><strong>Resolver com código</strong><span>Resposta igual a cada execução, com teste e sem custo de modelo.</span></div><div class="no no-2" data-node="2"><strong>Mandar o resto ao modelo</strong><span>O modelo recebe só o que a regra não resolve.</span></div></div></figure><figcaption>Fluxograma do slide 18.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · Comprovantes: uma parte sai com regra</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>Os comprovantes chegam como texto do OCR. Alguns têm rótulos fixos, como &quot;Valor: R$ 350,00&quot; e &quot;Data: 03/11/2026&quot;. Outros dizem &quot;pix de 45 reais e 50 centavos ontem&quot;.</dd><dt>O que fazer</dt><dd>Uma expressão regular lê valor e data quando os rótulos estão escritos. O que a regra não reconhece segue para o modelo. A regra interna da cooperativa continua: diferença acima de R$ 1,00 vai para conferência humana.</dd>
+<dt>Resultado</dt><dd>Parte dos 40.000 comprovantes por mês pode sair sem chamada ao modelo. O modelo fica com o texto livre, onde a leitura é necessária. Quanto é essa parte, só a medição diz.</dd></dl><p>O degrau 0 pode resolver uma parte do caso, e não o caso inteiro.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · A regra não avisa quando erra</span><p>&quot;A regra acertou os exemplos que testei, então ela é segura.&quot;</p><p>A regra devolve resposta no formato certo mesmo quando erra. Num texto do OCR como &quot;V4LOR R$ 1S0,00&quot;, uma expressão regular pode ler um valor errado ou nenhum. Sem entradas de teste difíceis, esse erro só aparece na baixa da parcela.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>O trio marca na seção 2 se alguma parte do caso sai com regra, e qual parte.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>Como eu descubro onde uma regra erra sem avisar?</p></div>
+</section>
+<section class="secao"><h2>Glossário da aula</h2><div class="rolagem"><table><thead><tr><th>Termo</th><th>O que é</th></tr></thead><tbody><tr><td>Degrau</td><td>Nível da escada de decisão: sem modelo, chamada única, contexto montado, RAG, workflow, agente.</td></tr><tr><td>Critério de aceite</td><td>Condição verificável que diz se uma resposta serve.</td></tr><tr><td>RAG</td><td>Retrieval-Augmented Generation: o sistema busca trechos numa base e os coloca no contexto antes de chamar o modelo.</td></tr><tr><td>Workflow</td><td>Sequência fixa de etapas, algumas com modelo. O código decide a ordem.</td></tr><tr><td>Agente</td><td>Sistema em que o modelo decide o próximo passo e as ferramentas que usa.</td></tr><tr><td>Latência</td><td>Tempo entre o pedido e a resposta.</td></tr><tr><td>Limite de taxa</td><td>Rate limit: quantidade máxima de requisições ou tokens por minuto. O erro típico é 429.</td></tr></tbody></table></div></section>
+<section class="pratica">
+<div class="cab-pratica"><h2>Prática 1 · O degrau 0, sem modelo</h2></div>
+<p><b>Objetivo.</b> Medir a regra de palavras da Fila Clara nas 15 entradas de teste e achar onde ela erra sem avisar.</p>
+<ol class="passos"><li><div><p>Abra <code>casos/fila-clara/regra.py</code> e localize as duas buscas: o nome do departamento e as palavras de risco.</p></div></li><li><div><p>Abra o terminal em <code>ferramenta/</code> e rode a medição do ato 1.</p><pre>python medir.py --caso ../casos/fila-clara --provedor regra</pre></div></li><li><div><p>Leia o resumo. Depois percorra as linhas <code>ERRO</code> e separe os erros fora do formato dos erros com formato válido.</p></div></li><li><div><p>Abra o <code>.csv</code> gerado em <code>resultados/</code> e leia a linha de FC13.</p></div></li></ol>
+<div class="quadro"><span class="rot">O que observar</span><ul><li><span>O resumo traz acerto, acerto nas difíceis, formato válido, latência e custo.</span></li><li><span>Os erros marcados <code>todos</code> saem fora do formato: a regra sabe que não achou o departamento.</span></li><li><span>Os outros erros saem com formato válido e parecem respostas normais.</span></li></ul></div>
+<div class="quadro"><span class="rot">Saída registrada</span><p>A regra é código determinístico: toda execução dá o mesmo resultado. Acerto 8/15, 1/6 nas difíceis, formato válido 13/15 e custo zero. FC08 e FC12 saem fora do formato. FC02, FC06, FC07, FC11 e FC13 saem com formato válido. FC13, o compressor que pode parar a produção, recebe impacto 1 e urgência 1 sem aviso.</p></div>
+<div class="quadro aviso"><span class="rot">Plano B</span><ul><li><span>O ato 1 não chama a API: a regra roda no seu computador, sem chave e sem cota.</span></li><li><span>Sem Python: outra pessoa roda o ato 1, e você confere o <code>.md</code> gerado em <code>resultados/</code>.</span></li></ul></div>
+<div class="quadro certo"><span class="rot">Está pronto quando</span><p>Você tem o resumo da regra e a lista dos 7 erros, separados em fora do formato e com formato válido.</p></div>
+
+</section>
+<section class="pratica">
+<div class="cab-pratica"><h2>Prática 2 · O degrau 1, uma chamada ao modelo</h2></div>
+<p><b>Objetivo.</b> Subir um degrau, mudar só isso e comparar as duas medições pelas mesmas medidas.</p>
+<ol class="passos"><li><div><p>Rode a medição do ato 2: as mesmas entradas e o mesmo <code>campos.json</code>, com uma chamada ao modelo por entrada.</p><pre>python medir.py --caso ../casos/fila-clara --modelo openai/gpt-oss-20b</pre><p class="obs">As 15 chamadas levam cerca de 1 minuto, por causa da pausa de 3 s entre elas.</p></div></li><li><div><p>Abra os dois resumos <code>.md</code> de <code>resultados/</code> lado a lado.</p></div></li><li><div><p>Monte uma tabela com duas colunas, regra e modelo, nas linhas acerto, acerto nas difíceis, formato válido, latência mediana e custo de 1.000 chamadas.</p></div></li><li><div><p>Confira FC13 e FC07 no <code>.csv</code> do modelo.</p></div></li></ol>
+<div class="quadro"><span class="rot">O que observar</span><ul><li><span>O modelo acertou FC13, que a regra errou sem aviso?</span></li><li><span>Se o modelo erra difíceis ou sai do formato, o degrau acima também falha, de outro jeito.</span></li><li><span>A pergunta não é qual acertou mais: o ganho paga o custo, a espera e o jeito novo de falhar?</span></li></ul></div>
+<div class="quadro"><span class="rot">Saída registrada</span><p>Ainda não há saída registrada do ato 2: ela entra depois do ensaio do professor. Até lá, compare a sua execução com a demonstração da aula, campo a campo.</p></div>
+<div class="quadro aviso"><span class="rot">Plano B</span><ul><li><span>Sem chave da Groq: rode o comando do ato 2 com <code>--provedor gemini</code> e, em <code>--modelo</code>, o nome que o console do Google AI Studio mostra. O resultado é execução real, em outro provedor.</span></li><li><span>Sem nenhuma API: se <code>gravacoes/LEIA-ME.md</code> listar a gravação do ato 2, acrescente <code>--gravado ../gravacoes/&lt;arquivo&gt;.jsonl</code> ao comando. O resultado é reprodução de gravação.</span></li><li><span>Com a pasta <code>gravacoes/</code> vazia: rode o ato 2 com <code>--provedor simulado</code> só para conferir o caminho e os arquivos. A simulação devolve a resposta esperada e não mede modelo: o número do modelo fica N/D.</span></li><li><span>Erro 429 no ato 2: espere 1 minuto e rode de novo com <code>--pausa 6</code>.</span></li></ul></div>
+<div class="quadro certo"><span class="rot">Está pronto quando</span><p>A tabela tem as cinco medidas nas duas colunas, e uma frase diz se o ganho paga o degrau 1.</p></div>
+
+</section>
+<section class="pratica">
+<div class="cab-pratica"><h2>Prática 3 · O degrau mínimo de uma tarefa sua</h2></div>
+<p><b>Objetivo.</b> Escolher o degrau de um problema que você conhece pelo critério que impede o degrau abaixo.</p>
+<ol class="passos"><li><div><p>Escolha uma tarefa do seu trabalho que usa ou poderia usar um modelo, sem dado do empregador. Sem tarefa assim, use um caso de <code>casos/</code> diferente do caso do seu trio.</p></div></li><li><div><p>Para cada um dos seis critérios, escreva se ele empurra para cima, segura embaixo ou não pesa.</p></div></li><li><div><p>Escolha o degrau mínimo, de 0 a 5, e escreva o critério que impede o degrau abaixo.</p></div></li><li><div><p>Se uma parte da tarefa sai com regra, descreva a regra em três linhas e duas entradas que ela erraria sem avisar.</p></div></li></ol>
+<div class="quadro"><span class="rot">O que observar</span><ul><li><span>O degrau saiu de um critério ou do nome de uma ferramenta?</span></li><li><span>Se você consegue listar as etapas, o degrau é workflow, não agente.</span></li><li><span>Se a base de conhecimento cabe no prompt e muda pouco, o degrau 2 resolve sem busca.</span></li></ul></div>
+
+
+<div class="quadro certo"><span class="rot">Está pronto quando</span><p>Você tem o degrau, o critério decisivo e uma frase sobre o que o degrau acima acrescentaria de custo, latência e falha.</p></div>
+
+</section>
+<section class="secao"><h2>Autoavaliação</h2>
+<p>Marque o que você já consegue fazer sem consultar o material. O que ficar em branco indica o conceito para reler.</p>
+<ul class="checklist"><li><span>Consigo ordenar as seis abordagens da escada, do degrau 0 ao 5.</span></li><li><span>Consigo dizer quais critérios empurram para cima e quais seguram embaixo.</span></li><li><span>Consigo contar quantas chamadas, tokens e esperas um degrau acrescenta por requisição.</span></li><li><span>Consigo decidir se uma base cabe no prompt ou pede busca.</span></li><li><span>Consigo distinguir workflow de agente por quem decide o próximo passo.</span></li><li><span>Consigo medir uma regra sem modelo com entradas de teste e achar onde ela erra sem avisar.</span></li></ul>
+<h2>Respostas das perguntas</h2><div class="resp"><p><b>1. Dois trios resolvem a mesma tarefa, um no degrau 1 e outro no degrau 4. Os dois passam no mesmo critério de aceite. Qual desenho fica?</b><br>O do degrau 1. Se os dois passam no critério, o degrau 4 só acrescenta chamadas, latência e pontos de falha.</p><p><b>2. Na Fila Clara são 3.000 chamados por mês, e a prioridade pode aparecer em até 1 minuto. Volume e latência seguram o degrau?</b><br>Não. Cerca de 100 chamados por dia e 1 minuto de prazo deixam folga. O critério que decide ali é outro: o texto varia, e um chamado de risco classificado como baixo custa caro.</p><p><b>3. Um workflow faz 3 chamadas ao modelo por pedido do usuário. Na camada gratuita da Groq, com 1.000 requisições à API por dia, quantos pedidos ele atende?</b><br>333 pedidos: cada um gasta 3 das 1.000 requisições do dia. No degrau 1 seriam 1.000 pedidos. O limite de 200.000 tokens por dia pode chegar antes, e só a medição diz.</p><p><b>4. Num exemplo hipotético, o modelo indica KB-02 para &quot;esqueci minha senha&quot;, e o certo é KB-01. Os 12 artigos estão no prompt. RAG ajuda?</b><br>Não. O artigo certo já está no contexto, então não falta conhecimento. O erro é de leitura: o caminho é ajustar a instrução ou medir outro modelo, assunto da aula 3.</p><p><b>5. Uma aplicação sempre extrai os dados do pedido, consulta o cadastro e depois redige a resposta. É workflow ou agente?</b><br>Workflow. A ordem é sempre a mesma e está no código. O modelo atua dentro das etapas, mas não escolhe a próxima.</p><p><b>6. Como eu descubro onde uma regra erra sem avisar?</b><br>Com a mesma medição do modelo: entradas de teste com resposta esperada, incluindo as difíceis. A demonstração de agora faz isso com a regra da Fila Clara.</p></div>
+<h2>Para ler depois</h2><ul><li>Lu et al., “A Taxonomy of Foundation Model based Systems through the Lens of Software Architecture” (2023): as escolhas da escada tratadas como decisões de arquitetura. <a href="https://arxiv.org/abs/2305.05352">https://arxiv.org/abs/2305.05352</a></li><li>Subramaniam e Fowler, “Emerging Patterns in Building GenAI Products” (2025): o catálogo de padrões que começa pelo prompt direto. <a href="https://martinfowler.com/articles/gen-ai-patterns/">https://martinfowler.com/articles/gen-ai-patterns/</a></li><li>Groq, limites de taxa: quantas requisições por minuto e por dia a camada gratuita aceita. <a href="https://console.groq.com/docs/rate-limits">https://console.groq.com/docs/rate-limits</a></li></ul>
+</section></main></body></html>

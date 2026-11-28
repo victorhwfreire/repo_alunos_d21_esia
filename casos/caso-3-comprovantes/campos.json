@@ -1,0 +1,19 @@
+{
+  "tipo": {
+    "valores": [
+      "pix",
+      "boleto",
+      "ted",
+      "agendamento",
+      "desconhecido"
+    ]
+  },
+  "valor": {
+    "tipo": "numero",
+    "nulo": true
+  },
+  "data": {
+    "tipo": "data",
+    "nulo": true
+  }
+}

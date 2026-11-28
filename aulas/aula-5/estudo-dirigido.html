@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Estudo dirigido · Aula 5</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&display=swap"><style>
+.diagrama{margin:24px 0;max-width:1120px;width:100%;position:relative}
+.diagrama .trilha{display:flex;align-items:stretch;gap:22px}
+.diagrama .no{min-width:0;border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--panel);display:flex;flex-direction:column;justify-content:center;gap:12px;position:relative;z-index:1}
+.diagrama .no strong{font-size:23px;line-height:1.22;font-weight:700}
+.diagrama .no span{font-size:22px;line-height:1.4;overflow-wrap:anywhere}
+.diagrama .trilha .no{flex:1}
+.diagrama .trilha .no:not(:last-child)::after{content:'→';position:absolute;right:-23px;top:42%;font-size:27px;color:var(--accent-soft)}
+.diagrama .no:last-child{border:2px solid var(--accent-soft);background:var(--panel-2)}
+.slide.mecanismo .diagrama .trilha .no{min-height:155px}
+.slide.caso .diagrama .trilha .no{min-height:245px;justify-content:flex-start}
+.slide.limite .diagrama .trilha .no{min-height:175px;justify-content:flex-start}
+.slide.limite .diagrama{margin:18px 0}
+.slide:not(.conceitual) .diagrama .no{min-height:110px}
+.forma-mapa .trilha{gap:13px}.forma-mapa .trilha .no{padding:15px 11px;justify-content:flex-start;gap:12px}
+.forma-mapa .trilha .no:not(:last-child)::after{right:-15px;font-size:23px}
+.forma-mapa .no strong{font-size:19px}.forma-mapa .no span{font-size:18px;line-height:1.35}
+.mapa-num{font-size:17px;color:var(--accent-soft);letter-spacing:.06em}
+.chegada{margin:2px 0 10px;padding:15px 20px;border-left:4px solid var(--accent-soft);background:var(--panel-2);font-size:24px;line-height:1.35;max-width:1120px}
+.retorno{height:62px;position:relative;text-align:center}.retorno svg{width:100%;height:32px;display:block}.retorno path{fill:none;stroke:var(--accent-soft);stroke-width:2}.retorno span{font-size:18px;line-height:1.3;color:var(--muted)}
+.rede{display:grid;grid-template-columns:43% 14% 43%;grid-template-rows:1fr 1fr;gap:22px 0;position:relative;min-height:270px}
+.arestas{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.arestas path{fill:none;stroke:var(--accent-soft);stroke-width:2;vector-effect:non-scaling-stroke}
+.seta-rede{position:absolute;transform:translate(-50%,-52%);font-size:25px;font-weight:400;color:var(--accent-soft);line-height:1}
+.rede .no{padding:17px 20px;min-height:0!important}.rede .no span{font-size:21px;line-height:1.35}
+.forma-convergencia .no-0{grid-area:1/1}.forma-convergencia .no-1{grid-area:2/1}.forma-convergencia .no-2{grid-area:1/3/3/4;align-self:center;min-height:160px!important}
+.forma-ramificacao .no-0{grid-area:1/1/3/2;align-self:center;min-height:160px!important}.forma-ramificacao .no-1{grid-area:1/3}.forma-ramificacao .no-2{grid-area:2/3}
+.forma-leque .rede{grid-template-rows:1fr 1fr 1fr;gap:15px 0;min-height:300px}.forma-leque .no-0{grid-area:1/1/4/2;align-self:center;min-height:160px!important}.forma-leque .no-1{grid-area:1/3}.forma-leque .no-2{grid-area:2/3}.forma-leque .no-3{grid-area:3/3}.forma-leque .no:not(:first-of-type){padding:12px 18px;gap:6px}.forma-leque .no span{font-size:20px}.forma-leque .no strong{font-size:21px}
+.forma-decisao .rede{grid-template-columns:25% 8% 27% 13% 27%;grid-template-rows:1fr 1fr;min-height:285px;gap:24px 0}
+.forma-decisao .no-0{grid-area:1/1/3/2;align-self:center}.forma-decisao .no-1{grid-area:1/3/3/4;align-self:center;background:transparent;border:0;padding:30px 24px;text-align:center;isolation:isolate;min-height:215px!important;justify-content:center;gap:8px}
+.contorno-decisao{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}.contorno-decisao polygon{fill:var(--panel);stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.forma-decisao .no-1 strong{font-size:19px;max-width:190px;align-self:center}.forma-decisao .no-1 span{font-size:18px;max-width:174px;margin:0 auto}
+.forma-decisao .no-2{grid-area:1/5}.forma-decisao .no-3{grid-area:2/5}.forma-decisao .no strong{font-size:21px}.forma-decisao .no span{font-size:20px}
+.slide.demonstracao .diagrama .no span{font-size:22px}.slide.demonstracao .step{font-size:19px}
+@media(max-width:700px){
+ .diagrama .trilha{flex-direction:column;gap:22px}.diagrama .trilha .no{padding:17px;min-height:0!important}.diagrama .trilha .no:not(:last-child)::after{content:'↓';right:48%;top:auto;bottom:-25px}.diagrama .no strong{font-size:21px}.diagrama .no span{font-size:19px}
+ .rede,.forma-leque .rede,.forma-decisao .rede{display:flex;flex-direction:column;gap:16px;min-height:0}.rede .no{width:100%;min-height:0!important;align-self:stretch}.arestas,.seta-rede{display:none}
+ .forma-decisao .no-1{padding:35px;min-height:200px!important}.forma-decisao .no-1 span{max-width:175px}.forma-decisao .no-1 strong{max-width:200px;margin:0 auto}.forma-leque .no-0{min-height:0!important}
+ .forma-convergencia .no-2::before{content:'As duas observações levam a';font-size:16px;color:var(--muted)}
+ .forma-ramificacao .no:not(.no-0)::before,.forma-leque .no:not(.no-0)::before{content:'A partir da mesma entrada';font-size:16px;color:var(--muted)}
+ .forma-ciclo .retorno svg{display:none}.retorno{height:auto;margin-top:16px;border-top:1px solid var(--accent-soft);padding-top:10px}.retorno span::before{content:'↶ '}.forma-orcamento .retorno span::before{content:''}
+ .chegada{font-size:21px}.forma-mapa .no span{font-size:19px}
+}
+@media print{
+ .diagrama .no,.diagrama .no:last-child{background:#f6f6f6;color:#111;border-color:#777}.diagrama .no:last-child{border-color:#9b2019}.diagrama .trilha .no::after,.mapa-num{color:#9b2019}.chegada{background:#f6f6f6;color:#111;border-color:#9b2019}.retorno span{color:#444}.arestas path,.retorno path{stroke:#9b2019}.contorno-decisao polygon{fill:#f6f6f6;stroke:#777}.forma-decisao .no-1{background:transparent}.forma-convergencia .rede,.forma-ramificacao .rede,.forma-leque .rede,.forma-decisao .rede{break-inside:avoid}
+}
+
+:root{
+  --papel:#FFFFFF; --superficie-2:#F8F7F6; --superficie-3:#F1F0EE;
+  --tinta:#0C0B0A; --texto:#2A2825; --tinta-2:#403E3B; --tinta-3:#5C5955;
+  --linha:#E4E2DF; --linha-forte:#A5A19C;
+  --marca:#FF6002; --marca-tx:#DD3805; --marca-forte:#B32C04; --marca-suave:#FFF2EB;
+  --aviso:#8A5A00; --aviso-suave:#FEF4E1; --certo:#1F7A45; --certo-suave:#E7F6EE;
+  --f-texto:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --f-codigo:"Cascadia Mono",Consolas,"SFMono-Regular",ui-monospace,monospace;
+  --raio:12px;
+  color-scheme:light;
+}
+@page{size:A4;margin:16mm 15mm 18mm}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--papel);color:var(--texto);font-family:var(--f-texto);font-size:16px;line-height:1.6}
+main{max-width:820px;margin:0 auto;padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{color:var(--tinta);line-height:1.18;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,5vw,2.5rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.3rem,3.4vw,1.6rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+a{color:var(--marca-tx);overflow-wrap:anywhere}
+code{font-family:var(--f-codigo);font-size:.86em;background:var(--superficie-2);border:1px solid var(--linha);border-radius:4px;padding:0 .3em;color:var(--tinta);overflow-wrap:anywhere}
+.sobre{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--marca-tx);font-weight:700}
+.capa{display:flex;flex-direction:column;gap:12px;padding-bottom:18px;border-bottom:3px solid var(--marca);margin-bottom:22px}
+.lide{font-size:1.1rem;color:var(--tinta-2)}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span{background:var(--superficie-2);border:1px solid var(--linha);border-radius:999px;padding:2px 11px;font-size:.84rem;color:var(--tinta-2)}
+section{display:flex;flex-direction:column;gap:12px;margin:0 0 30px}
+.quadro{border:1px solid var(--linha);border-radius:var(--raio);padding:12px 14px;background:var(--superficie-2);display:flex;flex-direction:column;gap:8px;min-width:0}
+.quadro.marca{background:var(--marca-suave);border-color:#FFD2B8}
+.quadro.certo{background:var(--certo-suave);border-color:#BFE3CD}
+.quadro.aviso{background:var(--aviso-suave);border-color:#F3D9A4}
+.rot{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--tinta-3)}
+.quadro.marca .rot{color:var(--marca-forte)}.quadro.certo .rot{color:var(--certo)}.quadro.aviso .rot{color:var(--aviso)}
+ul,ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.num{font-family:var(--f-codigo);font-size:.84rem;color:var(--marca-tx);font-weight:700}
+.termo{color:var(--tinta-3);font-size:.95rem}
+.definicao{font-size:1.06rem;font-weight:600;color:var(--tinta);border-left:4px solid var(--marca);padding:2px 0 2px 12px}
+figure.ilustra{margin:2px 0;break-inside:avoid;background:#fff;border:1px solid var(--linha);border-radius:10px;padding:10px;min-width:0;
+  --line:var(--linha-forte);--panel:#fff;--panel-2:var(--marca-suave);--accent-soft:var(--marca-tx);--ink:var(--tinta);--muted:var(--tinta-3)}
+figure.ilustra figcaption{font-size:.8rem;color:var(--tinta-3);margin-top:6px}
+.ilustra .diagrama{margin:2px 0}
+.ilustra .diagrama .no{min-height:0!important;padding:9px 10px;gap:4px;border-radius:9px}
+.ilustra .diagrama .no strong{font-size:.92rem}
+.ilustra .diagrama .no span{font-size:.8rem;line-height:1.35}
+.ilustra .diagrama .trilha{gap:16px}
+.ilustra .diagrama .trilha .no:not(:last-child)::after{font-size:16px;right:-14px}
+.ilustra .mapa-num{font-size:.74rem}
+.ilustra .rede{min-height:0;gap:12px 0}
+.ilustra .forma-decisao .rede{min-height:170px}
+.ilustra .forma-decisao .no-1{min-height:150px!important;padding:22px 16px}
+.ilustra .seta-rede{font-size:16px}
+.ilustra .retorno{height:auto}
+.ilustra .retorno span{font-size:.8rem}
+.passos-caso{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:0}
+.passos-caso dt{font-weight:700;color:var(--tinta);font-size:.9rem}
+.passos-caso dd{margin:0;min-width:0}
+.lado{display:grid;grid-template-columns:1fr 1fr;gap:10px;break-inside:avoid}
+.rolagem{overflow-x:auto;border:1px solid var(--linha);border-radius:var(--raio)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--linha)}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-3);background:var(--superficie-2)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;color:var(--tinta)}
+.cab-pratica{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:baseline;border-bottom:2px solid var(--marca);padding-bottom:6px}
+ol.passos{list-style:none;padding:0;counter-reset:p;gap:12px}
+ol.passos>li{counter-increment:p;display:grid;grid-template-columns:26px 1fr;gap:8px;break-inside:avoid}
+ol.passos>li::before{content:counter(p);display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--marca);color:#fff;font-weight:700;font-size:.8rem}
+ol.passos>li>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+pre{margin:0;font-family:var(--f-codigo);font-size:.82rem;line-height:1.5;background:#1E1C1A;color:#F4F2EF;border-radius:8px;padding:9px 11px;white-space:pre-wrap;overflow-wrap:anywhere}
+.pedido small{display:block;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--tinta-3);margin-bottom:4px}
+.obs{font-size:.88rem;color:var(--tinta-3)}
+.checklist{list-style:none;padding:0}
+.checklist li{display:grid;grid-template-columns:18px 1fr;gap:6px}
+.checklist li::before{content:"";width:11px;height:11px;border:1.5px solid var(--linha-forte);border-radius:2px;margin-top:6px}
+.resp{display:flex;flex-direction:column;gap:8px}
+.resp p{break-inside:avoid}
+.quadro,.definicao,pre,.pedido,.passos-caso,.cabeca{break-inside:avoid}
+.cabeca{display:flex;flex-direction:column;gap:8px;break-after:avoid}
+@media (max-width:560px){
+  body{font-size:15px}
+  .lado{grid-template-columns:1fr}
+  .passos-caso{grid-template-columns:1fr;gap:2px}
+  .passos-caso dd{margin-bottom:6px}
+  .ilustra .diagrama .trilha{flex-direction:column;gap:18px}
+  .ilustra .diagrama .trilha .no:not(:last-child)::after{content:'↓';right:auto;left:50%;top:auto;bottom:-20px}
+}
+@media print{
+  body{font-size:12.2pt}
+  main{max-width:none;padding:0}
+  .pratica,.secao{break-before:page}
+  .conceito{padding-top:16px;border-top:2px solid var(--linha)}
+  h1{font-size:28pt}h2{font-size:19pt}
+}
+
+td:first-child{white-space:nowrap}
+@media (max-width:560px){td:first-child{white-space:normal}}
+</style></head><body><main><header class="capa">
+<p class="sobre">Estudo dirigido · Aula 5 de 6 · D2.1 Arquitetura de Aplicações com LLMs</p>
+<h1>Falha, fallback e dependência de fornecedor</h1>
+<p class="lide">Ao fim deste estudo você projeta o que o sistema faz quando o modelo não responde, responde fora do formato ou responde errado com aparência de certo.</p>
+<div class="meta"><span>Aula de 12/12/2026</span><span>Caso Fila Clara</span><span>Revisão sem entrega</span></div>
+</header>
+<section><h2>Como usar este estudo</h2>
+<p>Leia os seis conceitos na ordem da aula: cada um prepara o seguinte. Depois faça as três práticas com a ferramenta do kit. As práticas 1 e 2 refazem os dois atos da demonstração na Fila Clara; a prática 3 leva a ideia para uma tarefa do seu trabalho ou para outro caso de <code>casos/</code>. No fim, marque a autoavaliação e confira as respostas das perguntas.</p><p>Este estudo é material de revisão. Ele não tem entrega, não vale nota e não conta nas 6h de estudo autônomo.</p><p>Saída registrada é resultado de execução real, guardado para comparação. Quando a prática ainda não tem saída registrada, compare a sua execução com a demonstração da aula pelos campos e números, não pela redação.</p>
+<div class="quadro"><span class="rot">Antes de começar</span><ul class="checklist"><li><span>O kit da turma extraído numa pasta sua. Os caminhos citados partem da pasta do kit, e os comandos rodam dentro de <code>ferramenta/</code>.</span></li><li><span>Python 3.9 ou mais novo. Confira com <code>python --version</code>; no macOS ou Linux, o comando pode ser <code>python3</code>.</span></li><li><span>A chave da Groq em <code>GROQ_API_KEY</code>, na mesma janela do terminal, como mostra o <code>guia-ambiente.md</code>. Teste sem gastar cota: <code>python medir.py --caso ../casos/fila-clara --provedor simulado --limite 3</code>.</span></li><li><span>Para cada resultado, anote a origem: execução real, gravação, simulação ou regra sem modelo. A ferramenta escreve a origem na saída ou no registro.</span></li></ul></div>
+</section>
+<section><h2>O mapa da aula</h2>
+<p>Pergunta da aula: <b>Para cada chamada ao modelo: e se ele não responder, e se responder errado?</b></p>
+<figure class="ilustra"><figure class="diagrama forma-mapa" aria-label="Caminho numerado: 1. Modos de falha → 2. Timeout e disjuntor → 3. Caminho de reserva → 4. Erro plausível → 5. Versão fixada → 6. Abstração."><div class="trilha"><div class="no no-0" data-node="0"><b class="mapa-num">01</b><strong>Modos de falha</strong><span>Listo como o modelo pode falhar.</span></div><div class="no no-1" data-node="1"><b class="mapa-num">02</b><strong>Timeout e disjuntor</strong><span>Limito a espera e paro de insistir.</span></div><div class="no no-2" data-node="2"><b class="mapa-num">03</b><strong>Caminho de reserva</strong><span>Defino quem responde quando o modelo cai.</span></div><div class="no no-3" data-node="3"><b class="mapa-num">04</b><strong>Erro plausível</strong><span>Confiro a resposta que parece certa.</span></div><div class="no no-4" data-node="4"><b class="mapa-num">05</b><strong>Versão fixada</strong><span>Fixo a versão e planejo a troca.</span></div><div class="no no-5" data-node="5"><b class="mapa-num">06</b><strong>Abstração</strong><span>Decido quanto isolar o provedor.</span></div></div></figure><figcaption>Fluxograma do slide 2.</figcaption></figure>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 1 de 6</p>
+<h2>Os sete modos de falha cabem em três grupos</h2>
+<p class="termo">Modos de falha do componente de modelo</p>
+<p class="definicao">O modelo falha de sete modos: indisponibilidade, limite de taxa, timeout, saída malformada, recusa, resposta plausível e errada e mudança de versão. São três grupos.</p></div>
+<p>Eu separo os sete modos pela pergunta que importa para o desenho: como o sistema percebe a falha? No primeiro grupo, o código recebe um erro ou fica sem resposta: indisponibilidade com 503, limite de taxa com 429, timeout. No segundo, a chamada dá certo, mas o texto não serve: saída malformada ou recusa. No terceiro, tudo parece certo: a resposta é plausível e errada, ou uma versão nova do modelo mudou o comportamento. A detecção fica mais cara a cada grupo. O primeiro o código pega sozinho. O segundo pede a validação da aula 1. O terceiro pede regra de coerência, medição ou uma pessoa.</p>
+<figure class="ilustra"><figure class="diagrama forma-leque" aria-label="A mesma chamada ao modelo pode falhar de três jeitos. Ela pode não responder, por indisponibilidade, limite de taxa ou timeout. Pode responder fora do formato, com texto malformado ou recusa. Ou pode responder errado com aparência de certo, inclusive depois de uma versão nova do modelo."><div class="rede"><svg class="arestas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M 43 50 H 49 V 16 H 57 M 49 50 H 57 M 49 50 V 84 H 57"/></svg><b class="seta-rede" style="left:55%;top:16%" aria-hidden="true">→</b><b class="seta-rede" style="left:55%;top:50%" aria-hidden="true">→</b><b class="seta-rede" style="left:55%;top:84%" aria-hidden="true">→</b><div class="no no-0" data-node="0"><strong>Chamada ao modelo</strong><span>O código envia o pedido e espera uma resposta que sirva.</span></div><div class="no no-1" data-node="1"><strong>Não responde</strong><span>Indisponibilidade, limite de taxa e timeout: nada chega.</span></div><div class="no no-2" data-node="2"><strong>Responde fora do formato</strong><span>Saída malformada e recusa: chega um texto que o programa não usa.</span></div><div class="no no-3" data-node="3"><strong>Responde errado e parece certo</strong><span>Resposta plausível e errada, ou versão nova que mudou: tudo passa.</span></div></div></figure><figcaption>Fluxograma do slide 3.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · Sete falhas no mesmo chamado</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>O chamado é &quot;Vazamento de gás perto da bancada 4 do Laboratório!&quot;. A equipe imagina cada modo de falha acontecendo nessa chamada.</dd><dt>O que fazer</dt><dd>O 503 e o 429 chegam como erro, e o timeout chega como silêncio. A saída malformada e a recusa chegam como texto sem JSON. A resposta errada chega como JSON válido com impacto 1.</dd>
+<dt>Resultado</dt><dd>Os três primeiros modos geram erro no código. Os dois do meio reprovam na validação de formato. A resposta errada e a mudança de versão passam em todas as checagens de formato e valores.</dd></dl><p>A falha mais cara é a que não gera erro.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · Tratar falha não é só capturar exceção</span><p>&quot;Tratar falha é pôr um try em volta da chamada à API.&quot;</p><p>A exceção cobre só o primeiro grupo. A saída fora do formato chega numa chamada bem-sucedida, e a resposta errada passa no formato. Quem só captura exceção deixa dois grupos sem tratamento.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>O trio lista na seção 5 pelo menos um modo de falha de cada grupo.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>Sem regra de coerência, qual dos sete modos de falha aparece no registro como uma chamada normal?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 2 de 6</p>
+<h2>Esperar tem limite, e insistir também</h2>
+<p class="termo">Timeout, nova tentativa e disjuntor</p>
+<p class="definicao">Timeout é o tempo máximo de espera por uma chamada. Nova tentativa repete a chamada depois de uma espera que cresce. Disjuntor para de chamar o modelo por um tempo depois de várias falhas seguidas.</p></div>
+<p>O timeout é uma decisão de orçamento, como na aula 4. Sem tratamento, o esqueleto espera até 120 s por chamada. Com tratamento, espera 5 s, tenta duas vezes no principal e uma vez na reserva. Com duas tentativas no principal, há uma espera só, de 1 s, e a reserva entra sem espera. O pior caso soma 5, mais 1 de espera, mais 5, mais 5: 16 s, dentro do minuto que a Fila Clara aceita.</p><p>A espera crescente existe por causa do limite de taxa. Na camada gratuita da Groq são 30 requisições por minuto, e repetir na hora depois de um 429 gasta outra requisição do mesmo minuto. O disjuntor protege os dois lados: o usuário não espera timeouts em série, e o provedor não recebe chamadas que vão falhar.</p>
+<figure class="ilustra"><figure class="diagrama forma-ciclo" aria-label="Chamar com timeout → Esperar e repetir → Abrir o disjuntor. Retorno: Passados os 60 s, o sistema volta a chamar o modelo."><div class="trilha"><div class="no no-0" data-node="0"><strong>Chamar com timeout</strong><span>Sem resposta no prazo, a chamada conta como falha.</span></div><div class="no no-1" data-node="1"><strong>Esperar e repetir</strong><span>A espera dobra a cada falha; no esqueleto, com 2 tentativas, é 1 s.</span></div><div class="no no-2" data-node="2"><strong>Abrir o disjuntor</strong><span>Depois de 3 falhas seguidas, o sistema pula o modelo por 60 s.</span></div></div><div class="retorno"><svg viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><path d="M 960 5 V 25 H 40 V 5"/><path d="M32 13 L40 5 L48 13"/></svg><span>Passados os 60 s, o sistema volta a chamar o modelo</span></div></figure><figcaption>Fluxograma do slide 6.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · Quanto o pós-venda pode esperar</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>No pós-venda da Loja Mandacaru, o cliente espera a primeira resposta do chat em até 3 segundos. O esqueleto da Fila Clara usa timeout de 5 s e três tentativas.</dd><dt>O que fazer</dt><dd>Copiar o esqueleto daria um pior caso de 16 s, mais de cinco vezes o prazo. O orçamento de 3 s comporta uma tentativa, com timeout menor que 3 s. Se ela falhar, o chat cai no robô de menu que já existe.</dd>
+<dt>Resultado</dt><dd>O mesmo padrão ganha números diferentes em cada caso. No pós-venda, a reserva é o menu; na Fila Clara, cabe insistir três vezes.</dd></dl><p>Timeout e tentativas saem do tempo de resposta que o caso exige.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · Tentar de novo não conserta toda falha</span><p>&quot;Se falhou, basta tentar de novo até dar certo.&quot;</p><p>Nova tentativa ajuda na falha passageira, como um 503 isolado. Contra um limite diário esgotado ou um provedor fora por uma hora, cada tentativa só soma espera. Por isso as tentativas têm teto e o disjuntor existe.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>Na tabela da seção 5, o trio escreve o timeout e o número de tentativas do caso e confere a soma contra o tempo de resposta exigido.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>O provedor está travado, sem responder, há 10 minutos. Sem disjuntor, quanto cada chamado da Fila Clara espera no esqueleto?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 3 de 6</p>
+<h2>Quando o modelo cai, alguém precisa responder</h2>
+<p class="termo">Caminho de reserva e degradação controlada</p>
+<p class="definicao">O caminho de reserva, ou fallback, é a sequência que o sistema segue quando o modelo principal falha: outro modelo ou provedor, um caminho determinístico e, no fim, uma pessoa. Degradação controlada é entregar menos, avisar e registrar o caminho usado.</p></div>
+<p>Cada degrau do caminho entrega menos que o anterior, e isso precisa ficar visível. No esqueleto da Fila Clara, a reserva determinística é a reserva do esqueleto, uma regra de palavras-chave. Ela não é a regra do degrau 0 da aula 2: sem palavra de risco, dá impacto 2 e urgência 2, e não 1 e 1. É mais conservadora de propósito, porque responde quando o modelo caiu. A regra do degrau 0, parecida, acertou 8 das 15 entradas e só 1 das 6 difíceis.</p><p>Ela serve para o chamado não ficar sem prioridade, não para substituir o modelo. Por isso o resultado sai com o caminho usado, e o registro guarda essa marca. Degradação controlada quer dizer três coisas: o sistema entrega menos, avisa quem usa e anota o que aconteceu. O pior desenho é o que degrada sem avisar.</p>
+<figure class="ilustra"><figure class="diagrama forma-cadeia" aria-label="Outro modelo → Regra sem modelo → Pessoa."><div class="trilha"><div class="no no-0" data-node="0"><strong>Outro modelo</strong><span>Um modelo de reserva, no mesmo provedor ou em outro, recebe a mesma entrada.</span></div><div class="no no-1" data-node="1"><strong>Regra sem modelo</strong><span>Um caminho determinístico responde pior, mas responde sempre.</span></div><div class="no no-2" data-node="2"><strong>Pessoa</strong><span>O que nenhum caminho resolve vai para uma fila humana, com prioridade provisória.</span></div></div></figure><figcaption>Fluxograma do slide 9.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · O caminho de reserva do esqueleto</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>O provedor devolve erro 503 em toda chamada. O chamado é &quot;Vazamento de gás perto da bancada 4 do Laboratório!&quot;.</dd><dt>O que fazer</dt><dd>O esqueleto tenta duas vezes o gpt-oss-120b e uma vez o gpt-oss-20b. Depois cai na reserva do esqueleto, que acha &quot;gás&quot; e &quot;Laboratório&quot; no texto.</dd>
+<dt>Resultado</dt><dd>A resposta chega: laboratorio, impacto 3, urgência 3, prioridade alta, com o caminho &quot;regra de palavras (reserva determinística)&quot; no registro. Um texto sem departamento reconhecível iria para a fila de triagem humana.</dd></dl><p>O caminho termina sempre numa resposta, mesmo que pior, e o registro diz qual caminho respondeu.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · Reserva no mesmo provedor cai junto</span><p>&quot;Tenho um modelo de reserva, então estou protegido da queda do provedor.&quot;</p><p>No esqueleto, o principal e a reserva estão na Groq. Se a Groq cair, os dois falham juntos. Contra a queda do provedor, a reserva precisa estar em outro provedor ou ser um caminho sem modelo.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>O trio escreve, abaixo da tabela da seção 5, o caminho de reserva do caso: principal, reserva, caminho determinístico e pessoa.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>A prioridade de um chamado veio da reserva do esqueleto. O que o usuário da Fila Clara deveria ver?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 4 de 6</p>
+<h2>A resposta errada passa sem quebrar nada</h2>
+<p class="termo">Validação como fronteira e humano no circuito</p>
+<p class="definicao">A validação é a fronteira entre o modelo e o sistema: confere formato, valores e coerência. Se a coerência falha num caso de custo alto, uma pessoa confere.</p></div>
+<p>A resposta plausível e errada é o modo de falha mais caro, porque nada quebra. A chamada dá certo, o JSON é válido e os valores estão na lista: as checagens de formato e valores da aula 1 passam. A checagem de coerência pega parte desses erros com regras simples do caso, como palavra de risco com impacto baixo. Para o que sobra, o desenho decide onde entra uma pessoa. Humano no circuito custa tempo e gente, então ele fica onde o erro custa caro. Na Ouvidoria, um caso urgente marcado como não urgente pode atrasar socorro. Ali a pessoa confere antes. Num elogio, a conferência pode esperar.</p>
+<figure class="ilustra"><figure class="diagrama forma-decisao" aria-label="A resposta que passou no formato e nos valores enfrenta mais uma pergunta: ela contradiz uma regra simples do caso? Se contradiz, segue marcada para revisão humana. Se não contradiz, a aplicação aplica R1, grava e registra o caminho."><div class="rede"><svg class="arestas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M 25 50 H 32 M 60 50 H 66 V 24 H 73 M 66 50 V 76 H 73"/></svg><b class="seta-rede" style="left:31%;top:50%" aria-hidden="true">→</b><b class="seta-rede" style="left:71%;top:24%" aria-hidden="true">→</b><b class="seta-rede" style="left:71%;top:76%" aria-hidden="true">→</b><div class="no no-0" data-node="0"><strong>Resposta válida</strong><span>O JSON passou no formato e nos valores do campos.json.</span></div><div class="no no-1" data-node="1"><svg class="contorno-decisao" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,1 99,50 50,99 1,50"/></svg><strong>Contradiz uma regra simples?</strong><span>Por exemplo: palavra de risco no texto e impacto menor que 3.</span></div><div class="no no-2" data-node="2"><strong>Sim: revisão humana</strong><span>A resposta segue marcada, e uma pessoa confere antes de valer.</span></div><div class="no no-3" data-node="3"><strong>Não: segue</strong><span>A aplicação aplica R1, grava e registra o caminho.</span></div></div></figure><figcaption>Fluxograma do slide 12.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · Impacto 1 para um vazamento de gás</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>O modelo devolve laboratorio, impacto 1 e urgência 3 para &quot;Vazamento de gás perto da bancada 4 do Laboratório!&quot;. É a falha que a demonstração vai injetar.</dd><dt>O que fazer</dt><dd>Formato e valores passam. A checagem de coerência acha &quot;gás&quot; e &quot;vazamento&quot; no texto e compara com o impacto: risco citado e impacto menor que 3.</dd>
+<dt>Resultado</dt><dd>A resposta segue com a marca &quot;revisão humana&quot;, e o registro anota a divergência. Sem a checagem, R1 daria prioridade media e ninguém saberia do erro.</dd></dl><p>A coerência transforma um erro silencioso num erro que alguém vê.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · A coerência só pega o que a regra conhece</span><p>&quot;Com a checagem de coerência, a resposta errada está resolvida.&quot;</p><p>A regra pega só o que ela conhece. &quot;O compressor da Oficina desligou duas vezes hoje&quot; é grave e não tem palavra de risco: impacto 1 passaria. A medição nas entradas de teste mostra quanto escapa.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>Na seção 5, o trio escreve a regra de coerência do caso e quem confere.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>Na Rota Segura, o caso dos sinistros, o modelo devolve feridos false para &quot;Meu filho cortou a testa&quot;. Qual regra de coerência pegaria esse erro, e o que o sistema faz?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 5 de 6</p>
+<h2>O provedor muda o modelo e desliga versões</h2>
+<p class="termo">Versão fixada e descontinuação</p>
+<p class="definicao">Versão fixada é o identificador exato do modelo que o sistema chama, anotado a cada chamada. Descontinuação é a data em que o provedor deixa de atender esse identificador e obriga a trocar de modelo.</p></div>
+<p>O modelo é uma dependência que muda de comportamento sem mudar de nome. Chen, Zaharia e Zou compararam duas versões de 2023 do mesmo serviço, com poucos meses de diferença, e acharam mudanças grandes, inclusive no formato da resposta. Por isso eu fixo o identificador exato e registro, a cada chamada, o modelo que respondeu. A versão fixada resolve a mudança silenciosa, mas traz outra obrigação: ela tem data para acabar.</p><p>Yan e colegas recomendam fixar a versão e testar a versão nova num caminho paralelo antes de trocar. A troca vira tarefa com prazo: rodar as entradas de teste no substituto, comparar com o critério de aceite e registrar a decisão.</p>
+<figure class="ilustra"><figure class="diagrama forma-cadeia" aria-label="Fixar → Acompanhar → Trocar com medição."><div class="trilha"><div class="no no-0" data-node="0"><strong>Fixar</strong><span>O código chama um identificador exato, e o registro anota o modelo que respondeu.</span></div><div class="no no-1" data-node="1"><strong>Acompanhar</strong><span>A equipe lê os avisos do provedor e anota a data de descontinuação no ADR.</span></div><div class="no no-2" data-node="2"><strong>Trocar com medição</strong><span>O substituto roda as entradas de teste e passa no critério de aceite antes de entrar.</span></div></div></figure><figcaption>Fluxograma do slide 15.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · A Groq desligou dois modelos em 16/08/2026</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>Suponha que a Fila Clara tivesse começado com o llama-3.3-70b-versatile na Groq. Em 16/08/2026, a Groq descontinuou esse modelo e o llama-3.1-8b-instant nos planos gratuito e de desenvolvedor.</dd><dt>O que fazer</dt><dd>Com a versão fixada e a medição pronta, a equipe roda as 15 entradas da Fila Clara num substituto sugerido pela Groq, o gpt-oss-20b ou o gpt-oss-120b, e compara com o critério de aceite antes da data.</dd>
+<dt>Resultado</dt><dd>Sem esse preparo, a descontinuação aparece como erro em produção, e o prompt ajustado para o modelo antigo precisa ser medido às pressas no novo.</dd></dl><p>Versão fixada com data de revisão transforma descontinuação em tarefa planejada.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · Versão fixada também acaba</span><p>&quot;Fixei a versão, então o comportamento nunca muda.&quot;</p><p>A versão fixada impede a troca silenciosa, mas tem prazo. E um nome genérico de modelo pode apontar para versões diferentes ao longo do tempo. O sistema precisa do identificador exato e de uma data de revisão.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>O trio escreve, na seção 5, o identificador do modelo fixado e o fato que obriga a trocá-lo.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>O registro de uma chamada mostra só &quot;modelo padrão&quot;, e a saída mudou na semana passada. O que a equipe não consegue responder?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 6 de 6</p>
+<h2>Uma camada separa a aplicação do provedor</h2>
+<p class="termo">Camada de abstração e dependência de fornecedor</p>
+<p class="definicao">A camada de abstração é o código que separa a aplicação do provedor. A aplicação pede uma resposta, e a camada sabe endereço, chave e formato de cada API. Ela reduz a dependência de fornecedor e cobra manutenção.</p></div>
+<p>No esqueleto, essa camada é o llm.py: uma função chamar que fala com a Groq e com o Google AI Studio, porque os dois aceitam o formato da API da OpenAI. Trocar de provedor é um parâmetro. Mesmo assim, a camada não esconde tudo. A Groq troca temperatura 0 por 1e-8, um valor muito pequeno, e só aceita uma resposta por chamada.</p><p>Outro provedor tem outros limites, outros preços e outra política de versões. Cada provedor atrás da camada é mais uma coisa para testar e acompanhar. Na aula 1, a pergunta era se valia pôr um serviço no meio. Aqui a pergunta é quantos provedores a camada precisa sustentar de verdade.</p>
+<figure class="ilustra"><figure class="diagrama forma-cadeia" aria-label="Interface única → Adaptador por provedor → Custo de manter."><div class="trilha"><div class="no no-0" data-node="0"><strong>Interface única</strong><span>A aplicação chama uma função, com provedor e modelo como parâmetros.</span></div><div class="no no-1" data-node="1"><strong>Adaptador por provedor</strong><span>Endereço, chave e diferenças de parâmetro de cada API ficam num lugar.</span></div><div class="no no-2" data-node="2"><strong>Custo de manter</strong><span>Cada provedor exige chave, teste e medição na tarefa, e muda no ritmo dele.</span></div></div></figure><figcaption>Fluxograma do slide 18.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · Uma reserva fora da Groq</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>No esqueleto, o modelo principal e o de reserva estão na Groq. A equipe da Fila Clara quer uma reserva que sobreviva à queda da Groq.</dd><dt>O que fazer</dt><dd>O llm.py já fala com o Google AI Studio. Falta a chamada aceitar um provedor por modelo. A equipe também precisa medir o modelo do Google com as 15 entradas e guardar uma segunda chave.</dd>
+<dt>Resultado</dt><dd>A mudança de código é pequena porque a camada existe. O trabalho maior é a medição e a manutenção de duas contas, dois limites e duas políticas de versão.</dd></dl><p>A camada barateia a troca de endereço; a medição do substituto continua com a equipe.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · A camada troca o endereço, não o comportamento</span><p>&quot;Com a camada de abstração, trocar de provedor é mudar uma linha.&quot;</p><p>A linha muda, mas prompt, formato e acerto dependem do modelo. A troca só vale depois de medir o substituto com o critério de aceite da aula 3.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>Na seção 5, o trio escreve se o caso precisa de um segundo provedor e qual falha ele cobre.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>A Fila Clara faz uma chamada só e usa um provedor. Que necessidade concreta justifica pôr um segundo provedor atrás da camada?</p></div>
+</section>
+<section class="secao"><h2>Glossário da aula</h2><div class="rolagem"><table><thead><tr><th>Termo</th><th>O que é</th></tr></thead><tbody><tr><td>Timeout</td><td>Tempo máximo de espera antes de desistir da chamada.</td></tr><tr><td>Retry com backoff</td><td>Nova tentativa depois de uma espera que cresce a cada falha.</td></tr><tr><td>Disjuntor</td><td>Circuit breaker: depois de várias falhas seguidas, o sistema para de chamar o componente por um tempo.</td></tr><tr><td>Fallback</td><td>Caminho de reserva quando o caminho principal falha.</td></tr><tr><td>Degradação controlada</td><td>O sistema entrega menos, mas entrega, e avisa o usuário.</td></tr><tr><td>Humano no circuito</td><td>Uma pessoa confere ou decide quando o sistema não tem confiança.</td></tr><tr><td>Versão fixada</td><td>Uso de um identificador de modelo que não muda sem aviso.</td></tr><tr><td>Dependência de fornecedor</td><td>Lock-in: custo de trocar de provedor ou de modelo.</td></tr></tbody></table></div></section>
+<section class="pratica">
+<div class="cab-pratica"><h2>Prática 1 · Três falhas sem tratamento</h2></div>
+<p><b>Objetivo.</b> Ver o que cada falha injetada faz quando o programa confia no modelo.</p>
+<ol class="passos"><li><div><p>Abra o terminal em <code>ferramenta/</code> e rode as três linhas do ato 1, uma por vez.</p><pre>python triagem.py &quot;Vazamento de gás perto da bancada 4 do Laboratório!&quot; --provedor groq --tratamento sem --falha indisponivel
+python triagem.py &quot;Vazamento de gás perto da bancada 4 do Laboratório!&quot; --provedor groq --tratamento sem --falha lenta
+python triagem.py &quot;Vazamento de gás perto da bancada 4 do Laboratório!&quot; --provedor groq --tratamento sem --falha errada</pre><p class="obs">A segunda linha deixa o terminal parado por cerca de 20 s: espere.</p></div></li><li><div><p>Depois de cada linha, anote o tempo de ponta a ponta e confira se <code>resultados/registro.jsonl</code> ganhou uma linha nova.</p></div></li></ol>
+<div class="quadro"><span class="rot">O que observar</span><ul><li><span>Linha 1: <code>FalhaModelo</code> indisponivel, e nenhuma linha nova no registro.</span></li><li><span>Linha 2: cerca de 20 s sem saída, depois o resultado, com tempo de ponta a ponta acima de 20 s.</span></li><li><span>Linha 3: impacto 1 e prioridade <code>media</code>, gravados como chamada normal, com a lista de falhas vazia.</span></li><li><span>Se a resposta real vier fora do formato, o programa para com <code>JSONDecodeError</code>: é o modo de falha da aula 1.</span></li></ul></div>
+<div class="quadro"><span class="rot">Saída registrada</span><p>Ainda não há saída registrada do ato 1: ela entra depois do ensaio do professor. Até lá, compare a sua execução com a demonstração da aula, campo a campo.</p></div>
+<div class="quadro aviso"><span class="rot">Plano B</span><ul><li><span>Sem chave da Groq: no ato 1, troque <code>--provedor groq</code> por <code>--provedor gemini</code> e acrescente <code>--modelo</code> e <code>--reserva</code> com o nome que o console do Google AI Studio mostra.</span></li><li><span>Sem nenhuma API: no ato 1, troque <code>--provedor groq</code> por <code>--provedor simulado</code>. O caminho e o registro são os mesmos, mas a resposta é a esperada do caso: anote simulação, não resultado de modelo.</span></li><li><span>O <code>triagem.py</code> não reproduz gravação: no ato 1, a opção <code>--gravado</code> não existe, porque ela é do <code>medir.py</code>.</span></li></ul></div>
+<div class="quadro certo"><span class="rot">Está pronto quando</span><p>Para cada linha, você anotou o que o usuário viu, o tempo e o que ficou no registro.</p></div>
+
+</section>
+<section class="pratica">
+<div class="cab-pratica"><h2>Prática 2 · As mesmas falhas com tratamento</h2></div>
+<p><b>Objetivo.</b> Rodar as mesmas três falhas no desenho com timeout, nova tentativa, disjuntor e reserva.</p>
+<ol class="passos"><li><div><p>Rode as três linhas do ato 2. Cada uma usa <code>--zerar-disjuntor</code> para não herdar o disjuntor aberto da anterior.</p><pre>python triagem.py &quot;Vazamento de gás perto da bancada 4 do Laboratório!&quot; --provedor groq --tratamento com --falha indisponivel --zerar-disjuntor
+python triagem.py &quot;Vazamento de gás perto da bancada 4 do Laboratório!&quot; --provedor groq --tratamento com --falha lenta --zerar-disjuntor
+python triagem.py &quot;Vazamento de gás perto da bancada 4 do Laboratório!&quot; --provedor groq --tratamento com --falha errada --zerar-disjuntor</pre></div></li><li><div><p>Leia as três últimas linhas do registro. No PowerShell, use o comando abaixo.</p><pre>Get-Content resultados/registro.jsonl -Tail 3</pre><p class="obs">No macOS ou Linux: <code>tail -n 3 resultados/registro.jsonl</code>.</p></div></li><li><div><p>Monte uma tabela com quatro colunas: falha, caminho usado, tempo e resultado.</p></div></li></ol>
+<div class="quadro"><span class="rot">O que observar</span><ul><li><span>Linha 1: duas tentativas no gpt-oss-120b, uma no gpt-oss-20b, o aviso do disjuntor e a regra de palavras, com prioridade <code>alta</code>.</span></li><li><span>Linha 2: três timeouts de 5 s e o mesmo caminho, em cerca de 16 s.</span></li><li><span>Linha 3: caminho <code>modelo + revisão humana</code> e a divergência na lista de falhas do registro.</span></li></ul></div>
+<div class="quadro"><span class="rot">Saída registrada</span><p>Ainda não há saída registrada do ato 2: ela entra depois do ensaio do professor. Até lá, compare a sua execução com a demonstração da aula, campo a campo.</p></div>
+<div class="quadro aviso"><span class="rot">Plano B</span><ul><li><span>Sem chave da Groq: no ato 2, troque <code>--provedor groq</code> por <code>--provedor gemini</code> e acrescente <code>--modelo</code> e <code>--reserva</code> com o nome que o console do Google AI Studio mostra.</span></li><li><span>Sem nenhuma API: no ato 2, troque <code>--provedor groq</code> por <code>--provedor simulado</code>. O caminho e o registro são os mesmos, mas a resposta é a esperada do caso: anote simulação, não resultado de modelo.</span></li><li><span>O <code>triagem.py</code> não reproduz gravação: no ato 2, a opção <code>--gravado</code> não existe, porque ela é do <code>medir.py</code>.</span></li></ul></div>
+<div class="quadro certo"><span class="rot">Está pronto quando</span><p>A tabela tem as três falhas, com caminho, tempo e resultado, ao lado do que a prática 1 mostrou.</p></div>
+<div class="quadro marca"><span class="rot">Para ir além</span><p>Rode a linha 1 do ato 2 duas vezes seguidas, sem <code>--zerar-disjuntor</code>. Na segunda, veja o disjuntor aberto impedir a chamada ao modelo.</p></div>
+</section>
+<section class="pratica">
+<div class="cab-pratica"><h2>Prática 3 · As falhas de uma tarefa sua</h2></div>
+<p><b>Objetivo.</b> Escrever, para cada chamada ao modelo de uma tarefa sua, o que o sistema faz em cada modo de falha.</p>
+<ol class="passos"><li><div><p>Escolha uma tarefa do seu trabalho que chama um modelo, sem dado do empregador. Sem tarefa assim, use um caso de <code>casos/</code> diferente do caso do seu trio.</p></div></li><li><div><p>Para cada chamada ao modelo, escreva três linhas: ele não responde, responde fora do formato, responde errado com aparência de certo.</p></div></li><li><div><p>Em cada linha, escolha o tratamento: timeout com valor em segundos, nova tentativa, modelo de reserva, regra ou pessoa.</p></div></li><li><div><p>Some os tempos do caminho de reserva e confira se a soma cabe no tempo de resposta da tarefa.</p></div></li></ol>
+<div class="quadro"><span class="rot">O que observar</span><ul><li><span>A resposta errada com formato válido passa por uma checagem de coerência?</span></li><li><span>O caminho de reserva avisa o usuário e registra o caminho usado?</span></li><li><span>O identificador do modelo está fixado e anotado em cada chamada?</span></li></ul></div>
+
+
+<div class="quadro certo"><span class="rot">Está pronto quando</span><p>A tabela tem os três modos de falha de cada chamada, com tratamento, tempo e quem recebe o aviso.</p></div>
+
+</section>
+<section class="secao"><h2>Autoavaliação</h2>
+<p>Marque o que você já consegue fazer sem consultar o material. O que ficar em branco indica o conceito para reler.</p>
+<ul class="checklist"><li><span>Consigo separar os modos de falha do modelo em três grupos e dar um exemplo de cada.</span></li><li><span>Consigo escolher timeout, nova tentativa e disjuntor com números para um caso.</span></li><li><span>Consigo desenhar o caminho de reserva até uma pessoa e dizer o que o usuário vê.</span></li><li><span>Consigo apontar a checagem de coerência que pega a resposta errada com formato válido.</span></li><li><span>Consigo dizer por que o sistema anota o identificador exato do modelo a cada chamada.</span></li><li><span>Consigo dizer o que uma camada de abstração reduz e o que ela cobra de manutenção.</span></li></ul>
+<h2>Respostas das perguntas</h2><div class="resp"><p><b>1. Sem regra de coerência, qual dos sete modos de falha aparece no registro como uma chamada normal?</b><br>A resposta plausível e errada: chamada bem-sucedida, JSON válido e valores na lista. Ela vira um chamado com prioridade errada, sem nenhum alerta.</p><p><b>2. O provedor está travado, sem responder, há 10 minutos. Sem disjuntor, quanto cada chamado da Fila Clara espera no esqueleto?</b><br>Cerca de 16 s: dois timeouts no principal, a espera de 1 s e um timeout na reserva, até cair na reserva do esqueleto. Com o disjuntor aberto, o sistema pula o modelo e responde na hora.</p><p><b>3. A prioridade de um chamado veio da reserva do esqueleto. O que o usuário da Fila Clara deveria ver?</b><br>A prioridade marcada como provisória e o aviso de que uma pessoa vai confirmar. Mostrar a prioridade sem a marca esconde que o sistema degradou.</p><p><b>4. Na Rota Segura, o caso dos sinistros, o modelo devolve feridos false para &quot;Meu filho cortou a testa&quot;. Qual regra de coerência pegaria esse erro, e o que o sistema faz?</b><br>Palavras de lesão, como cortou, sangue e hospital, com feridos false. Como o acionamento tem prazo de 1 minuto, a divergência aciona a assistência e manda a revisão para uma pessoa depois.</p><p><b>5. O registro de uma chamada mostra só &quot;modelo padrão&quot;, e a saída mudou na semana passada. O que a equipe não consegue responder?</b><br>Se a mudança veio do modelo, do prompt ou da entrada. Sem o identificador exato, as causas ficam misturadas. Por isso o esqueleto anota o modelo que respondeu e o hash da versão do prompt.</p><p><b>6. A Fila Clara faz uma chamada só e usa um provedor. Que necessidade concreta justifica pôr um segundo provedor atrás da camada?</b><br>Uma reserva que sobreviva à queda do provedor principal, ou uma descontinuação sem substituto aprovado no mesmo provedor. Sem uma delas, o segundo provedor é código e conta para manter sem uso.</p></div>
+<h2>Para ler depois</h2><ul><li>Chen, Zaharia e Zou, “How is ChatGPT&#x27;s behavior changing over time?” (2023): o mesmo nome de modelo muda de comportamento entre versões. <a href="https://arxiv.org/abs/2307.09009">https://arxiv.org/abs/2307.09009</a></li><li>Yan et al., “What We&#x27;ve Learned From A Year of Building with LLMs” (2024): versão fixada e caminho de reserva em sistemas em produção. <a href="https://applied-llms.org/">https://applied-llms.org/</a></li><li>Groq, descontinuação de modelos: as datas em que o provedor desliga um identificador de modelo. <a href="https://console.groq.com/docs/deprecations">https://console.groq.com/docs/deprecations</a></li></ul>
+</section></main></body></html>

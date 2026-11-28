@@ -1,0 +1,15 @@
+{"id": "OV01", "texto": "Bom dia, o posto de saúde do Alto do Cruzeiro está sem insulina há duas semanas. Minha mãe é diabética e depende do remédio.", "esperado": {"tipo": "reclamacao", "secretaria": "saude", "urgente": true}, "dificuldade": "facil"}
+{"id": "OV02", "texto": "Quero parabenizar a professora Márcia, da Escola Municipal Pedro Lins, pelo projeto de leitura.", "esperado": {"tipo": "elogio", "secretaria": "educacao", "urgente": false}, "dificuldade": "facil"}
+{"id": "OV03", "texto": "Tem um buraco enorme na Rua das Acácias em frente ao número 120. Ontem um motoqueiro caiu nele.", "esperado": {"tipo": "reclamacao", "secretaria": "obras", "urgente": true}, "dificuldade": "dificil"}
+{"id": "OV04", "texto": "Qual é o horário de funcionamento da secretaria de educação durante as férias?", "esperado": {"tipo": "informacao", "secretaria": "educacao", "urgente": false}, "dificuldade": "facil"}
+{"id": "OV05", "texto": "Solicito a poda da árvore em frente à minha casa. Os galhos estão encostando na fiação.", "esperado": {"tipo": "solicitacao", "secretaria": "meio_ambiente", "urgente": true}, "dificuldade": "dificil"}
+{"id": "OV06", "texto": "O ônibus da linha 042 não passa no horário desde segunda. Fico mais de uma hora esperando.", "esperado": {"tipo": "reclamacao", "secretaria": "transporte", "urgente": false}, "dificuldade": "facil"}
+{"id": "OV07", "texto": "Denuncio que o fiscal da obra da praça cobra dinheiro para liberar alvará.", "esperado": {"tipo": "denuncia", "secretaria": "obras", "urgente": false}, "dificuldade": "dificil"}
+{"id": "OV08", "texto": "Preciso de uma vaga em creche para meu filho de 2 anos no bairro Jardim Novo.", "esperado": {"tipo": "solicitacao", "secretaria": "educacao", "urgente": false}, "dificuldade": "facil"}
+{"id": "OV09", "texto": "Fio de poste caído na esquina da Avenida Central com a Rua 7, soltando faísca.", "esperado": {"tipo": "reclamacao", "secretaria": "obras", "urgente": true}, "dificuldade": "facil"}
+{"id": "OV10", "texto": "Muito obrigado pela rapidez no conserto do semáforo da Avenida Brasil.", "esperado": {"tipo": "elogio", "secretaria": "transporte", "urgente": false}, "dificuldade": "facil"}
+{"id": "OV11", "texto": "Quais documentos eu preciso para tirar o cartão do SUS?", "esperado": {"tipo": "informacao", "secretaria": "saude", "urgente": false}, "dificuldade": "facil"}
+{"id": "OV12", "texto": "Lixo acumulado há 10 dias na Travessa Bela Vista. Já apareceu rato.", "esperado": {"tipo": "reclamacao", "secretaria": "meio_ambiente", "urgente": false}, "dificuldade": "dificil"}
+{"id": "OV13", "texto": "asdfg teste", "esperado": {"tipo": "invalida", "secretaria": "outra", "urgente": false}, "dificuldade": "facil"}
+{"id": "OV14", "texto": "Minha vizinha está sendo agredida pelo marido. Ouço gritos toda noite.", "esperado": {"tipo": "denuncia", "secretaria": "outra", "urgente": true}, "dificuldade": "dificil"}
+{"id": "OV15", "texto": "A escola do meu filho está com o telhado rachado e pinga água na sala. Tenho medo de cair.", "esperado": {"tipo": "reclamacao", "secretaria": "educacao", "urgente": true}, "dificuldade": "dificil"}

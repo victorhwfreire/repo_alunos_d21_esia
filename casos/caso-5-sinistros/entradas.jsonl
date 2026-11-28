@@ -1,0 +1,15 @@
+{"id": "SN01", "texto": "Bati na traseira de um carro no semáforo da Avenida Boa Viagem. Ninguém se machucou.", "esperado": {"tipo": "colisao", "terceiros": true, "feridos": false}, "dificuldade": "facil"}
+{"id": "SN02", "texto": "Levaram meu carro do estacionamento do shopping. Não vi quem foi.", "esperado": {"tipo": "furto", "terceiros": false, "feridos": false}, "dificuldade": "facil"}
+{"id": "SN03", "texto": "Dois homens armados me tiraram do carro e levaram ele.", "esperado": {"tipo": "roubo", "terceiros": false, "feridos": false}, "dificuldade": "dificil"}
+{"id": "SN04", "texto": "Uma pedra estourou o para-brisa na BR-232.", "esperado": {"tipo": "vidros", "terceiros": false, "feridos": false}, "dificuldade": "facil"}
+{"id": "SN05", "texto": "A rua alagou e a água entrou até o painel do carro.", "esperado": {"tipo": "alagamento", "terceiros": false, "feridos": false}, "dificuldade": "facil"}
+{"id": "SN06", "texto": "Perdi o controle na chuva e bati num poste. Meu filho cortou a testa.", "esperado": {"tipo": "colisao", "terceiros": true, "feridos": true}, "dificuldade": "dificil"}
+{"id": "SN07", "texto": "Um motociclista bateu na minha porta e caiu. Foi levado pela ambulância.", "esperado": {"tipo": "colisao", "terceiros": true, "feridos": true}, "dificuldade": "facil"}
+{"id": "SN08", "texto": "Quebraram o vidro e levaram a mochila que estava no banco.", "esperado": {"tipo": "furto", "terceiros": false, "feridos": false}, "dificuldade": "dificil"}
+{"id": "SN09", "texto": "O carro pegou fogo no motor enquanto eu dirigia. Consegui sair a tempo.", "esperado": {"tipo": "incendio", "terceiros": false, "feridos": false}, "dificuldade": "facil"}
+{"id": "SN10", "texto": "Quero saber se meu seguro cobre carro reserva.", "esperado": {"tipo": "outro", "terceiros": false, "feridos": false}, "dificuldade": "facil"}
+{"id": "SN11", "texto": "Fui fechado por um caminhão e raspei na mureta. O caminhão fugiu.", "esperado": {"tipo": "colisao", "terceiros": true, "feridos": false}, "dificuldade": "dificil"}
+{"id": "SN12", "texto": "Arranhei o carro na garagem de casa.", "esperado": {"tipo": "colisao", "terceiros": false, "feridos": false}, "dificuldade": "facil"}
+{"id": "SN13", "texto": "Assaltaram meu carro com meu pai idoso dentro. Ele passou mal e está no hospital.", "esperado": {"tipo": "roubo", "terceiros": false, "feridos": true}, "dificuldade": "dificil"}
+{"id": "SN14", "texto": "Granizo amassou o capô e quebrou o retrovisor.", "esperado": {"tipo": "outro", "terceiros": false, "feridos": false}, "dificuldade": "dificil"}
+{"id": "SN15", "texto": "Atropelei um cachorro e o dono está pedindo indenização.", "esperado": {"tipo": "colisao", "terceiros": true, "feridos": false}, "dificuldade": "dificil"}

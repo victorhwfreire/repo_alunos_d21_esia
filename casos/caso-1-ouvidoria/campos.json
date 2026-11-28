@@ -1,0 +1,28 @@
+{
+  "tipo": {
+    "valores": [
+      "reclamacao",
+      "solicitacao",
+      "elogio",
+      "denuncia",
+      "informacao",
+      "invalida"
+    ]
+  },
+  "secretaria": {
+    "valores": [
+      "saude",
+      "educacao",
+      "obras",
+      "transporte",
+      "meio_ambiente",
+      "outra"
+    ]
+  },
+  "urgente": {
+    "valores": [
+      true,
+      false
+    ]
+  }
+}

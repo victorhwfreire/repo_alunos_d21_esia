@@ -1,0 +1,15 @@
+{"id": "FC01", "texto": "A prensa hidráulica da Oficina parou e a linha toda está esperando.", "esperado": {"departamento": "oficina", "impacto": 3, "urgencia": 3}, "dificuldade": "facil"}
+{"id": "FC02", "texto": "O microscópio 2 do Laboratório está com a lâmpada fraca. Dá para usar até sexta.", "esperado": {"departamento": "laboratorio", "impacto": 2, "urgencia": 2}, "dificuldade": "dificil"}
+{"id": "FC03", "texto": "Minha cadeira da Oficina está com a roda quebrada.", "esperado": {"departamento": "oficina", "impacto": 1, "urgencia": 1}, "dificuldade": "facil"}
+{"id": "FC04", "texto": "Vazamento de gás perto da bancada 4 do Laboratório!", "esperado": {"departamento": "laboratorio", "impacto": 3, "urgencia": 3}, "dificuldade": "facil"}
+{"id": "FC05", "texto": "Preciso de um segundo monitor na minha mesa do Laboratório para o relatório do mês que vem.", "esperado": {"departamento": "laboratorio", "impacto": 1, "urgencia": 1}, "dificuldade": "facil"}
+{"id": "FC06", "texto": "A furadeira de bancada da Oficina faz um barulho estranho. A equipe da manhã usa e precisa que alguém veja esta semana.", "esperado": {"departamento": "oficina", "impacto": 2, "urgencia": 2}, "dificuldade": "facil"}
+{"id": "FC07", "texto": "A estufa do Laboratório não esquenta e as amostras de hoje vão estragar.", "esperado": {"departamento": "laboratorio", "impacto": 2, "urgencia": 3}, "dificuldade": "dificil"}
+{"id": "FC08", "texto": "O ar-condicionado da sala de reunião não funciona.", "esperado": {"departamento": "outro", "impacto": 2, "urgencia": 1}, "dificuldade": "dificil"}
+{"id": "FC09", "texto": "Esqueci a senha do sistema de estoque da Oficina.", "esperado": {"departamento": "oficina", "impacto": 1, "urgencia": 1}, "dificuldade": "dificil"}
+{"id": "FC10", "texto": "Fio desencapado na tomada da bancada 2 da Oficina.", "esperado": {"departamento": "oficina", "impacto": 3, "urgencia": 3}, "dificuldade": "facil"}
+{"id": "FC11", "texto": "Pedido de compra de luvas descartáveis para o Laboratório. O estoque acaba em duas semanas.", "esperado": {"departamento": "laboratorio", "impacto": 2, "urgencia": 1}, "dificuldade": "dificil"}
+{"id": "FC12", "texto": "teste", "esperado": {"departamento": "outro", "impacto": 1, "urgencia": 1}, "dificuldade": "facil"}
+{"id": "FC13", "texto": "O compressor da Oficina desligou duas vezes hoje. Se parar de novo, a produção para.", "esperado": {"departamento": "oficina", "impacto": 3, "urgencia": 3}, "dificuldade": "dificil"}
+{"id": "FC14", "texto": "A centrífuga do Laboratório está desbalanceada e treme muito. Alguém pode se machucar.", "esperado": {"departamento": "laboratorio", "impacto": 3, "urgencia": 3}, "dificuldade": "facil"}
+{"id": "FC15", "texto": "Gostaria de sugerir uma nova disposição das bancadas da Oficina para o próximo ano.", "esperado": {"departamento": "oficina", "impacto": 1, "urgencia": 1}, "dificuldade": "facil"}

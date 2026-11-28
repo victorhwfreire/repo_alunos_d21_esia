@@ -1,0 +1,15 @@
+{"id": "SD01", "texto": "Esqueci minha senha e não consigo entrar no computador.", "esperado": {"categoria": "acesso", "artigo": "KB-01", "escalar": false}, "dificuldade": "facil"}
+{"id": "SD02", "texto": "Minha conta bloqueou depois que errei a senha várias vezes.", "esperado": {"categoria": "acesso", "artigo": "KB-02", "escalar": false}, "dificuldade": "facil"}
+{"id": "SD03", "texto": "Não consigo conectar na VPN de casa.", "esperado": {"categoria": "rede", "artigo": "KB-03", "escalar": false}, "dificuldade": "facil"}
+{"id": "SD04", "texto": "O wi-fi do canteiro da obra Mar Azul caiu. Ninguém da equipe (umas 25 pessoas) consegue acessar.", "esperado": {"categoria": "rede", "artigo": "KB-04", "escalar": true}, "dificuldade": "dificil"}
+{"id": "SD05", "texto": "Recebi um e-mail pedindo para confirmar minha senha num link. Parece estranho.", "esperado": {"categoria": "email", "artigo": "KB-11", "escalar": true}, "dificuldade": "facil"}
+{"id": "SD06", "texto": "Minha caixa de e-mail está cheia e não recebo mais nada.", "esperado": {"categoria": "email", "artigo": "KB-06", "escalar": false}, "dificuldade": "facil"}
+{"id": "SD07", "texto": "Preciso instalar o Project no meu notebook.", "esperado": {"categoria": "software", "artigo": "KB-07", "escalar": false}, "dificuldade": "facil"}
+{"id": "SD08", "texto": "O AutoCAD diz que a licença expirou.", "esperado": {"categoria": "software", "artigo": "KB-08", "escalar": false}, "dificuldade": "facil"}
+{"id": "SD09", "texto": "A impressora do 3º andar não imprime, o documento fica na fila.", "esperado": {"categoria": "hardware", "artigo": "KB-09", "escalar": false}, "dificuldade": "facil"}
+{"id": "SD10", "texto": "Esqueci meu notebook no táxi ontem.", "esperado": {"categoria": "hardware", "artigo": null, "escalar": true}, "dificuldade": "dificil"}
+{"id": "SD11", "texto": "Preciso de acesso à pasta compartilhada do financeiro.", "esperado": {"categoria": "acesso", "artigo": "KB-12", "escalar": false}, "dificuldade": "facil"}
+{"id": "SD12", "texto": "Meu monitor está piscando.", "esperado": {"categoria": "hardware", "artigo": null, "escalar": false}, "dificuldade": "dificil"}
+{"id": "SD13", "texto": "Quero configurar meu e-mail no iPhone novo.", "esperado": {"categoria": "email", "artigo": "KB-05", "escalar": false}, "dificuldade": "facil"}
+{"id": "SD14", "texto": "Alguém mandou e-mails da minha conta para todos os fornecedores. Eu não enviei nada.", "esperado": {"categoria": "acesso", "artigo": null, "escalar": true}, "dificuldade": "dificil"}
+{"id": "SD15", "texto": "Qual é o cardápio do refeitório hoje?", "esperado": {"categoria": "outro", "artigo": null, "escalar": false}, "dificuldade": "dificil"}

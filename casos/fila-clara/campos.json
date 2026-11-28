@@ -1,0 +1,23 @@
+{
+  "departamento": {
+    "valores": [
+      "oficina",
+      "laboratorio",
+      "outro"
+    ]
+  },
+  "impacto": {
+    "valores": [
+      1,
+      2,
+      3
+    ]
+  },
+  "urgencia": {
+    "valores": [
+      1,
+      2,
+      3
+    ]
+  }
+}

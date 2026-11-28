@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contingência · D2.1</title><link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../material.css">
+<style>:root{--accent:#e2231a;--accent-soft:#ff5a4d}</style></head><body><main>
+<header class="hero"><div class="kicker">CESAR School · Pós-graduação · 2026</div><h1>Contingência</h1><p class="sub">D2.1 · Arquitetura de Aplicações com LLMs</p></header>
+<section class="secao"><p>O que fazer quando uma dependência falha durante a prática. Cada enunciado tem o seu plano B; esta página junta as alternativas comuns.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Falha</th>
+<th>Alternativa</th>
+<th>Como registrar a origem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sem chave da Groq</td>
+<td>Google AI Studio com <code>--provedor gemini</code></td>
+<td>execução real, provedor gemini</td>
+</tr>
+<tr>
+<td>Limite de taxa (429)</td>
+<td><code>--pausa 6</code> ou <code>--limite 8</code></td>
+<td>execução real, amostra menor</td>
+</tr>
+<tr>
+<td>Nenhuma API responde</td>
+<td>respostas gravadas pelo professor: <code>python medir.py --caso ../casos/&lt;seu-caso&gt; --gravado ../gravacoes/&lt;arquivo&gt;.jsonl</code></td>
+<td>reprodução de gravação</td>
+</tr>
+<tr>
+<td>Sem Python</td>
+<td>o colega do trio roda; você confere o <code>.md</code> gerado</td>
+<td>execução observada</td>
+</tr>
+<tr>
+<td>Sem gravação do seu caso</td>
+<td>análise do resultado da Fila Clara em <code>gravacoes/</code></td>
+<td>análise de resultado registrado</td>
+</tr>
+</tbody>
+</table></div>
+<p>A pasta <code>gravacoes/</code> recebe as respostas que o professor gravou no ensaio. Se ela estiver vazia, o ensaio ainda não aconteceu: use a alternativa da linha anterior.</p>
+<p>Nunca preencha número que você não mediu. Escreva N/D e o motivo.</p></section><footer>D2.1 · Victor Hugo Wanderley Freire · CESAR School · Material didático em português brasileiro.</footer>
+</main></body></html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prática da aula 6: Fechar e revisar o documento · D2.1</title><link rel="stylesheet" href="../../estilo.css"><link rel="stylesheet" href="../../material.css">
+<style>:root{--accent:#e2231a;--accent-soft:#ff5a4d}</style></head><body><main>
+<header class="hero"><div class="kicker">CESAR School · Pós-graduação · 2026</div><h1>Prática da aula 6: Fechar e revisar o documento</h1><p class="sub">D2.1 · Arquitetura de Aplicações com LLMs</p></header>
+<section class="secao"><p>Disciplina: D2.1 Arquitetura de Aplicações com LLMs · Encontro: 12/12/2026, 14h · Professor: Victor Hugo Wanderley Freire</p>
+<h2 id="objetivo">Objetivo</h2>
+<p>Fechar a seção 6 do documento de arquitetura do trio, com o destino de cada dado sensível e o que cada chamada registra, e revisar o documento de outro trio com o checklist.</p>
+<h2 id="vinculo-com-a-aula">Vínculo com a aula</h2>
+<ul>
+<li>conceitos 1 a 3, slides 3 a 11: destino do dado, ponto de minimização e escolha entre local e API;</li>
+<li>conceito 4, slides 12 a 14: o que cada chamada registra;</li>
+<li>conceitos 5 e 6, slides 15 a 20: ADR com modelo e revisão entre trios;</li>
+<li>demonstração dos slides 21 e 22: o registro da triagem com e sem o texto da entrada;</li>
+<li>prática acompanhada do slide 23: duas linhas da seção 6 para a Fila Clara.</li>
+</ul>
+<h2 id="ponto-de-partida">Ponto de partida</h2>
+<ul>
+<li>o documento do trio em <code>entregas/trio-N/</code>, com as seções 1 a 5;</li>
+<li>o README do caso, com a linha de dados pessoais e sensíveis e as restrições;</li>
+<li>o checklist <code>modelos/checklist-revisao.md</code> e o modelo <code>modelos/adr.md</code>;</li>
+<li>o que o trio escreve: a seção 6, a revisão do documento do trio par e as respostas à revisão recebida.</li>
+</ul>
+<h2 id="entrada">Entrada</h2>
+<p>O documento do trio, com as seções 1 a 5, e o <code>README.md</code> do caso em <code>casos/</code>.</p>
+<h2 id="saida-esperada">Saída esperada</h2>
+<p>Na pasta <code>entregas/trio-N/</code>:</p>
+<ul>
+<li><code>documento-arquitetura.md</code>, com a seção 6 preenchida: tabela de dados e lista do que cada chamada registra;</li>
+<li><code>revisao.md</code>, com o checklist preenchido pelo trio par e a resposta do trio a cada item marcado não;</li>
+<li><code>aula-6/registro-seu-nome.md</code>, um por pessoa, a partir de <code>exercicios/aula-6/registro.md</code>.</li>
+</ul>
+<h2 id="criterio-de-pronto">Critério de pronto</h2>
+<ul>
+<li>[ ] a tabela da seção 6 tem uma linha para cada dado pessoal ou sensível listado no README do caso;</li>
+<li>[ ] cada linha diz se o dado sai da organização, para onde vai, quem o retém, até quando e onde é cortado;</li>
+<li>[ ] prazo de retenção desconhecido aparece como N/D, com quem precisa informar;</li>
+<li>[ ] a seção 6 diz se a chamada vai por API, roda local ou separa a parte sensível, com o motivo;</li>
+<li>[ ] a lista do registro tem identificador, modelo e versão, versão do prompt, parâmetros, tokens e latência, e diz se o texto da entrada fica guardado;</li>
+<li>[ ] o checklist que o trio preencheu sobre o documento do par tem sim ou não e evidência ou lacuna nos 8 itens;</li>
+<li>[ ] cada registro individual nomeia a decisão do ADR e uma condição de revisão observável.</li>
+</ul>
+<h2 id="tempo-estimado">Tempo estimado</h2>
+<p>52 minutos em trio, depois de 25 de prática acompanhada: 15 para a seção 6, 20 para revisar o documento do trio par, 12 para responder à revisão recebida, 5 para o registro individual. Divisão planejada, não cronometrada.</p>
+<h2 id="passos">Passos</h2>
+<ol>
+<li>Liste os dados pessoais e sensíveis do README do caso e preencha uma linha da tabela da seção 6 para cada um.</li>
+<li>Escreva abaixo da tabela onde a chamada roda e a lista do que cada chamada registra. Use a linha de <code>ferramenta/resultados/registro.jsonl</code> como exemplo de campos.</li>
+<li>Envie o documento ao trio par que o professor indicar e receba o documento dele.</li>
+<li>Copie <code>modelos/checklist-revisao.md</code>, preencha os 8 itens sobre o documento recebido e devolva ao trio par.</li>
+<li>Salve a revisão recebida como <code>revisao.md</code> e responda cada item marcado não. Cada pessoa preenche o registro.</li>
+</ol>
+<p>Comando de partida, a partir da pasta <code>ferramenta/</code>:</p>
+<pre><code class="language-text">python triagem.py &quot;Aqui é o Jonas Prado, da bancada 3 da Oficina: o fio da serra está desencapado e soltando faísca.&quot; --zerar-disjuntor
+</code></pre>
+<h2 id="plano-b">Plano B</h2>
+<ul>
+<li>sem chave ou sem cota na Groq: o comando de partida já usa o provedor simulado, que não chama a API;</li>
+<li>sem Python: leia a função <code>main</code> de <code>ferramenta/triagem.py</code>, que monta a linha do registro, e use os campos dela;</li>
+<li>trio par ausente: revise o documento que o professor indicar; sem revisão em aula, siga o plano B da Atividade 2;</li>
+<li>prazo de retenção do provedor desconhecido: escreva N/D e quem precisa informar;</li>
+<li>trio com duas pessoas: uma redige a seção 6, a outra revisa o documento do trio par.</li>
+</ul>
+<h2 id="extensao-opcional">Extensão opcional</h2>
+<ul>
+<li>desenhe a arquitetura com processamento local para o dado mais sensível do caso e liste o que ela acrescenta de máquina e operação. Não vale ponto extra.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>seções 1 a 5 do documento do trio, das aulas 1 a 5;</li>
+<li>formato de ADR, visto em Desenvolvimento Assistido por IA;</li>
+<li>leitura da linha de dados pessoais e sensíveis do README do caso.</li>
+</ul>
+<h2 id="entrega">Entrega</h2>
+<p>A prática não tem nota nem prazo. Guarde o documento e o registro: as duas atividades avaliativas de <a href="../../avaliacao.html">avaliacao.md</a> partem deles.</p></section><footer>D2.1 · Victor Hugo Wanderley Freire · CESAR School · Material didático em português brasileiro.</footer>
+</main></body></html>

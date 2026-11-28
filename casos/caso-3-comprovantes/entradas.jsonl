@@ -1,0 +1,15 @@
+{"id": "CP01", "texto": "Comprovante de Transferência Pix\nValor: R$ 350,00\nData: 03/11/2026 14:22\nPara: Sertão Crédito Coop", "recebido_em": "2026-11-03", "esperado": {"tipo": "pix", "valor": 350.0, "data": "2026-11-03"}, "dificuldade": "facil"}
+{"id": "CP02", "texto": "PAGAMENTO DE BOLETO\nVALOR DOCUMENTO 1.240,50\nDATA PAGAMENTO 05/11/2026", "recebido_em": "2026-11-05", "esperado": {"tipo": "boleto", "valor": 1240.5, "data": "2026-11-05"}, "dificuldade": "facil"}
+{"id": "CP03", "texto": "Transferência TED realizada com sucesso. Valor R$ 2.000,00 em 07 de novembro de 2026.", "recebido_em": "2026-11-07", "esperado": {"tipo": "ted", "valor": 2000.0, "data": "2026-11-07"}, "dificuldade": "facil"}
+{"id": "CP04", "texto": "pix enviado!! 89,90 hj 10/11", "recebido_em": "2026-11-10", "esperado": {"tipo": "pix", "valor": 89.9, "data": "2026-11-10"}, "dificuldade": "dificil"}
+{"id": "CP05", "texto": "C0MPR0VANTE PlX V4LOR R$ 1S0,00 DATA 12/11/2026", "recebido_em": "2026-11-12", "esperado": {"tipo": "pix", "valor": 150.0, "data": "2026-11-12"}, "dificuldade": "dificil"}
+{"id": "CP06", "texto": "Boleto pago. Valor cobrado: R$ 499,00. Valor pago: R$ 509,98 (juros). Data: 14/11/2026", "recebido_em": "2026-11-14", "esperado": {"tipo": "boleto", "valor": 509.98, "data": "2026-11-14"}, "dificuldade": "dificil"}
+{"id": "CP07", "texto": "Agendamento de Pix para 20/11/2026 no valor de R$ 300,00", "recebido_em": "2026-11-15", "esperado": {"tipo": "agendamento", "valor": 300.0, "data": "2026-11-20"}, "dificuldade": "dificil"}
+{"id": "CP08", "texto": "Olá, segue o comprovante", "recebido_em": "2026-11-15", "esperado": {"tipo": "desconhecido", "valor": null, "data": null}, "dificuldade": "facil"}
+{"id": "CP09", "texto": "Pagamento via Pix Copia e Cola - R$ 1.050,75 - 16/11/2026 09:15", "recebido_em": "2026-11-16", "esperado": {"tipo": "pix", "valor": 1050.75, "data": "2026-11-16"}, "dificuldade": "facil"}
+{"id": "CP10", "texto": "Valor: 1.000,00 | Data: 2026-11-17 | Tipo: Boleto bancário", "recebido_em": "2026-11-17", "esperado": {"tipo": "boleto", "valor": 1000.0, "data": "2026-11-17"}, "dificuldade": "facil"}
+{"id": "CP11", "texto": "Comprovante TED\nValor R$ 3.500,00\nData da transferência: 18/11/2026\nData do crédito: 19/11/2026", "recebido_em": "2026-11-19", "esperado": {"tipo": "ted", "valor": 3500.0, "data": "2026-11-18"}, "dificuldade": "dificil"}
+{"id": "CP12", "texto": "pix de 45 reais e 50 centavos ontem", "recebido_em": "2026-11-20", "esperado": {"tipo": "pix", "valor": 45.5, "data": "2026-11-19"}, "dificuldade": "dificil"}
+{"id": "CP13", "texto": "Boleto vencimento 10/11/2026 valor 230,00 pago em 21/11/2026", "recebido_em": "2026-11-21", "esperado": {"tipo": "boleto", "valor": 230.0, "data": "2026-11-21"}, "dificuldade": "dificil"}
+{"id": "CP14", "texto": "R$ 1.500,00", "recebido_em": "2026-11-22", "esperado": {"tipo": "desconhecido", "valor": 1500.0, "data": null}, "dificuldade": "dificil"}
+{"id": "CP15", "texto": "Comprovante de Pix\nValor: R$ 10.000,00\nData: 22/11/2026", "recebido_em": "2026-11-22", "esperado": {"tipo": "pix", "valor": 10000.0, "data": "2026-11-22"}, "dificuldade": "facil"}

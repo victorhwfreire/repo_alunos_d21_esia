@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prática da aula 5: Projetar as falhas · D2.1</title><link rel="stylesheet" href="../../estilo.css"><link rel="stylesheet" href="../../material.css">
+<style>:root{--accent:#e2231a;--accent-soft:#ff5a4d}</style></head><body><main>
+<header class="hero"><div class="kicker">CESAR School · Pós-graduação · 2026</div><h1>Prática da aula 5: Projetar as falhas</h1><p class="sub">D2.1 · Arquitetura de Aplicações com LLMs</p></header>
+<section class="secao"><p>Disciplina: D2.1 Arquitetura de Aplicações com LLMs · Encontro: 12/12/2026, 9h · Professor: Victor Hugo Wanderley Freire</p>
+<h2 id="objetivo">Objetivo</h2>
+<p>Montar a tabela de modos de falha do caso do trio e desenhar o caminho de reserva, com o que o sistema faz e o que o usuário vê em cada falha.</p>
+<h2 id="vinculo-com-a-aula">Vínculo com a aula</h2>
+<ul>
+<li>conceito 1, slides 3 a 5: os sete modos de falha em três grupos;</li>
+<li>conceitos 2 a 4, slides 6 a 14: timeout, disjuntor, caminho de reserva e humano no circuito;</li>
+<li>conceitos 5 e 6, slides 15 a 20: versão fixada e camada de abstração;</li>
+<li>demonstração dos slides 21 e 22: as mesmas falhas sem e com tratamento na Fila Clara;</li>
+<li>prática acompanhada do slide 23: duas linhas da tabela no caso 1.</li>
+</ul>
+<h2 id="ponto-de-partida">Ponto de partida</h2>
+<ul>
+<li>o caso do trio em <code>casos/</code> e a seção 4 do documento, com o tempo de resposta do caso;</li>
+<li>o modelo <code>modelos/documento-arquitetura.md</code>, seção 5;</li>
+<li>o esqueleto <code>ferramenta/triagem.py</code>, que roda as falhas da demonstração no modo simulado;</li>
+<li>o que o trio escreve: a tabela de falhas, o caminho de reserva e duas frases.</li>
+</ul>
+<h2 id="entrada">Entrada</h2>
+<p>O <code>README.md</code> do caso do trio e o documento de arquitetura com as seções 1 a 4.</p>
+<h2 id="saida-esperada">Saída esperada</h2>
+<p>Na pasta <code>entregas/trio-N/</code>:</p>
+<ul>
+<li><code>documento-arquitetura.md</code>, com a seção 5 preenchida: tabela de falhas e caminho de reserva;</li>
+<li><code>aula-5/registro-seu-nome.md</code>, um por pessoa, a partir de <code>exercicios/aula-5/registro.md</code>.</li>
+</ul>
+<h2 id="criterio-de-pronto">Critério de pronto</h2>
+<ul>
+<li>[ ] a tabela tem pelo menos 5 modos de falha, cada um com detecção, ação do sistema e o que o usuário vê;</li>
+<li>[ ] há pelo menos um modo de cada grupo: não responde, responde fora do formato e responde errado;</li>
+<li>[ ] um dos modos é a resposta plausível e errada, com a regra ou a pessoa que a detecta;</li>
+<li>[ ] o caminho de reserva termina num caminho determinístico ou numa pessoa;</li>
+<li>[ ] a soma de timeouts e esperas do caminho cabe no tempo de resposta do README do caso, com a conta escrita;</li>
+<li>[ ] o documento diz se a reserva fica no mesmo provedor do principal e qual falha ela não cobre;</li>
+<li>[ ] o documento cita o identificador do modelo fixado e o fato que obriga a trocá-lo.</li>
+</ul>
+<h2 id="tempo-estimado">Tempo estimado</h2>
+<p>52 minutos em trio, depois de 25 de prática acompanhada: 7 para reler o caso e a seção 4, 30 para a tabela de falhas, 15 para o caminho de reserva e a conta do tempo. Divisão planejada, não cronometrada.</p>
+<h2 id="passos">Passos</h2>
+<ol>
+<li>Releia o README do caso e a seção 4 do documento. Anote o tempo de resposta exigido.</li>
+<li>Liste pelo menos 5 modos de falha na tabela da seção 5, com um de cada grupo e a resposta plausível e errada.</li>
+<li>Para cada falha, preencha como o sistema detecta, o que faz e o que o usuário vê.</li>
+<li>Desenhe o caminho de reserva e some timeouts e esperas. Compare a soma com o tempo de resposta.</li>
+<li>Escreva o modelo fixado, o fato que obriga a trocá-lo e se a reserva cobre a queda do provedor. Cada pessoa preenche o registro.</li>
+</ol>
+<p>Comando de partida, a partir da pasta <code>ferramenta/</code>:</p>
+<pre><code class="language-text">python triagem.py &quot;Vazamento de gás perto da bancada 4 do Laboratório!&quot; --tratamento com --falha errada --zerar-disjuntor
+</code></pre>
+<h2 id="plano-b">Plano B</h2>
+<ul>
+<li>sem chave da Groq ou sem cota: o comando de partida usa o provedor simulado e não chama a API; diga no registro que é simulação;</li>
+<li>para uma chamada real sem a Groq: use <code>--provedor gemini</code>, com <code>--modelo</code> e <code>--reserva</code> apontando para um modelo do Google AI Studio;</li>
+<li>sem Python: leia as funções <code>sem_tratamento</code> e <code>com_tratamento</code> de <code>ferramenta/triagem.py</code> para ver o caminho;</li>
+<li>trio com duas pessoas: uma redige a tabela, a outra confere o caminho de reserva contra o tempo de resposta.</li>
+</ul>
+<h2 id="extensao-opcional">Extensão opcional</h2>
+<ul>
+<li>escreva a regra de coerência do caso como frase testável, no formato "se o texto tem X e o campo Y vem Z, a resposta vai para revisão humana", e aplique à mão nas entradas difíceis do caso. Não vale ponto extra.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>seção 4 do documento, com o tempo de resposta e o custo do caso, feita na aula 4;</li>
+<li>validação de saída em três camadas, vista na aula 1.</li>
+</ul>
+<h2 id="entrega">Entrega</h2>
+<p>A prática não tem nota nem prazo. Guarde o documento e o registro: as duas atividades avaliativas de <a href="../../avaliacao.html">avaliacao.md</a> partem deles.</p></section><footer>D2.1 · Victor Hugo Wanderley Freire · CESAR School · Material didático em português brasileiro.</footer>
+</main></body></html>

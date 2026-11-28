@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ouvidoria de Vila Serena · D2.1</title><link rel="stylesheet" href="../../estilo.css"><link rel="stylesheet" href="../../material.css">
+<style>:root{--accent:#e2231a;--accent-soft:#ff5a4d}</style></head><body><main>
+<header class="hero"><div class="kicker">CESAR School · Pós-graduação · 2026</div><h1>Ouvidoria de Vila Serena</h1><p class="sub">D2.1 · Arquitetura de Aplicações com LLMs</p></header>
+<section class="secao"><p>Trios 1, 2, 3. Caso fictício: nomes, números e textos foram criados para a disciplina.</p>
+<h2 id="a-organizacao-e-o-problema">A organização e o problema</h2>
+<p>Prefeitura de Vila Serena, cidade fictícia com 180 mil habitantes. A ouvidoria recebe manifestações pelo site e pelo WhatsApp. Três servidores leem cada texto e encaminham para a secretaria responsável. Hoje o encaminhamento leva em média 4 dias, e uma manifestação urgente espera na mesma fila das outras.</p>
+<h2 id="o-que-o-componente-de-modelo-faz">O que o componente de modelo faz</h2>
+<p>Ler o texto da manifestação e devolver o tipo, a secretaria de destino e se o caso é urgente. O sistema da ouvidoria abre o protocolo com esses três campos.</p>
+<h2 id="numeros-e-restricoes-do-negocio">Números e restrições do negócio</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Volume</td>
+<td>9.000 manifestações por mês, com pico de 600 num dia depois de chuva forte.</td>
+</tr>
+<tr>
+<td>Tempo de resposta exigido</td>
+<td>O cidadão não espera na tela: o protocolo pode ser classificado em até 1 hora. Um caso urgente precisa chegar à secretaria em até 15 minutos.</td>
+</tr>
+<tr>
+<td>Custo do erro</td>
+<td>Um caso urgente classificado como não urgente pode atrasar socorro. Um destino errado custa um reencaminhamento manual, de cerca de 1 dia.</td>
+</tr>
+<tr>
+<td>Dados pessoais e sensíveis</td>
+<td>Nome, CPF, endereço, dados de saúde (dado pessoal sensível na LGPD) e denúncias com identidade do denunciante.</td>
+</tr>
+<tr>
+<td>O que já existe</td>
+<td>Sistema de protocolo da prefeitura, com cadastro do cidadão. Não existe classificação automática hoje.</td>
+</tr>
+<tr>
+<td>Restrições</td>
+<td>A prefeitura não tem servidor com GPU. Contrato com provedor externo exige parecer do encarregado de dados.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="regras-da-classificacao">Regras da classificação</h2>
+<ul>
+<li>Tipo: relato de problema que já existe é reclamacao; pedido de serviço novo é solicitacao; pergunta é informacao; texto sem manifestação identificável é invalida.</li>
+<li>Secretaria: a dona do equipamento ou do serviço. Escola é educacao; posto de saúde é saude; via pública, iluminação e alvará são obras; ônibus e semáforo são transporte; poda, lixo e coleta são meio_ambiente; o resto é outra.</li>
+<li>Urgente é true somente quando o texto relata falta de medicamento ou de atendimento de saúde em curso, risco elétrico, acidente já ocorrido, risco de desabamento ou violência contra pessoa.</li>
+</ul>
+<h2 id="arquivos-desta-pasta">Arquivos desta pasta</h2>
+<ul>
+<li><code>prompt.md</code>: instrução de partida, simples de propósito. Copie e melhore na sua pasta de entrega.</li>
+<li><code>campos.json</code>: os campos da saída e os valores aceitos. A ferramenta de medição usa este arquivo para validar a resposta.</li>
+<li><code>entradas.jsonl</code>: 15 entradas de teste, uma por linha, com a resposta esperada. 6 estão marcadas como difíceis.</li>
+</ul>
+<p>Não copie entradas de teste para dentro do prompt. Exemplo copiado do teste faz a medição parecer melhor do que o sistema vai ser.</p></section><footer>D2.1 · Victor Hugo Wanderley Freire · CESAR School · Material didático em português brasileiro.</footer>
+</main></body></html>

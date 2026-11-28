@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atividade 2: documento de arquitetura e ADR · D2.1</title><link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../material.css">
+<style>:root{--accent:#e2231a;--accent-soft:#ff5a4d}</style></head><body><main>
+<header class="hero"><div class="kicker">CESAR School · Pós-graduação · 2026</div><h1>Atividade 2: documento de arquitetura e ADR</h1><p class="sub">D2.1 · Arquitetura de Aplicações com LLMs</p></header>
+<section class="secao"><p>Disciplina: D2.1 Arquitetura de Aplicações com LLMs · Trio e individual · Peso 60% · Prazo: 17/12/2026, 23h59 · Professor: Victor Hugo Wanderley Freire</p>
+<h2 id="objetivo">Objetivo</h2>
+<p>Entregar o documento de arquitetura do caso do trio, revisado por outro trio, e um ADR individual que defende uma decisão do documento.</p>
+<h2 id="vinculo-com-a-aula">Vínculo com a aula</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Seção</th>
+<th>Aula</th>
+<th>Onde apareceu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Componentes</td>
+<td>1</td>
+<td>conceitos 1 a 6 e <a href="../exercicios/aula-1/README.html">prática da aula 1</a></td>
+</tr>
+<tr>
+<td>2. Degrau escolhido</td>
+<td>2</td>
+<td>escada de decisão e <a href="../exercicios/aula-2/README.html">prática da aula 2</a></td>
+</tr>
+<tr>
+<td>3. Modelo e provedor</td>
+<td>3</td>
+<td>medição em dois modelos e <a href="../exercicios/aula-3/README.html">prática da aula 3</a></td>
+</tr>
+<tr>
+<td>4. Custo e latência</td>
+<td>4</td>
+<td>modelo de custo, calculadora e <a href="../exercicios/aula-4/README.html">prática da aula 4</a></td>
+</tr>
+<tr>
+<td>5. Falhas</td>
+<td>5</td>
+<td>demonstração do esqueleto e <a href="../exercicios/aula-5/README.html">prática da aula 5</a></td>
+</tr>
+<tr>
+<td>6. Privacidade e rastreabilidade</td>
+<td>6</td>
+<td>conceitos 1 a 4 e <a href="../exercicios/aula-6/README.html">prática da aula 6</a></td>
+</tr>
+<tr>
+<td>ADR individual</td>
+<td>6</td>
+<td>conceito 5 e modelo <a href="../modelos/adr.html">adr.md</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ponto-de-partida">Ponto de partida</h2>
+<ul>
+<li>o documento do trio, com as seções 1 a 6 escritas nas práticas;</li>
+<li>a revisão do outro trio, feita na aula 6 com o <a href="../modelos/checklist-revisao.html">checklist</a>;</li>
+<li>o modelo <a href="../modelos/adr.html">adr.md</a>;</li>
+<li>o que o trio escreve: os ajustes pedidos na revisão; o que cada pessoa escreve: o próprio ADR.</li>
+</ul>
+<h2 id="entrada">Entrada</h2>
+<p>O caso do trio em <code>casos/</code> e os arquivos que o trio guardou nas práticas.</p>
+<h2 id="saida-esperada">Saída esperada</h2>
+<p>Do trio, um arquivo <code>atividade-2-trio-N.zip</code> com:</p>
+<ul>
+<li><code>documento-arquitetura.md</code>, com as seis seções, no máximo 6 páginas de texto principal;</li>
+<li><code>revisao.md</code>, com o checklist preenchido pelo outro trio e a resposta do seu trio a cada item;</li>
+<li><code>evidencias/</code>, com as medições da aula 3 e a estimativa da aula 4.</li>
+</ul>
+<p>De cada pessoa, um arquivo <code>adr-seu-nome.md</code>, com no máximo 1 página.</p>
+<h2 id="criterio-de-pronto">Critério de pronto</h2>
+<ul>
+<li>[ ] o documento tem as seis seções do modelo, preenchidas;</li>
+<li>[ ] o diagrama mostra onde o modelo entra, o que chega até ele, o que sai e quem valida a saída;</li>
+<li>[ ] a seção 2 diz por que o degrau abaixo não resolve;</li>
+<li>[ ] a seção 3 cita a medição dos dois modelos, com o arquivo de origem;</li>
+<li>[ ] a seção 4 tem custo mensal e latência de ponta a ponta, com a conta;</li>
+<li>[ ] a seção 4 declara o efeito de cada otimização na qualidade, ou diz que não foi medido;</li>
+<li>[ ] a seção 5 tem pelo menos 5 modos de falha, cada um com detecção, ação do sistema e o que o usuário vê;</li>
+<li>[ ] a seção 6 diz para onde vai cada dado sensível e o que cada chamada registra;</li>
+<li>[ ] <code>revisao.md</code> responde a cada item do checklist do outro trio;</li>
+<li>[ ] cada ADR tem contexto, decisão, alternativas, consequências, versão do modelo e condição de revisão.</li>
+</ul>
+<h2 id="tempo-estimado">Tempo estimado</h2>
+<p>2h por pessoa, a carga de estudo autônomo do plano de ensino: 1h20 para os ajustes do documento em trio e 40min para o ADR. A divisão é planejada e não foi cronometrada.</p>
+<h2 id="passos">Passos</h2>
+<ol>
+<li>Leia a revisão do outro trio e decida o que muda.</li>
+<li>Ajuste as seções e responda cada item em <code>revisao.md</code>.</li>
+<li>Confira que cada número do documento aparece em <code>evidencias/</code>.</li>
+<li>Cada pessoa escolhe uma decisão do documento e escreve o ADR. Duas pessoas do trio não podem escolher a mesma decisão.</li>
+<li>O trio envia o <code>.zip</code>; cada pessoa envia o próprio ADR.</li>
+</ol>
+<h2 id="plano-b">Plano B</h2>
+<ul>
+<li>sem revisão de outro trio na aula 6: peça a revisão a um trio de outro caso até 14/12 e registre a data;</li>
+<li>sem medição real na aula 3: use as respostas gravadas e diga a origem em cada número;</li>
+<li>integrante sem contato com o trio: a pessoa entrega só o ADR, e o trio registra a ausência em <code>revisao.md</code>.</li>
+</ul>
+<h2 id="extensao-opcional">Extensão opcional</h2>
+<ul>
+<li>desenhe a arquitetura alternativa que o trio descartou e compare custo e falhas;</li>
+<li>rode o esqueleto <code>ferramenta/triagem.py</code> na Fila Clara com as falhas da sua seção 5 e compare o caminho que ele seguiu com o do seu desenho.</li>
+</ul>
+<p>Nenhuma extensão vale ponto extra.</p>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>práticas das aulas 1 a 6, com o documento guardado;</li>
+<li>formato de ADR, visto em Desenvolvimento Assistido por IA e retomado na aula 6.</li>
+</ul>
+<h2 id="criterios-da-nota">Critérios da nota</h2>
+<p>Documento do trio (70% da Atividade 2):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Critério</th>
+<th style="text-align: right;">Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Degrau de abordagem justificado pelo problema</td>
+<td style="text-align: right;">15%</td>
+</tr>
+<tr>
+<td>Modelo escolhido por medição na tarefa</td>
+<td style="text-align: right;">15%</td>
+</tr>
+<tr>
+<td>Números de custo e latência que fecham com a conta</td>
+<td style="text-align: right;">15%</td>
+</tr>
+<tr>
+<td>Falhas tratadas com caminho definido</td>
+<td style="text-align: right;">15%</td>
+</tr>
+<tr>
+<td>Destino do dado sensível e registro declarados</td>
+<td style="text-align: right;">10%</td>
+</tr>
+</tbody>
+</table></div>
+<p>ADR individual (30% da Atividade 2):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Critério</th>
+<th style="text-align: right;">Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decisão com alternativas reais, incluindo modelos</td>
+<td style="text-align: right;">15%</td>
+</tr>
+<tr>
+<td>Consequências e condição de revisão concretas</td>
+<td style="text-align: right;">15%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="entrega">Entrega</h2>
+<p>O trio envia o <code>.zip</code> na tarefa "Atividade 2: documento do trio" e cada pessoa envia o ADR na tarefa "Atividade 2: ADR individual", no Moodle, até 17/12/2026, 23h59.</p></section><footer>D2.1 · Victor Hugo Wanderley Freire · CESAR School · Material didático em português brasileiro.</footer>
+</main></body></html>

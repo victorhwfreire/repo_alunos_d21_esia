@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Referências · D2.1</title><link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="material.css">
+<style>:root{--accent:#e2231a;--accent-soft:#ff5a4d}</style></head><body><main>
+<header class="hero"><div class="kicker">CESAR School · Pós-graduação · 2026</div><h1>Referências</h1><p class="sub">D2.1 · Arquitetura de Aplicações com LLMs</p></header>
+<section class="secao"><h2 id="basica">Básica</h2>
+<ul>
+<li>LU, Qinghua et al. <em>A Taxonomy of Foundation Model based Systems through the Lens of Software Architecture</em>. arXiv, 2023. https://arxiv.org/abs/2305.05352</li>
+<li>CHEN, Lingjiao; ZAHARIA, Matei; ZOU, James. <em>FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance</em>. arXiv, 2023. https://arxiv.org/abs/2305.05176</li>
+<li>SCULLEY, D. et al. <em>Hidden Technical Debt in Machine Learning Systems</em>. NIPS 2015. https://proceedings.neurips.cc/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf</li>
+</ul>
+<h2 id="complementar">Complementar</h2>
+<ul>
+<li>ONG, Isaac et al. <em>RouteLLM: Learning to Route LLMs with Preference Data</em>. arXiv, 2024. https://arxiv.org/abs/2406.18665</li>
+<li>CHEN, Lingjiao; ZAHARIA, Matei; ZOU, James. <em>How is ChatGPT's behavior changing over time?</em>. arXiv, 2023. https://arxiv.org/abs/2307.09009</li>
+<li>SUBRAMANIAM, Bharani; FOWLER, Martin. <em>Emerging Patterns in Building GenAI Products</em>. martinfowler.com, 2025. https://martinfowler.com/articles/gen-ai-patterns/</li>
+<li>YAN, Eugene et al. <em>What We've Learned From A Year of Building with LLMs</em>. Applied LLMs, 2024. https://applied-llms.org/</li>
+<li>BARBERÁ, Isabel. <em>AI Privacy Risks &amp; Mitigations: Large Language Models (LLMs)</em>. EDPB, 2025. https://www.edpb.europa.eu/our-work-tools/our-documents/support-pool-experts-projects/ai-privacy-risks-mitigations-large_en</li>
+<li>BRASIL. ANPD. <em>Radar Tecnológico nº 3: IA Generativa</em>. 2024. https://www.gov.br/anpd/pt-br/centrais-de-conteudo/documentos-tecnicos-orientativos/radar_tecnologico_ia_generativa_anpd.pdf</li>
+</ul>
+<h2 id="uso-por-aula">Uso por aula</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Aula</th>
+<th>Referências</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Lu et al.; Sculley et al. (o código do modelo é a menor parte do sistema)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Lu et al.; Subramaniam e Fowler</td>
+</tr>
+<tr>
+<td>3</td>
+<td>FrugalGPT; RouteLLM</td>
+</tr>
+<tr>
+<td>4</td>
+<td>FrugalGPT; Applied LLMs (cache, modelo menor que resolve)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Chen et al. (mudança de comportamento ao longo do tempo); Applied LLMs (versão fixada e fallback)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Barberá (risco por fluxo de dado, sob a lei europeia); ANPD (leitura pela LGPD)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="documentacao-das-ferramentas">Documentação das ferramentas</h2>
+<p>Consultadas em 26/11/2026; raciocínio, cache de prefixo e temperatura conferidos de novo em 27/11/2026. Preço e limite mudam: confira antes de usar.</p>
+<ul>
+<li>Groq, modelos e preços: https://console.groq.com/docs/models</li>
+<li>Groq, limites de taxa: https://console.groq.com/docs/rate-limits</li>
+<li>Groq, descontinuação de modelos: https://console.groq.com/docs/deprecations</li>
+<li>Groq, compatibilidade com a API da OpenAI, onde temperatura 0 vira 1e-8: https://console.groq.com/docs/openai</li>
+<li>Groq, raciocínio, que entra nos tokens de saída: https://console.groq.com/docs/reasoning</li>
+<li>Groq, cache de prefixo, com 50% de desconto na entrada em cache: https://console.groq.com/docs/prompt-caching</li>
+<li>Google, preços da API Gemini: https://ai.google.dev/gemini-api/docs/pricing</li>
+<li>Google, compatibilidade com a API da OpenAI: https://ai.google.dev/gemini-api/docs/openai</li>
+</ul></section><footer>D2.1 · Victor Hugo Wanderley Freire · CESAR School · Material didático em português brasileiro.</footer>
+</main></body></html>

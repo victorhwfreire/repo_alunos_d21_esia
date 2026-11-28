@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia do ambiente · D2.1</title><link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="material.css">
+<style>:root{--accent:#e2231a;--accent-soft:#ff5a4d}</style></head><body><main>
+<header class="hero"><div class="kicker">CESAR School · Pós-graduação · 2026</div><h1>Guia do ambiente</h1><p class="sub">D2.1 · Arquitetura de Aplicações com LLMs</p></header>
+<section class="secao"><p>Faça este guia até sexta, 27/11, 23h59. A aula 3, no sábado às 14h, usa a API na prática do trio. Quem não conseguir rodar com a chave participa igual: confere a medição de um colega do trio ou reproduz a gravação do professor com <code>--gravado</code>. A medição simulada só testa o caminho, porque não mede modelo.</p>
+<h2 id="o-que-voce-precisa">O que você precisa</h2>
+<ul>
+<li>conta gratuita na Groq, sem cartão de crédito;</li>
+<li>uma chave de API da Groq;</li>
+<li>Python 3.9 ou mais novo. A ferramenta usa só a biblioteca padrão: não há <code>pip install</code>.</li>
+</ul>
+<h2 id="passos">Passos</h2>
+<ol>
+<li>Crie a conta em <code>https://console.groq.com</code> com o seu e-mail.</li>
+<li>No console, abra "API Keys" e crie uma chave com o nome <code>d21</code>. Copie a chave: ela aparece uma vez.</li>
+<li>Guarde a chave numa variável de ambiente, nunca num arquivo do kit.</li>
+</ol>
+<p>No PowerShell, para a sessão atual:</p>
+<pre><code class="language-text">$env:GROQ_API_KEY = &quot;cole-a-chave-aqui&quot;
+</code></pre>
+<p>No macOS ou Linux:</p>
+<pre><code class="language-text">export GROQ_API_KEY=&quot;cole-a-chave-aqui&quot;
+</code></pre>
+<ol start="4">
+<li>Confira o Python com <code>python --version</code>. No macOS ou Linux o comando pode ser <code>python3</code>.</li>
+<li>Na pasta <code>ferramenta/</code> do kit, rode a medição simulada. Ela não chama a API:</li>
+</ol>
+<pre><code class="language-text">python medir.py --caso ../casos/fila-clara --provedor simulado --limite 3
+</code></pre>
+<ol start="6">
+<li>Rode a medição real com 3 entradas:</li>
+</ol>
+<pre><code class="language-text">python medir.py --caso ../casos/fila-clara --modelo openai/gpt-oss-20b --limite 3
+</code></pre>
+<p>Pronto: o comando termina com uma tabela de resumo e grava três arquivos em <code>ferramenta/resultados/</code>.</p>
+<h2 id="limites-da-camada-gratuita">Limites da camada gratuita</h2>
+<p>A Groq aplica o limite por conta. Em 26/11/2026, a página de limites mostrava 30 requisições por minuto e 1.000 por dia para os dois modelos da disciplina. A ferramenta espera 3 segundos entre chamadas e repete a chamada quando recebe o erro 429. Uma medição de 15 entradas leva cerca de 1 minuto.</p>
+<h2 id="se-algo-falhar">Se algo falhar</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Sintoma</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sem_chave</code></td>
+<td>defina <code>GROQ_API_KEY</code> na mesma janela do terminal em que roda o comando</td>
+</tr>
+<tr>
+<td>erro 401</td>
+<td>a chave está errada ou foi apagada; crie outra</td>
+</tr>
+<tr>
+<td>erro 429 repetido</td>
+<td>espere 1 minuto ou rode com <code>--pausa 6</code></td>
+</tr>
+<tr>
+<td><code>python</code> não encontrado</td>
+<td>instale o Python 3 pelo site oficial e abra um terminal novo</td>
+</tr>
+<tr>
+<td>sem conta na Groq</td>
+<td>use o Google AI Studio: crie a chave em <code>https://aistudio.google.com</code>, defina <code>GEMINI_API_KEY</code> e rode com <code>--provedor gemini --modelo</code> e o nome que o console mostra</td>
+</tr>
+<tr>
+<td>nenhuma API funciona</td>
+<td>use as respostas gravadas pelo professor, com <code>--gravado</code>, conforme o plano B de cada prática</td>
+</tr>
+</tbody>
+</table></div>
+<p>Não coloque a chave em arquivo do kit, em captura de tela nem no chat da aula.</p></section><footer>D2.1 · Victor Hugo Wanderley Freire · CESAR School · Material didático em português brasileiro.</footer>
+</main></body></html>

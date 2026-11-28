@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documento de arquitetura · [caso] · trio [N] · D2.1</title><link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../material.css">
+<style>:root{--accent:#e2231a;--accent-soft:#ff5a4d}</style></head><body><main>
+<header class="hero"><div class="kicker">CESAR School · Pós-graduação · 2026</div><h1>Documento de arquitetura · [caso] · trio [N]</h1><p class="sub">D2.1 · Arquitetura de Aplicações com LLMs</p></header>
+<section class="secao"><p>Integrantes: [nomes] · Versão: [aula em que foi atualizado] · Data: [data]</p>
+<h2 id="1-componentes-aula-1">1. Componentes (aula 1)</h2>
+<p>Diagrama: [cole a imagem ou um bloco Mermaid]</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Recebe</th>
+<th>Entrega</th>
+<th>Lógica: determinística ou modelo?</th>
+<th>Quem valida o que sai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>O que o modelo impõe ao resto do sistema neste caso: [resposta que varia, latência, custo, falha parcial, saída a validar]</p>
+<h2 id="2-degrau-escolhido-aula-2">2. Degrau escolhido (aula 2)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Pergunta</th>
+<th>Resposta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Degrau escolhido</td>
+<td></td>
+</tr>
+<tr>
+<td>Por que o degrau abaixo não resolve</td>
+<td></td>
+</tr>
+<tr>
+<td>O que o degrau acima acrescentaria de custo, latência e falha</td>
+<td></td>
+</tr>
+<tr>
+<td>Critério decisivo (variabilidade, verificabilidade, custo do erro, conhecimento externo, volume, latência)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-modelo-e-provedor-aula-3">3. Modelo e provedor (aula 3)</h2>
+<p>Critério de aceite, escrito em [data], antes da medição: [critério]</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Modelo A: [nome]</th>
+<th>Modelo B: [nome]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acerto</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Acerto nas difíceis</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Formato válido</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Latência mediana (s)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Custo de 1.000 chamadas (USD)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Privacidade: para onde vai o dado</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Dependência de fornecedor</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Decisão: [modelo e motivo] · Arquivos de origem: [nomes] · Condição que reabre a decisão: [condição]</p>
+<h2 id="4-custo-e-latencia-aula-4">4. Custo e latência (aula 4)</h2>
+<p>Volume mensal: [número] · Chamadas ao modelo por requisição: [número]</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Cenário</th>
+<th>Custo por requisição</th>
+<th>Custo mensal</th>
+<th>Latência de ponta a ponta</th>
+<th>Efeito na qualidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arquitetura atual</td>
+<td></td>
+<td></td>
+<td></td>
+<td>referência</td>
+</tr>
+<tr>
+<td>Otimização 1: [nome]</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Otimização 2: [nome]</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Conta: [mostre a conta ou anexe a captura da calculadora]</p>
+<h2 id="5-falhas-aula-5">5. Falhas (aula 5)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Falha</th>
+<th>Como o sistema detecta</th>
+<th>O que o sistema faz</th>
+<th>O que o usuário vê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Caminho de reserva: [principal → reserva → determinístico → humano]</p>
+<h2 id="6-privacidade-e-rastreabilidade-aula-6">6. Privacidade e rastreabilidade (aula 6)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Dado</th>
+<th>Sai da organização?</th>
+<th>Para onde</th>
+<th>Quem retém e por quanto tempo</th>
+<th>Onde minimiza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Cada chamada registra: [modelo e versão, versão do prompt, parâmetros, custo, latência, identificador, outros]</p></section><footer>D2.1 · Victor Hugo Wanderley Freire · CESAR School · Material didático em português brasileiro.</footer>
+</main></body></html>

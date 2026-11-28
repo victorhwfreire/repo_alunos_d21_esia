@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prática da aula 1: Desenhar os componentes do caso · D2.1</title><link rel="stylesheet" href="../../estilo.css"><link rel="stylesheet" href="../../material.css">
+<style>:root{--accent:#e2231a;--accent-soft:#ff5a4d}</style></head><body><main>
+<header class="hero"><div class="kicker">CESAR School · Pós-graduação · 2026</div><h1>Prática da aula 1: Desenhar os componentes do caso</h1><p class="sub">D2.1 · Arquitetura de Aplicações com LLMs</p></header>
+<section class="secao"><p>Disciplina: D2.1 Arquitetura de Aplicações com LLMs · Encontro: 27/11/2026, 19h · Professor: Victor Hugo Wanderley Freire</p>
+<h2 id="objetivo">Objetivo</h2>
+<p>Desenhar a versão 1 da arquitetura do caso do trio, marcando onde o modelo entra, o que chega até ele, o que sai e quem valida o que sai.</p>
+<h2 id="vinculo-com-a-aula">Vínculo com a aula</h2>
+<ul>
+<li>conceitos 1 a 6, slides 3 a 20: as sete caixas, a fronteira entre regra e modelo e a validação;</li>
+<li>demonstração dos slides 21 e 22: a triagem da Fila Clara sem e com validação;</li>
+<li>prática acompanhada do slide 23: as duas primeiras linhas da tabela no caso 4.</li>
+</ul>
+<h2 id="ponto-de-partida">Ponto de partida</h2>
+<ul>
+<li>o caso do trio em <code>casos/</code>, com o README e as entradas de teste;</li>
+<li>o modelo <code>modelos/documento-arquitetura.md</code>, seção 1;</li>
+<li>o esqueleto <code>ferramenta/triagem.py</code>, como exemplo de componentes;</li>
+<li>o que o trio escreve: diagrama, tabela de componentes e duas frases.</li>
+</ul>
+<h2 id="entrada">Entrada</h2>
+<p>O <code>README.md</code> do caso do trio em <code>casos/</code>.</p>
+<h2 id="saida-esperada">Saída esperada</h2>
+<p>Na pasta <code>entregas/trio-N/</code>:</p>
+<ul>
+<li><code>documento-arquitetura.md</code>, com a seção 1 preenchida: diagrama e tabela;</li>
+<li><code>aula-1/registro-seu-nome.md</code>, um por pessoa, a partir de <code>exercicios/aula-1/registro.md</code>.</li>
+</ul>
+<h2 id="criterio-de-pronto">Critério de pronto</h2>
+<ul>
+<li>[ ] o diagrama tem os sete componentes: interface, aplicação, montagem de contexto, chamada ao modelo, validação, armazenamento e registro;</li>
+<li>[ ] cada linha da tabela diz o que o componente recebe, o que entrega e quem valida a saída;</li>
+<li>[ ] cada componente está marcado como regra ou modelo;</li>
+<li>[ ] há uma caixa de validação entre o modelo e o armazenamento;</li>
+<li>[ ] o documento cita a propriedade do modelo que mais pesa no caso, com o motivo;</li>
+<li>[ ] o documento lista quem consome a saída do modelo.</li>
+</ul>
+<h2 id="tempo-estimado">Tempo estimado</h2>
+<p>42 minutos em trio, depois de 25 de prática acompanhada: 10 para ler o caso, 25 para o diagrama e a tabela, 7 para as duas frases. Divisão planejada, não cronometrada.</p>
+<h2 id="passos">Passos</h2>
+<ol>
+<li>Leia o README do caso e marque o que o modelo recebe e o que o sistema faz com a saída.</li>
+<li>Copie <code>modelos/documento-arquitetura.md</code> para <code>entregas/trio-N/</code> e preencha a tabela da seção 1.</li>
+<li>Desenhe o diagrama: imagem, bloco Mermaid ou a própria tabela.</li>
+<li>Marque cada componente como regra ou modelo e confira que a validação vem antes do armazenamento.</li>
+<li>Escreva a propriedade que mais pesa e quem consome a saída. Cada pessoa preenche o registro.</li>
+</ol>
+<p>Comando de partida, a partir da pasta <code>ferramenta/</code>:</p>
+<pre><code class="language-text">python triagem.py &quot;Vazamento de gás perto da bancada 4 do Laboratório!&quot; --tratamento com --zerar-disjuntor
+</code></pre>
+<h2 id="plano-b">Plano B</h2>
+<ul>
+<li>sem ferramenta de desenho: use a tabela da seção 1 como diagrama;</li>
+<li>sem Python: leia <code>ferramenta/triagem.py</code> para ver as caixas, sem rodar;</li>
+<li>trio com duas pessoas: uma redige e opera, a outra confere.</li>
+</ul>
+<h2 id="extensao-opcional">Extensão opcional</h2>
+<ul>
+<li>desenhe uma versão 2 com um serviço no meio da chamada e liste o que ela acrescenta de manutenção. Não vale ponto extra.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>saída estruturada e critério de aceite, vistos na D1.3;</li>
+<li>leitura do README do caso do trio.</li>
+</ul>
+<h2 id="entrega">Entrega</h2>
+<p>A prática não tem nota nem prazo. Guarde o documento e o registro: as duas atividades avaliativas de <a href="../../avaliacao.html">avaliacao.md</a> partem deles.</p></section><footer>D2.1 · Victor Hugo Wanderley Freire · CESAR School · Material didático em português brasileiro.</footer>
+</main></body></html>

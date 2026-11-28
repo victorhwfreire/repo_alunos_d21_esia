@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de ensino: D2.1 · D2.1</title><link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="material.css">
+<style>:root{--accent:#e2231a;--accent-soft:#ff5a4d}</style></head><body><main>
+<header class="hero"><div class="kicker">CESAR School · Pós-graduação · 2026</div><h1>Plano de ensino: D2.1</h1><p class="sub">D2.1 · Arquitetura de Aplicações com LLMs</p></header>
+<section class="secao"><p><strong>Arquitetura de Aplicações com LLMs</strong> · Pós-Graduação Lato Sensu em Engenharia de Software e IA · CESAR School · Turma 01, 2026.2.</p>
+<h2 id="1-identificacao">1. Identificação</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Professor</td>
+<td>Victor Hugo Wanderley Freire</td>
+</tr>
+<tr>
+<td>Lugar no curso</td>
+<td>Primeira disciplina do Módulo 2</td>
+</tr>
+<tr>
+<td>Carga horária</td>
+<td>24h: 18h ao vivo e 6h de estudo autônomo</td>
+</tr>
+<tr>
+<td>Formato</td>
+<td>Remoto ao vivo, 42 alunos em 14 trios, seis aulas de 180 minutos</td>
+</tr>
+<tr>
+<td>Ferramenta das práticas</td>
+<td>API da Groq na camada gratuita, com dois modelos da mesma família em tamanhos diferentes; Google AI Studio como alternativa</td>
+</tr>
+<tr>
+<td>Preparação</td>
+<td>Conta na Groq, chave de API e Python 3.9 ou mais novo, conforme o <a href="guia-ambiente.html">guia do ambiente</a>, até 27/11, 23h59</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-ementa">2. Ementa</h2>
+<p>Estudo de padrões arquiteturais para aplicações que utilizam modelos de linguagem, incluindo chamadas diretas a APIs, composição com serviços, uso de contexto, integração com sistemas, tratamento de custo, latência, privacidade, rastreabilidade e fallback. Desenvolvimento de critérios para decidir quando utilizar LLMs, RAG, agentes, workflows ou abordagens tradicionais.</p>
+<h2 id="3-o-que-vamos-aprender">3. O que vamos aprender</h2>
+<p>Ao final, cada estudante deverá conseguir:</p>
+<ol>
+<li>Descrever a arquitetura de uma aplicação com LLM em componentes e dizer o que o modelo impõe ao resto do sistema: resposta que varia, latência, custo, falha parcial e saída que precisa de validação.</li>
+<li>Decidir, para um problema dado, entre abordagem tradicional, chamada direta, RAG, workflow ou agente, com a justificativa no problema.</li>
+<li>Selecionar modelo e provedor por medição na própria tarefa, com qualidade, custo, latência, privacidade e dependência de fornecedor.</li>
+<li>Estimar custo e latência de uma arquitetura para um volume dado e aplicar padrões que os reduzem, declarando o efeito na qualidade.</li>
+<li>Projetar o tratamento de falha do modelo, com detecção, caminho de reserva e degradação definidos.</li>
+<li>Registrar e defender decisões de arquitetura, inclusive de privacidade e rastreabilidade, num documento que outro engenheiro consegue revisar.</li>
+</ol>
+<h2 id="4-conteudo-programatico">4. Conteúdo programático</h2>
+<p>A aplicação com LLM como sistema; critérios de decisão entre abordagem tradicional, chamada direta, RAG, workflow e agente; seleção de modelo e provedor; custo e latência como requisitos; falha, fallback, degradação e dependência de fornecedor; privacidade, rastreabilidade e registro de decisão arquitetural.</p>
+<h2 id="5-calendario-e-produtos">5. Calendário e produtos</h2>
+<p>Horário de Brasília. Almoço dos sábados: 12h às 14h, fora da carga. Não há aula em 04 e 05/12.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Aula</th>
+<th>Data e horário</th>
+<th>Tema</th>
+<th>O que o trio produz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>27/11/2026 (sexta), 19h às 22h</td>
+<td>O modelo como componente de um sistema</td>
+<td>Diagrama de componentes v1 do caso</td>
+</tr>
+<tr>
+<td>2</td>
+<td>28/11/2026 (sábado), 09h às 12h</td>
+<td>Quanto de LLM o problema pede</td>
+<td>Degrau mínimo de cinco problemas e do caso</td>
+</tr>
+<tr>
+<td>3</td>
+<td>28/11/2026 (sábado), 14h às 17h</td>
+<td>Seleção de modelo e provedor</td>
+<td>Critério de aceite, medição em dois modelos e matriz</td>
+</tr>
+<tr>
+<td>4</td>
+<td>11/12/2026 (sexta), 19h às 22h</td>
+<td>Custo e latência como requisito</td>
+<td>Orçamento mensal e duas otimizações</td>
+</tr>
+<tr>
+<td>5</td>
+<td>12/12/2026 (sábado), 09h às 12h</td>
+<td>Falha, fallback e dependência de fornecedor</td>
+<td>Tabela de modos de falha e caminho de reserva</td>
+</tr>
+<tr>
+<td>6</td>
+<td>12/12/2026 (sábado), 14h às 17h</td>
+<td>Privacidade, rastreabilidade e decisão registrada</td>
+<td>Documento fechado, revisão entre trios e ADR</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-como-serao-as-aulas">6. Como serão as aulas</h2>
+<p>Cada trio recebe um caso fictício na aula 1 e o carrega pelas seis aulas. São cinco casos; cada caso fica com dois ou três trios. O professor demonstra cada ideia num caso análogo, a Fila Clara. Depois o trio aplica a ideia no próprio caso e escreve uma seção do documento de arquitetura. Na discussão, trios com o mesmo caso comparam decisões diferentes.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Momento</th>
+<th style="text-align: right;">Aulas 1 e 4</th>
+<th style="text-align: right;">Aulas 2, 3, 5 e 6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abertura e retomada</td>
+<td style="text-align: right;">15min</td>
+<td style="text-align: right;">10min</td>
+</tr>
+<tr>
+<td>Conceitos, mecanismos e exemplos resolvidos</td>
+<td style="text-align: right;">50min</td>
+<td style="text-align: right;">45min</td>
+</tr>
+<tr>
+<td>Demonstração do professor</td>
+<td style="text-align: right;">10min</td>
+<td style="text-align: right;">10min</td>
+</tr>
+<tr>
+<td>Prática acompanhada</td>
+<td style="text-align: right;">25min</td>
+<td style="text-align: right;">25min</td>
+</tr>
+<tr>
+<td>Organização e entrada nas salas</td>
+<td style="text-align: right;">8min</td>
+<td style="text-align: right;">8min</td>
+</tr>
+<tr>
+<td>Prática em trio</td>
+<td style="text-align: right;">42min</td>
+<td style="text-align: right;">52min</td>
+</tr>
+<tr>
+<td>Retorno das salas</td>
+<td style="text-align: right;">8min</td>
+<td style="text-align: right;">8min</td>
+</tr>
+<tr>
+<td>Discussão de três casos</td>
+<td style="text-align: right;">12min</td>
+<td style="text-align: right;">12min</td>
+</tr>
+<tr>
+<td>Registro e fechamento</td>
+<td style="text-align: right;">10min</td>
+<td style="text-align: right;">10min</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>180min</strong></td>
+<td style="text-align: right;"><strong>180min</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>A aula 4 tem retomada de 15 minutos porque vem depois de duas semanas sem aula. Os slides explicam cada conceito em três telas: definição e funcionamento, exemplo resolvido, limite e pergunta com resposta comentada. Dúvidas vão pelo chat e são respondidas no meio e no fim de cada hora.</p>
+<h2 id="7-ferramenta-e-dados">7. Ferramenta e dados</h2>
+<p>As práticas usam a API da Groq na camada gratuita, sem cartão de crédito. Os modelos de referência são <code>openai/gpt-oss-20b</code> e <code>openai/gpt-oss-120b</code>, da mesma família e em tamanhos diferentes. O custo é estimado pela tabela pública de preço: a fatura na camada gratuita é zero, e a disciplina estima quanto a arquitetura custaria em produção.</p>
+<p>Nenhuma prática pede código ou dado do empregador. Os casos e as entradas de teste são fictícios. Quem não conseguir usar a API segue pelos planos B de cada enunciado: Google AI Studio, respostas gravadas pelo professor ou análise de resultados registrados.</p>
+<h2 id="8-avaliacao">8. Avaliação</h2>
+<p>Duas atividades: <strong>Atividade 1, matriz de seleção de modelo, individual (40%)</strong>, e <strong>Atividade 2, documento de arquitetura do trio com ADR individual (60%)</strong>. As práticas em aula são formativas, sem nota. A <a href="avaliacao.html">avaliação</a> detalha critérios, cálculo e prazos.</p>
+<h2 id="9-estudo-autonomo">9. Estudo autônomo</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Atividade</th>
+<th style="text-align: right;">Tempo</th>
+<th>Entrega</th>
+<th>Prazo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leitura dirigida de duas referências básicas</td>
+<td style="text-align: right;">2h</td>
+<td>Fichamento curto, formativo</td>
+<td>03/12/2026, 23h59</td>
+</tr>
+<tr>
+<td>Atividade 1: matriz de seleção de modelo</td>
+<td style="text-align: right;">2h</td>
+<td>Matriz, medições e recomendação</td>
+<td>09/12/2026, 23h59</td>
+</tr>
+<tr>
+<td>Atividade 2: documento de arquitetura e ADR</td>
+<td style="text-align: right;">2h</td>
+<td>Documento do trio e ADR individual</td>
+<td>17/12/2026, 23h59</td>
+</tr>
+</tbody>
+</table></div>
+<p>Horário de Brasília. Entregas na tarefa correspondente do Moodle.</p>
+<h2 id="10-frequencia-gravacao-e-ausencia">10. Frequência, gravação e ausência</h2>
+<ul>
+<li>Limite de falta: 25% da carga horária da disciplina. Acima disso há reprovação por falta, independente da nota.</li>
+<li>Gravação liberada 48h depois da aula, só para revisão, por 90 dias. Assistir à gravação não gera presença.</li>
+<li>Abono de falta somente pela Secretaria, com comprovante.</li>
+<li>Nenhuma atividade avaliada acontece em aula. Quem faltar a uma aula acompanha pelo documento do trio e pela gravação, e contribui com o trio antes da aula seguinte.</li>
+</ul>
+<h2 id="11-acessibilidade-e-apoio">11. Acessibilidade e apoio</h2>
+<p>Slides, enunciados e glossário são enviados antes de cada aula, para o intérprete de Libras preparar o vocabulário técnico. Os diagramas têm descrição em texto e são descritos em voz alta. Contribuição por texto no trio tem o mesmo valor que a oral.</p>
+<h2 id="12-bibliografia">12. Bibliografia</h2>
+<p>Básica: Lu et al. (2023), taxonomia de sistemas com modelos de fundação; Chen, Zaharia e Zou (2023), FrugalGPT; Sculley et al. (2015), dívida técnica escondida em sistemas de ML. Complementar e uso por aula nas <a href="referencias.html">referências</a>.</p></section><footer>D2.1 · Victor Hugo Wanderley Freire · CESAR School · Material didático em português brasileiro.</footer>
+</main></body></html>

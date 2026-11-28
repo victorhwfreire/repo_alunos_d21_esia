@@ -1,0 +1,43 @@
+{
+  "consultado_em": "2026-11-26",
+  "unidade": "dólares (USD) por 1 milhão de tokens",
+  "aviso": "Preço público do plano pago. Na camada gratuita a fatura é zero: o exercício estima quanto a arquitetura custaria em produção. Preço muda; confira a fonte antes de usar e atualize a data.",
+  "modelos": [
+    {
+      "provedor": "groq",
+      "modelo": "openai/gpt-oss-20b",
+      "entrada": 0.075,
+      "saida": 0.30,
+      "entrada_em_cache": 0.0375,
+      "fonte": "https://console.groq.com/docs/models",
+      "observacao": "Cache de prefixo: 50% de desconto na entrada em cache, sem taxa extra; o cache expira depois de 2 horas sem uso (https://console.groq.com/docs/prompt-caching, conferido em 2026-11-27)."
+    },
+    {
+      "provedor": "groq",
+      "modelo": "openai/gpt-oss-120b",
+      "entrada": 0.15,
+      "saida": 0.60,
+      "entrada_em_cache": 0.075,
+      "fonte": "https://console.groq.com/docs/models",
+      "observacao": "Cache de prefixo: 50% de desconto na entrada em cache, sem taxa extra; o cache expira depois de 2 horas sem uso (https://console.groq.com/docs/prompt-caching, conferido em 2026-11-27)."
+    },
+    {
+      "provedor": "gemini",
+      "modelo": "gemini-3.5-flash-lite",
+      "entrada": 0.30,
+      "saida": 2.50,
+      "entrada_em_cache": 0.03,
+      "fonte": "https://ai.google.dev/gemini-api/docs/pricing",
+      "observacao": "Identificador conferido na página de preços em 2026-11-27. O cache cobra também armazenamento por hora."
+    },
+    {
+      "provedor": "gemini",
+      "modelo": "gemini-3.8-flash",
+      "entrada": 0.75,
+      "saida": 3.75,
+      "entrada_em_cache": 0.075,
+      "fonte": "https://ai.google.dev/gemini-api/docs/pricing",
+      "observacao": "Preço válido até 2026-12-31; a página anuncia 1,50 e 7,50 a partir de 2027-01-01. Identificador conferido na página de preços em 2026-11-27."
+    }
+  ]
+}

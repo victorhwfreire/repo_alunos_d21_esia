@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atividade 1: matriz de seleção de modelo · D2.1</title><link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../material.css">
+<style>:root{--accent:#e2231a;--accent-soft:#ff5a4d}</style></head><body><main>
+<header class="hero"><div class="kicker">CESAR School · Pós-graduação · 2026</div><h1>Atividade 1: matriz de seleção de modelo</h1><p class="sub">D2.1 · Arquitetura de Aplicações com LLMs</p></header>
+<section class="secao"><p>Disciplina: D2.1 Arquitetura de Aplicações com LLMs · Individual · Peso 40% · Prazo: 09/12/2026, 23h59 · Professor: Victor Hugo Wanderley Freire</p>
+<h2 id="objetivo">Objetivo</h2>
+<p>Recomendar um modelo para uma tarefa escolhida por você, com critério de aceite escrito antes da medição e evidência de dois modelos.</p>
+<h2 id="vinculo-com-a-aula">Vínculo com a aula</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Onde apareceu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Critérios de seleção e matriz de decisão</td>
+<td>aula 3, conceitos 1 e 6</td>
+</tr>
+<tr>
+<td>Critério de aceite como instrumento de comparação</td>
+<td>aula 3, conceito 4, e D1.3</td>
+</tr>
+<tr>
+<td>Medição com <code>medir.py</code> em dois modelos</td>
+<td>demonstração e <a href="../exercicios/aula-3/README.html">prática da aula 3</a></td>
+</tr>
+<tr>
+<td>Benchmark público e avaliação na tarefa</td>
+<td>aula 3, conceito 3</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ponto-de-partida">Ponto de partida</h2>
+<ul>
+<li>a ferramenta em <code>ferramenta/</code>, já usada na aula 3;</li>
+<li>o modelo <a href="../modelos/matriz-selecao.html">matriz-selecao.md</a>;</li>
+<li>um caso de exemplo em <code>casos/</code>, com <code>prompt.md</code>, <code>campos.json</code> e <code>entradas.jsonl</code>;</li>
+<li>o que você escreve: a tarefa, o critério, as entradas de teste, a matriz e a recomendação.</li>
+</ul>
+<h2 id="entrada">Entrada</h2>
+<p>Uma tarefa de classificação ou extração em texto, diferente do caso do seu trio. Use dado fictício ou público. Não use dado do empregador nem dado pessoal real.</p>
+<h2 id="saida-esperada">Saída esperada</h2>
+<p>Um arquivo <code>.zip</code> com a pasta <code>atividade-1/</code>:</p>
+<ul>
+<li><code>matriz.md</code>, preenchido a partir do modelo;</li>
+<li><code>caso/</code>, com <code>prompt.md</code>, <code>campos.json</code> e <code>entradas.jsonl</code> da sua tarefa;</li>
+<li><code>resultados/</code>, com os arquivos <code>.md</code> e <code>.csv</code> que <code>medir.py</code> gerou para os dois modelos.</li>
+</ul>
+<h2 id="criterio-de-pronto">Critério de pronto</h2>
+<ul>
+<li>[ ] o critério de aceite aparece em <code>matriz.md</code> com data anterior à primeira medição;</li>
+<li>[ ] <code>entradas.jsonl</code> tem pelo menos 10 entradas, cada uma com a resposta esperada;</li>
+<li>[ ] pelo menos 3 entradas estão marcadas como difíceis, com o motivo em <code>matriz.md</code>;</li>
+<li>[ ] <code>resultados/</code> tem uma medição de cada um dos dois modelos, com o mesmo prompt;</li>
+<li>[ ] a matriz tem acerto, formato válido, latência mediana e custo de 1.000 chamadas de cada modelo;</li>
+<li>[ ] a matriz tem uma linha de privacidade e uma de dependência de fornecedor;</li>
+<li>[ ] a recomendação nomeia o modelo, o motivo e 1 condição que obriga a refazer a escolha;</li>
+<li>[ ] todo número da matriz aparece num arquivo de <code>resultados/</code>, ou está marcado N/D com o motivo.</li>
+</ul>
+<h2 id="tempo-estimado">Tempo estimado</h2>
+<p>2h, a carga de estudo autônomo do plano de ensino. A divisão por passo é planejada e não foi cronometrada.</p>
+<h2 id="passos">Passos</h2>
+<ol>
+<li>Escolha a tarefa e escreva o critério de aceite em <code>matriz.md</code>, com a data.</li>
+<li>Escreva <code>campos.json</code> e pelo menos 10 entradas com a resposta esperada. Copie a estrutura de um caso de <code>casos/</code>.</li>
+<li>Rode <code>medir.py</code> nos dois modelos, com o mesmo prompt.</li>
+<li>Preencha a matriz com os números dos arquivos <code>.md</code> de <code>resultados/</code>.</li>
+<li>Escreva a recomendação e a condição de revisão. Compacte a pasta e envie.</li>
+</ol>
+<p>Comando de partida, a partir da pasta <code>ferramenta/</code>:</p>
+<pre><code class="language-text">python medir.py --caso ../entregas/seu-nome/atividade-1/caso --modelo openai/gpt-oss-20b --saida ../entregas/seu-nome/atividade-1/resultados
+</code></pre>
+<h2 id="plano-b">Plano B</h2>
+<ul>
+<li>se a Groq recusar por limite: espere o minuto seguinte e rode com <code>--pausa 6</code>;</li>
+<li>se a Groq não responder: use o Google AI Studio com <code>--provedor gemini</code> e informe o modelo usado;</li>
+<li>se nenhuma API funcionar: use as respostas gravadas da aula 3 com <code>--gravado</code> e diga na matriz que a tarefa é a do caso, não a sua.</li>
+</ul>
+<h2 id="extensao-opcional">Extensão opcional</h2>
+<ul>
+<li>rode cada modelo duas vezes com <code>--repeticoes 2</code> e comente a variação;</li>
+<li>teste uma cascata: modelo pequeno primeiro, grande só quando o formato falhar.</li>
+</ul>
+<p>Nenhuma extensão vale ponto extra.</p>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>prática da aula 3, com a ferramenta funcionando;</li>
+<li>critério de aceite verificável, visto na D1.3.</li>
+</ul>
+<h2 id="criterios-da-nota">Critérios da nota</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Critério</th>
+<th style="text-align: right;">Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Critério de aceite verificável e escrito antes da medição</td>
+<td style="text-align: right;">25%</td>
+</tr>
+<tr>
+<td>Entradas de teste representam a tarefa, com casos difíceis justificados</td>
+<td style="text-align: right;">20%</td>
+</tr>
+<tr>
+<td>Medição dos dois modelos é rastreável até os arquivos</td>
+<td style="text-align: right;">25%</td>
+</tr>
+<tr>
+<td>Recomendação pesa qualidade, custo, latência, privacidade e dependência</td>
+<td style="text-align: right;">20%</td>
+</tr>
+<tr>
+<td>Condição de revisão da escolha é concreta</td>
+<td style="text-align: right;">10%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="entrega">Entrega</h2>
+<p>Envie <code>atividade-1.zip</code> na tarefa "Atividade 1: matriz de seleção de modelo" do Moodle da disciplina, até 09/12/2026, 23h59.</p></section><footer>D2.1 · Victor Hugo Wanderley Freire · CESAR School · Material didático em português brasileiro.</footer>
+</main></body></html>

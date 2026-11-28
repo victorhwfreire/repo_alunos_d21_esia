@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comprovantes da Cooperativa Sertão Crédito · D2.1</title><link rel="stylesheet" href="../../estilo.css"><link rel="stylesheet" href="../../material.css">
+<style>:root{--accent:#e2231a;--accent-soft:#ff5a4d}</style></head><body><main>
+<header class="hero"><div class="kicker">CESAR School · Pós-graduação · 2026</div><h1>Comprovantes da Cooperativa Sertão Crédito</h1><p class="sub">D2.1 · Arquitetura de Aplicações com LLMs</p></header>
+<section class="secao"><p>Trios 7, 8, 9. Caso fictício: nomes, números e textos foram criados para a disciplina.</p>
+<h2 id="a-organizacao-e-o-problema">A organização e o problema</h2>
+<p>Sertão Crédito, cooperativa de crédito fictícia com 60 mil associados. Associados enviam pelo WhatsApp o comprovante de pagamento de parcelas. Um OCR já transforma a imagem em texto. Uma equipe de 5 pessoas lê o texto e dá baixa na parcela, com 2 dias de atraso.</p>
+<h2 id="o-que-o-componente-de-modelo-faz">O que o componente de modelo faz</h2>
+<p>Ler o texto do comprovante e devolver o tipo de pagamento, o valor pago e a data da operação. O sistema de cobrança confere o valor com a parcela em aberto e dá a baixa.</p>
+<h2 id="numeros-e-restricoes-do-negocio">Números e restrições do negócio</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Volume</td>
+<td>40.000 comprovantes por mês, concentrados nos dias 5 a 10.</td>
+</tr>
+<tr>
+<td>Tempo de resposta exigido</td>
+<td>Assíncrono: a baixa pode acontecer em até 10 minutos depois do envio.</td>
+</tr>
+<tr>
+<td>Custo do erro</td>
+<td>Baixa com valor errado gera cobrança indevida ou perda. Por regra interna, diferença acima de R$ 1,00 entre o valor lido e a parcela vai para conferência humana.</td>
+</tr>
+<tr>
+<td>Dados pessoais e sensíveis</td>
+<td>Nome, CPF, dados bancários e valores de pagamento (sigilo bancário).</td>
+</tr>
+<tr>
+<td>O que já existe</td>
+<td>OCR em produção, sistema de cobrança com a parcela em aberto de cada associado.</td>
+</tr>
+<tr>
+<td>Restrições</td>
+<td>A cooperativa segue normas do Banco Central sobre terceirização de processamento. A diretoria pergunta se o dado pode sair do país.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="regras-da-classificacao">Regras da classificação</h2>
+<ul>
+<li>Tipo: agendamento ainda não é pagamento e recebe o tipo agendamento. Sem tipo identificável, use desconhecido.</li>
+<li>Valor: o valor efetivamente pago, com juros quando houver, em reais e com ponto decimal. Sem valor, use null.</li>
+<li>Data: a data da operação no formato AAAA-MM-DD, não a data de crédito nem o vencimento. Se faltar o ano, use o ano de recebido_em. "Ontem" e "hoje" contam a partir de recebido_em. Sem data, use null.</li>
+</ul>
+<h2 id="arquivos-desta-pasta">Arquivos desta pasta</h2>
+<ul>
+<li><code>prompt.md</code>: instrução de partida, simples de propósito. Copie e melhore na sua pasta de entrega.</li>
+<li><code>campos.json</code>: os campos da saída e os valores aceitos. A ferramenta de medição usa este arquivo para validar a resposta.</li>
+<li><code>entradas.jsonl</code>: 15 entradas de teste, uma por linha, com a resposta esperada. 8 estão marcadas como difíceis.</li>
+</ul>
+<p>Não copie entradas de teste para dentro do prompt. Exemplo copiado do teste faz a medição parecer melhor do que o sistema vai ser.</p></section><footer>D2.1 · Victor Hugo Wanderley Freire · CESAR School · Material didático em português brasileiro.</footer>
+</main></body></html>

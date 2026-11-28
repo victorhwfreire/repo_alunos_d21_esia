@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Estudo dirigido · Aula 3</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&display=swap"><style>
+.diagrama{margin:24px 0;max-width:1120px;width:100%;position:relative}
+.diagrama .trilha{display:flex;align-items:stretch;gap:22px}
+.diagrama .no{min-width:0;border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--panel);display:flex;flex-direction:column;justify-content:center;gap:12px;position:relative;z-index:1}
+.diagrama .no strong{font-size:23px;line-height:1.22;font-weight:700}
+.diagrama .no span{font-size:22px;line-height:1.4;overflow-wrap:anywhere}
+.diagrama .trilha .no{flex:1}
+.diagrama .trilha .no:not(:last-child)::after{content:'→';position:absolute;right:-23px;top:42%;font-size:27px;color:var(--accent-soft)}
+.diagrama .no:last-child{border:2px solid var(--accent-soft);background:var(--panel-2)}
+.slide.mecanismo .diagrama .trilha .no{min-height:155px}
+.slide.caso .diagrama .trilha .no{min-height:245px;justify-content:flex-start}
+.slide.limite .diagrama .trilha .no{min-height:175px;justify-content:flex-start}
+.slide.limite .diagrama{margin:18px 0}
+.slide:not(.conceitual) .diagrama .no{min-height:110px}
+.forma-mapa .trilha{gap:13px}.forma-mapa .trilha .no{padding:15px 11px;justify-content:flex-start;gap:12px}
+.forma-mapa .trilha .no:not(:last-child)::after{right:-15px;font-size:23px}
+.forma-mapa .no strong{font-size:19px}.forma-mapa .no span{font-size:18px;line-height:1.35}
+.mapa-num{font-size:17px;color:var(--accent-soft);letter-spacing:.06em}
+.chegada{margin:2px 0 10px;padding:15px 20px;border-left:4px solid var(--accent-soft);background:var(--panel-2);font-size:24px;line-height:1.35;max-width:1120px}
+.retorno{height:62px;position:relative;text-align:center}.retorno svg{width:100%;height:32px;display:block}.retorno path{fill:none;stroke:var(--accent-soft);stroke-width:2}.retorno span{font-size:18px;line-height:1.3;color:var(--muted)}
+.rede{display:grid;grid-template-columns:43% 14% 43%;grid-template-rows:1fr 1fr;gap:22px 0;position:relative;min-height:270px}
+.arestas{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.arestas path{fill:none;stroke:var(--accent-soft);stroke-width:2;vector-effect:non-scaling-stroke}
+.seta-rede{position:absolute;transform:translate(-50%,-52%);font-size:25px;font-weight:400;color:var(--accent-soft);line-height:1}
+.rede .no{padding:17px 20px;min-height:0!important}.rede .no span{font-size:21px;line-height:1.35}
+.forma-convergencia .no-0{grid-area:1/1}.forma-convergencia .no-1{grid-area:2/1}.forma-convergencia .no-2{grid-area:1/3/3/4;align-self:center;min-height:160px!important}
+.forma-ramificacao .no-0{grid-area:1/1/3/2;align-self:center;min-height:160px!important}.forma-ramificacao .no-1{grid-area:1/3}.forma-ramificacao .no-2{grid-area:2/3}
+.forma-leque .rede{grid-template-rows:1fr 1fr 1fr;gap:15px 0;min-height:300px}.forma-leque .no-0{grid-area:1/1/4/2;align-self:center;min-height:160px!important}.forma-leque .no-1{grid-area:1/3}.forma-leque .no-2{grid-area:2/3}.forma-leque .no-3{grid-area:3/3}.forma-leque .no:not(:first-of-type){padding:12px 18px;gap:6px}.forma-leque .no span{font-size:20px}.forma-leque .no strong{font-size:21px}
+.forma-decisao .rede{grid-template-columns:25% 8% 27% 13% 27%;grid-template-rows:1fr 1fr;min-height:285px;gap:24px 0}
+.forma-decisao .no-0{grid-area:1/1/3/2;align-self:center}.forma-decisao .no-1{grid-area:1/3/3/4;align-self:center;background:transparent;border:0;padding:30px 24px;text-align:center;isolation:isolate;min-height:215px!important;justify-content:center;gap:8px}
+.contorno-decisao{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}.contorno-decisao polygon{fill:var(--panel);stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.forma-decisao .no-1 strong{font-size:19px;max-width:190px;align-self:center}.forma-decisao .no-1 span{font-size:18px;max-width:174px;margin:0 auto}
+.forma-decisao .no-2{grid-area:1/5}.forma-decisao .no-3{grid-area:2/5}.forma-decisao .no strong{font-size:21px}.forma-decisao .no span{font-size:20px}
+.slide.demonstracao .diagrama .no span{font-size:22px}.slide.demonstracao .step{font-size:19px}
+@media(max-width:700px){
+ .diagrama .trilha{flex-direction:column;gap:22px}.diagrama .trilha .no{padding:17px;min-height:0!important}.diagrama .trilha .no:not(:last-child)::after{content:'↓';right:48%;top:auto;bottom:-25px}.diagrama .no strong{font-size:21px}.diagrama .no span{font-size:19px}
+ .rede,.forma-leque .rede,.forma-decisao .rede{display:flex;flex-direction:column;gap:16px;min-height:0}.rede .no{width:100%;min-height:0!important;align-self:stretch}.arestas,.seta-rede{display:none}
+ .forma-decisao .no-1{padding:35px;min-height:200px!important}.forma-decisao .no-1 span{max-width:175px}.forma-decisao .no-1 strong{max-width:200px;margin:0 auto}.forma-leque .no-0{min-height:0!important}
+ .forma-convergencia .no-2::before{content:'As duas observações levam a';font-size:16px;color:var(--muted)}
+ .forma-ramificacao .no:not(.no-0)::before,.forma-leque .no:not(.no-0)::before{content:'A partir da mesma entrada';font-size:16px;color:var(--muted)}
+ .forma-ciclo .retorno svg{display:none}.retorno{height:auto;margin-top:16px;border-top:1px solid var(--accent-soft);padding-top:10px}.retorno span::before{content:'↶ '}.forma-orcamento .retorno span::before{content:''}
+ .chegada{font-size:21px}.forma-mapa .no span{font-size:19px}
+}
+@media print{
+ .diagrama .no,.diagrama .no:last-child{background:#f6f6f6;color:#111;border-color:#777}.diagrama .no:last-child{border-color:#9b2019}.diagrama .trilha .no::after,.mapa-num{color:#9b2019}.chegada{background:#f6f6f6;color:#111;border-color:#9b2019}.retorno span{color:#444}.arestas path,.retorno path{stroke:#9b2019}.contorno-decisao polygon{fill:#f6f6f6;stroke:#777}.forma-decisao .no-1{background:transparent}.forma-convergencia .rede,.forma-ramificacao .rede,.forma-leque .rede,.forma-decisao .rede{break-inside:avoid}
+}
+
+:root{
+  --papel:#FFFFFF; --superficie-2:#F8F7F6; --superficie-3:#F1F0EE;
+  --tinta:#0C0B0A; --texto:#2A2825; --tinta-2:#403E3B; --tinta-3:#5C5955;
+  --linha:#E4E2DF; --linha-forte:#A5A19C;
+  --marca:#FF6002; --marca-tx:#DD3805; --marca-forte:#B32C04; --marca-suave:#FFF2EB;
+  --aviso:#8A5A00; --aviso-suave:#FEF4E1; --certo:#1F7A45; --certo-suave:#E7F6EE;
+  --f-texto:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --f-codigo:"Cascadia Mono",Consolas,"SFMono-Regular",ui-monospace,monospace;
+  --raio:12px;
+  color-scheme:light;
+}
+@page{size:A4;margin:16mm 15mm 18mm}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--papel);color:var(--texto);font-family:var(--f-texto);font-size:16px;line-height:1.6}
+main{max-width:820px;margin:0 auto;padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{color:var(--tinta);line-height:1.18;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,5vw,2.5rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.3rem,3.4vw,1.6rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+a{color:var(--marca-tx);overflow-wrap:anywhere}
+code{font-family:var(--f-codigo);font-size:.86em;background:var(--superficie-2);border:1px solid var(--linha);border-radius:4px;padding:0 .3em;color:var(--tinta);overflow-wrap:anywhere}
+.sobre{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--marca-tx);font-weight:700}
+.capa{display:flex;flex-direction:column;gap:12px;padding-bottom:18px;border-bottom:3px solid var(--marca);margin-bottom:22px}
+.lide{font-size:1.1rem;color:var(--tinta-2)}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span{background:var(--superficie-2);border:1px solid var(--linha);border-radius:999px;padding:2px 11px;font-size:.84rem;color:var(--tinta-2)}
+section{display:flex;flex-direction:column;gap:12px;margin:0 0 30px}
+.quadro{border:1px solid var(--linha);border-radius:var(--raio);padding:12px 14px;background:var(--superficie-2);display:flex;flex-direction:column;gap:8px;min-width:0}
+.quadro.marca{background:var(--marca-suave);border-color:#FFD2B8}
+.quadro.certo{background:var(--certo-suave);border-color:#BFE3CD}
+.quadro.aviso{background:var(--aviso-suave);border-color:#F3D9A4}
+.rot{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--tinta-3)}
+.quadro.marca .rot{color:var(--marca-forte)}.quadro.certo .rot{color:var(--certo)}.quadro.aviso .rot{color:var(--aviso)}
+ul,ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.num{font-family:var(--f-codigo);font-size:.84rem;color:var(--marca-tx);font-weight:700}
+.termo{color:var(--tinta-3);font-size:.95rem}
+.definicao{font-size:1.06rem;font-weight:600;color:var(--tinta);border-left:4px solid var(--marca);padding:2px 0 2px 12px}
+figure.ilustra{margin:2px 0;break-inside:avoid;background:#fff;border:1px solid var(--linha);border-radius:10px;padding:10px;min-width:0;
+  --line:var(--linha-forte);--panel:#fff;--panel-2:var(--marca-suave);--accent-soft:var(--marca-tx);--ink:var(--tinta);--muted:var(--tinta-3)}
+figure.ilustra figcaption{font-size:.8rem;color:var(--tinta-3);margin-top:6px}
+.ilustra .diagrama{margin:2px 0}
+.ilustra .diagrama .no{min-height:0!important;padding:9px 10px;gap:4px;border-radius:9px}
+.ilustra .diagrama .no strong{font-size:.92rem}
+.ilustra .diagrama .no span{font-size:.8rem;line-height:1.35}
+.ilustra .diagrama .trilha{gap:16px}
+.ilustra .diagrama .trilha .no:not(:last-child)::after{font-size:16px;right:-14px}
+.ilustra .mapa-num{font-size:.74rem}
+.ilustra .rede{min-height:0;gap:12px 0}
+.ilustra .forma-decisao .rede{min-height:170px}
+.ilustra .forma-decisao .no-1{min-height:150px!important;padding:22px 16px}
+.ilustra .seta-rede{font-size:16px}
+.ilustra .retorno{height:auto}
+.ilustra .retorno span{font-size:.8rem}
+.passos-caso{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:0}
+.passos-caso dt{font-weight:700;color:var(--tinta);font-size:.9rem}
+.passos-caso dd{margin:0;min-width:0}
+.lado{display:grid;grid-template-columns:1fr 1fr;gap:10px;break-inside:avoid}
+.rolagem{overflow-x:auto;border:1px solid var(--linha);border-radius:var(--raio)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--linha)}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-3);background:var(--superficie-2)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;color:var(--tinta)}
+.cab-pratica{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:baseline;border-bottom:2px solid var(--marca);padding-bottom:6px}
+ol.passos{list-style:none;padding:0;counter-reset:p;gap:12px}
+ol.passos>li{counter-increment:p;display:grid;grid-template-columns:26px 1fr;gap:8px;break-inside:avoid}
+ol.passos>li::before{content:counter(p);display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--marca);color:#fff;font-weight:700;font-size:.8rem}
+ol.passos>li>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+pre{margin:0;font-family:var(--f-codigo);font-size:.82rem;line-height:1.5;background:#1E1C1A;color:#F4F2EF;border-radius:8px;padding:9px 11px;white-space:pre-wrap;overflow-wrap:anywhere}
+.pedido small{display:block;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--tinta-3);margin-bottom:4px}
+.obs{font-size:.88rem;color:var(--tinta-3)}
+.checklist{list-style:none;padding:0}
+.checklist li{display:grid;grid-template-columns:18px 1fr;gap:6px}
+.checklist li::before{content:"";width:11px;height:11px;border:1.5px solid var(--linha-forte);border-radius:2px;margin-top:6px}
+.resp{display:flex;flex-direction:column;gap:8px}
+.resp p{break-inside:avoid}
+.quadro,.definicao,pre,.pedido,.passos-caso,.cabeca{break-inside:avoid}
+.cabeca{display:flex;flex-direction:column;gap:8px;break-after:avoid}
+@media (max-width:560px){
+  body{font-size:15px}
+  .lado{grid-template-columns:1fr}
+  .passos-caso{grid-template-columns:1fr;gap:2px}
+  .passos-caso dd{margin-bottom:6px}
+  .ilustra .diagrama .trilha{flex-direction:column;gap:18px}
+  .ilustra .diagrama .trilha .no:not(:last-child)::after{content:'↓';right:auto;left:50%;top:auto;bottom:-20px}
+}
+@media print{
+  body{font-size:12.2pt}
+  main{max-width:none;padding:0}
+  .pratica,.secao{break-before:page}
+  .conceito{padding-top:16px;border-top:2px solid var(--linha)}
+  h1{font-size:28pt}h2{font-size:19pt}
+}
+
+td:first-child{white-space:nowrap}
+@media (max-width:560px){td:first-child{white-space:normal}}
+</style></head><body><main><header class="capa">
+<p class="sobre">Estudo dirigido · Aula 3 de 6 · D2.1 Arquitetura de Aplicações com LLMs</p>
+<h1>Seleção de modelo e provedor</h1>
+<p class="lide">Ao fim deste estudo você escolhe entre dois modelos pela medição na própria tarefa, com o critério de aceite escrito antes, e registra a condição que reabre a escolha.</p>
+<div class="meta"><span>Aula de 28/11/2026</span><span>Caso Fila Clara</span><span>Revisão sem entrega</span></div>
+</header>
+<section><h2>Como usar este estudo</h2>
+<p>Leia os seis conceitos na ordem da aula: cada um prepara o seguinte. Depois faça as três práticas com a ferramenta do kit. As práticas 1 e 2 refazem os dois atos da demonstração na Fila Clara; a prática 3 leva a ideia para uma tarefa do seu trabalho ou para outro caso de <code>casos/</code>. No fim, marque a autoavaliação e confira as respostas das perguntas.</p><p>Este estudo é material de revisão. Ele não tem entrega, não vale nota e não conta nas 6h de estudo autônomo.</p><p>Saída registrada é resultado de execução real, guardado para comparação. Quando a prática ainda não tem saída registrada, compare a sua execução com a demonstração da aula pelos campos e números, não pela redação.</p>
+<div class="quadro"><span class="rot">Antes de começar</span><ul class="checklist"><li><span>O kit da turma extraído numa pasta sua. Os caminhos citados partem da pasta do kit, e os comandos rodam dentro de <code>ferramenta/</code>.</span></li><li><span>Python 3.9 ou mais novo. Confira com <code>python --version</code>; no macOS ou Linux, o comando pode ser <code>python3</code>.</span></li><li><span>A chave da Groq em <code>GROQ_API_KEY</code>, na mesma janela do terminal, como mostra o <code>guia-ambiente.md</code>. Teste sem gastar cota: <code>python medir.py --caso ../casos/fila-clara --provedor simulado --limite 3</code>.</span></li><li><span>Para cada resultado, anote a origem: execução real, gravação, simulação ou regra sem modelo. A ferramenta escreve a origem na saída ou no registro.</span></li></ul></div>
+</section>
+<section><h2>O mapa da aula</h2>
+<p>Pergunta da aula: <b>Qual é o modelo mais barato que passa no critério do meu caso?</b></p>
+<figure class="ilustra"><figure class="diagrama forma-mapa" aria-label="Caminho numerado: 1. Critérios → 2. Onde roda → 3. Benchmark → 4. Critério de aceite → 5. Cascata → 6. Matriz."><div class="trilha"><div class="no no-0" data-node="0"><b class="mapa-num">01</b><strong>Critérios</strong><span>Elimino candidatos pelas restrições do caso.</span></div><div class="no no-1" data-node="1"><b class="mapa-num">02</b><strong>Onde roda</strong><span>Vejo onde o modelo roda e quem recebe o dado.</span></div><div class="no no-2" data-node="2"><b class="mapa-num">03</b><strong>Benchmark</strong><span>Uso o ranking só para a lista curta.</span></div><div class="no no-3" data-node="3"><b class="mapa-num">04</b><strong>Critério de aceite</strong><span>Meço os candidatos contra o critério escrito antes.</span></div><div class="no no-4" data-node="4"><b class="mapa-num">05</b><strong>Cascata</strong><span>Pago o modelo grande só quando o pequeno falha.</span></div><div class="no no-5" data-node="5"><b class="mapa-num">06</b><strong>Matriz</strong><span>Registro a escolha e o fato que a reabre.</span></div></div></figure><figcaption>Fluxograma do slide 2.</figcaption></figure>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 1 de 6</p>
+<h2>O caso elimina candidatos antes da medição</h2>
+<p class="termo">Critérios de seleção de modelo</p>
+<p class="definicao">Os critérios de seleção são oito: 1 qualidade na tarefa, 2 custo, 3 latência, 4 janela de contexto, 5 suporte a saída estruturada e a ferramentas, 6 privacidade e local de processamento, 7 licença e 8 política de versões do provedor. Os três primeiros são medidos.</p></div>
+<p>A pergunta &quot;qual é o melhor modelo?&quot; não tem resposta fora de um caso. Eu troco por duas perguntas. Primeira: quais candidatos o caso proíbe? Se o dado não pode sair do país, um provedor que processa fora sai da lista, por melhor que seja. Se a licença proíbe uso comercial, o modelo sai de um produto pago.</p><p>Segunda: entre os que sobraram, qual passa no critério da tarefa com menor custo e latência? Essa ordem economiza medição, porque eu não meço quem já está fora. A janela de contexto quase nunca elimina candidato nos nossos casos: os dois modelos da disciplina leem até cerca de 131 mil tokens por chamada.</p>
+<figure class="ilustra"><figure class="diagrama forma-cadeia" aria-label="Filtro → Medida → Peso."><div class="trilha"><div class="no no-0" data-node="0"><strong>Filtro</strong><span>Critérios 4 a 8: janela, saída estruturada, privacidade, licença e versões eliminam sem medir.</span></div><div class="no no-1" data-node="1"><strong>Medida</strong><span>Critérios 1 a 3: qualidade, custo e latência, medidos só nos candidatos que sobraram.</span></div><div class="no no-2" data-node="2"><strong>Peso</strong><span>O caso diz qual critério decide e qual só desempata.</span></div></div></figure><figcaption>Fluxograma do slide 3.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · Os comprovantes antes da medição</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>A Sertão Crédito quer ler 40.000 comprovantes por mês. A diretoria pergunta se o dado pode sair do país, e a baixa pode esperar até 10 minutos.</dd><dt>O que fazer</dt><dd>O filtro vem primeiro: sigilo bancário e local de processamento decidem quais provedores podem receber o texto. Depois vem a medição dos que sobraram: acerto no valor e na data, latência e custo de 40.000 chamadas.</dd>
+<dt>Resultado</dt><dd>A latência quase não pesa, porque a baixa é assíncrona. Privacidade e acerto no valor decidem; o custo desempata.</dd></dl><p>O peso de cada critério sai do caso, não de uma lista fixa.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · Critério sem limite não decide nada</span><p>&quot;Queremos um modelo bom, barato e rápido.&quot;</p><p>Bom, barato e rápido não dizem quanto. Cada critério que decide precisa de um limite que o caso justifica, como a primeira resposta em até 3 segundos no chat da Loja Mandacaru.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>O trio lista na seção 3 as restrições do caso que eliminam candidatos e os critérios que vai medir.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>Na Central de Serviços da Atlântico, que restrição pode tirar um provedor externo da lista antes de qualquer medição?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 2 de 6</p>
+<h2>O mesmo modelo pode rodar em três lugares</h2>
+<p class="termo">Modelo aberto e fechado; local, nuvem gerenciada ou API</p>
+<p class="definicao">Modelo aberto tem pesos publicados e roda fora de quem o criou; fechado só roda no provedor dono. O lugar pode ser API, nuvem gerenciada ou máquina própria.</p></div>
+<p>Esta disciplina usa a API da Groq por uma razão prática: a camada gratuita não pede cartão de crédito nem máquina com GPU. Isso não torna a API a resposta certa para todo caso. A família gpt-oss tem pesos abertos: a Groq roda o modelo hoje, mas outro provedor ou a própria organização pode rodar o mesmo modelo amanhã. Com modelo fechado, essa porta não existe. O caminho local também tem custo: alguém compra GPU, atualiza o modelo e responde quando ele cai. Eu decido pelo caso. A Prefeitura de Vila Serena não tem GPU, então o caminho local sai da lista.</p>
+<figure class="ilustra"><figure class="diagrama forma-leque" aria-label="O modelo candidato abre três caminhos. Pela API de um provedor, o dado sai da organização e o custo é por token. Na nuvem gerenciada, o modelo roda numa conta da organização, na região escolhida. No caminho local, o dado não sai, e a equipe paga e opera o hardware. Um modelo fechado só tem o primeiro caminho ou a nuvem de um parceiro do criador."><div class="rede"><svg class="arestas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M 43 50 H 49 V 16 H 57 M 49 50 H 57 M 49 50 V 84 H 57"/></svg><b class="seta-rede" style="left:55%;top:16%" aria-hidden="true">→</b><b class="seta-rede" style="left:55%;top:50%" aria-hidden="true">→</b><b class="seta-rede" style="left:55%;top:84%" aria-hidden="true">→</b><div class="no no-0" data-node="0"><strong>Modelo candidato</strong><span>Aberto tem pesos publicados; fechado só existe no provedor que o criou.</span></div><div class="no no-1" data-node="1"><strong>API de provedor</strong><span>O provedor roda o modelo e cobra por token; o dado sai da organização.</span></div><div class="no no-2" data-node="2"><strong>Nuvem gerenciada</strong><span>O modelo roda numa conta da organização, na região que ela escolhe.</span></div><div class="no no-3" data-node="3"><strong>Local</strong><span>O dado fica dentro; a equipe compra e opera o hardware.</span></div></div></figure><figcaption>Fluxograma do slide 6.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · Vila Serena sem GPU</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>A ouvidoria recebe dados de saúde e denúncias. A prefeitura não tem servidor com GPU, e contrato com provedor externo exige parecer do encarregado de dados.</dd><dt>O que fazer</dt><dd>O caminho local sai da lista, porque não há hardware. API e nuvem gerenciada ficam, mas as duas levam o dado para fora da prefeitura. O parecer do encarregado vira requisito antes da medição.</dd>
+<dt>Resultado</dt><dd>A escolha do modelo passa a depender de um parecer jurídico, não só da taxa de acerto. O trio registra essa restrição antes de medir.</dd></dl><p>O lugar de execução decide quem recebe o dado; a medição vem depois.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · Aberto não quer dizer local nem gratuito</span><p>&quot;Modelo aberto é o que roda na minha máquina, de graça.&quot;</p><p>Aberto descreve os pesos e a licença, não o lugar. Na disciplina, o gpt-oss roda na Groq, por API, e tem preço por token. Rodar local troca a fatura do provedor por hardware, energia e operação.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>O trio escreve na seção 3 para onde vai o dado em cada modelo medido.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>A turma usa o gpt-oss pela Groq. O texto das entradas de teste sai da máquina de quem roda a medição?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 3 de 6</p>
+<h2>O ranking não conhece a minha tarefa</h2>
+<p class="termo">Benchmark público e avaliação na própria tarefa</p>
+<p class="definicao">Benchmark público é um conjunto de testes que compara modelos numa tarefa genérica. Avaliação na própria tarefa roda as entradas do caso, com as regras e o formato do caso, e confere cada resposta contra a esperada.</p></div>
+<p>Um benchmark responde a uma pergunta de outra pessoa. As entradas não são as minhas, o formato de saída não é o meu e as regras do meu caso não estão lá. Há ainda o risco de contaminação: questões públicas podem ter entrado no treino do modelo. Nada disso torna o benchmark inútil. Ele ajuda a montar a lista curta, para eu não medir vinte modelos. A decisão vem das minhas entradas. Na Fila Clara, a regra &quot;área comum é outro&quot; decide uma entrada difícil, e nenhum ranking público conhece essa regra.</p>
+<figure class="ilustra"><figure class="diagrama forma-cadeia" aria-label="Benchmark → Lista curta → Avaliação na tarefa."><div class="trilha"><div class="no no-0" data-node="0"><strong>Benchmark</strong><span>Mede tarefas genéricas, com entradas e formato de outra pessoa.</span></div><div class="no no-1" data-node="1"><strong>Lista curta</strong><span>Ajuda a escolher quais candidatos vale a pena medir.</span></div><div class="no no-2" data-node="2"><strong>Avaliação na tarefa</strong><span>As entradas do caso, com o gabarito do caso, decidem.</span></div></div></figure><figcaption>Fluxograma do slide 9.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · A sala de reunião da Fila Clara</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>A entrada FC08 diz: &quot;O ar-condicionado da sala de reunião não funciona.&quot; A resposta esperada é departamento outro, impacto 2 e urgência 1.</dd><dt>O que fazer</dt><dd>A regra que decide é local: área comum recebe outro. Nenhum benchmark público testa essa regra, porque ela só existe na Fila Clara. Só a medição com esta entrada mostra se o modelo segue a regra.</dd>
+<dt>Resultado</dt><dd>A nota do ranking não diz nada sobre FC08. O arquivo .csv da medição diz, linha por linha, quais campos o modelo errou.</dd></dl><p>A evidência que decide vem das entradas do caso.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · Avaliar na tarefa não é testar três exemplos no chat</span><p>&quot;Testei três chamados no chat e o modelo acertou todos.&quot;</p><p>Três exemplos escolhidos na hora não têm resposta esperada escrita antes nem entradas difíceis. A avaliação na tarefa usa um conjunto fixo, com gabarito, igual para todos os candidatos. A avaliação sistemática, com conjunto grande e monitoramento, é assunto do Módulo 4.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>O trio escolhe os dois candidatos pela lista curta e decide pela medição nas 15 entradas do caso.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>Um modelo lidera um ranking público de raciocínio. O que isso garante na triagem da Fila Clara?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 4 de 6</p>
+<h2>O critério vem antes do resultado</h2>
+<p class="termo">Critério de aceite como instrumento de comparação</p>
+<p class="definicao">Na seleção de modelo, o critério de aceite visto na D1.3 vira o instrumento da comparação. Ele fica escrito antes da medição e vale igual para todos os candidatos.</p></div>
+<p>Se eu escrevo o critério depois de ver os números, ele tende a descrever o modelo que eu já prefiro. Por isso a seção 3 do documento pede a data do critério. A ferramenta ajuda de duas formas. A opção --campos conta o acerto só nos campos que o critério exige, como urgente na ouvidoria. O resumo também separa as entradas difíceis, que testam o que o caso tem de específico. Uma cautela: 15 entradas é amostra pequena. Uma ou duas entradas de diferença podem ser acaso, e o próprio resumo avisa isso. Quando o resultado fica na borda do critério, eu repito a medição antes de decidir.</p>
+<figure class="ilustra"><figure class="diagrama forma-cadeia" aria-label="Antes → Igual → Leitura."><div class="trilha"><div class="no no-0" data-node="0"><strong>Antes</strong><span>O critério fica escrito, com data e hora, antes da primeira medição.</span></div><div class="no no-1" data-node="1"><strong>Igual</strong><span>Os candidatos recebem as mesmas entradas, o mesmo prompt e a mesma temperatura.</span></div><div class="no no-2" data-node="2"><strong>Leitura</strong><span>Cada linha do resumo recebe passa ou não passa; o custo só compara quem passou.</span></div></div></figure><figcaption>Fluxograma do slide 12.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · O critério da Fila Clara</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>O critério foi escrito antes da medição. Ele pede formato válido em 15 de 15 e acerto de pelo menos 12 de 15 nos três campos. A latência máxima fica abaixo de 60 s, porque a prioridade pode esperar até 1 minuto.</dd><dt>O que fazer</dt><dd>A regra sem modelo, rodada em 27/11/2026, acertou 8 de 15 e 1 de 6 nas difíceis. O formato foi válido em 13 de 15, com custo zero. Os dois modelos rodam as mesmas 15 entradas, com o mesmo prompt.</dd>
+<dt>Resultado</dt><dd>A regra não passa no critério e marca o piso que o modelo precisa superar. Cada modelo recebe passa ou não passa em cada linha, e o custo só compara quem passou.</dd></dl><p>O critério escrito antes transforma números em decisão.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · Uma entrada de diferença pode ser acaso</span><p>&quot;O modelo B acertou 13 e o A acertou 12; então o B é melhor.&quot;</p><p>Com 15 entradas, uma de diferença pode ser só variação entre execuções. Antes de decidir por essa margem, eu repito a medição ou leio quais entradas mudaram. A diferença que importa é a que muda o resultado do critério.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>O trio escreve o critério na seção 3, com data e hora, antes de rodar a primeira medição.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>Num exemplo hipotético, o critério pede 12 de 15. O modelo pequeno faz 12 e o grande faz 14. Qual eu escolho?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 5 de 6</p>
+<h2>O modelo grande atende só o que o pequeno não resolve</h2>
+<p class="termo">Cascata e roteamento por dificuldade</p>
+<p class="definicao">Na cascata, o pequeno responde primeiro, e só a resposta reprovada sobe ao grande. No roteamento, uma regra escolhe o modelo antes da chamada.</p></div>
+<p>Aqui roteamento quer dizer escolha de modelo por custo e dificuldade; roteamento como padrão de workflow é do Módulo 3. Chen, Zaharia e Zou publicaram o FrugalGPT em 2023. Nos conjuntos que testaram, cascatas chegam à qualidade do melhor modelo isolado com custo bem menor. Ong e colegas publicaram o RouteLLM em 2024: um roteador, treinado com dados de preferência humana, escolhe entre um modelo forte e um fraco antes da chamada. A conta depende de quantas entradas sobem. Se sobem poucas, a cascata economiza. Se sobem muitas, ela custa mais que o grande sozinho e demora mais. A aula 4 faz essa conta na calculadora.</p>
+<figure class="ilustra"><figure class="diagrama forma-decisao" aria-label="A entrada vai primeiro ao modelo pequeno. A pergunta é se a resposta passa na validação. Se passa, ela segue, pelo preço do pequeno. Se não passa, o modelo grande recebe a mesma entrada, e essa chamada paga os dois modelos e soma as duas latências."><div class="rede"><svg class="arestas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M 25 50 H 32 M 60 50 H 66 V 24 H 73 M 66 50 V 76 H 73"/></svg><b class="seta-rede" style="left:31%;top:50%" aria-hidden="true">→</b><b class="seta-rede" style="left:71%;top:24%" aria-hidden="true">→</b><b class="seta-rede" style="left:71%;top:76%" aria-hidden="true">→</b><div class="no no-0" data-node="0"><strong>Entrada</strong><span>O texto chega e vai primeiro ao modelo pequeno.</span></div><div class="no no-1" data-node="1"><svg class="contorno-decisao" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,1 99,50 50,99 1,50"/></svg><strong>A resposta passa na validação?</strong><span>Formato, valores e coerência, como na aula 1.</span></div><div class="no no-2" data-node="2"><strong>Sim: fica</strong><span>A resposta do pequeno segue, pelo preço do pequeno.</span></div><div class="no no-3" data-node="3"><strong>Não: sobe</strong><span>O grande recebe a mesma entrada; essa chamada paga os dois modelos.</span></div></div></figure><figcaption>Fluxograma do slide 15.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · Uma cascata na Fila Clara</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>A Fila Clara recebe 3.000 chamados por mês. Num exemplo hipotético, o modelo pequeno devolve formato inválido em 1 de cada 10 chamados.</dd><dt>O que fazer</dt><dd>Na cascata, os 3.000 chamados passam pelo pequeno. Cerca de 300 reprovam na validação, sobem ao grande e pagam as duas chamadas.</dd>
+<dt>Resultado</dt><dd>O grande, que custa o dobro por token, atende 300 chamados, não 3.000. Se a fração reprovada crescer, a economia diminui, e esses chamados somam a latência dos dois modelos.</dd></dl><p>A cascata vale quando poucas entradas sobem e a validação pega o erro.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · A cascata não pega o erro que parece certo</span><p>&quot;Com a cascata, o modelo grande corrige todos os erros do pequeno.&quot;</p><p>O grande só vê o que a validação reprovou. Impacto 1 para vazamento de gás tem formato válido e passa direto. Para esse erro, servem a checagem de coerência ou o roteamento das entradas de risco.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>O trio anota na seção 3 se uma cascata ou um roteamento resolveria as falhas do pequeno.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>Nos comprovantes, alguns textos chegam com OCR ruim, como &quot;C0MPR0VANTE PlX&quot;. Como um roteamento por dificuldade trata esses textos?</p></div>
+</section>
+<section class="conceito">
+<div class="cabeca"><p class="num">Conceito 6 de 6</p>
+<h2>A escolha vale até a próxima versão</h2>
+<p class="termo">Matriz de decisão e dependência de fornecedor</p>
+<p class="definicao">A matriz de decisão põe os candidatos lado a lado nos critérios do caso. Ela registra a escolha, o identificador exato do modelo e a condição de revisão. Dependência de fornecedor, o custo de trocar de modelo ou de provedor, é uma linha da matriz.</p></div>
+<p>Em 16 de agosto de 2026, a Groq desligou o Llama 3.1 8B e o Llama 3.3 70B nos planos gratuito e de desenvolvedor. No lugar, sugeriu o gpt-oss-20b e o gpt-oss-120b. Quem usava aqueles modelos precisou trocar e medir de novo. Por isso a dependência entra na matriz antes da escolha, com três perguntas. Quantos provedores oferecem este modelo? Qual é a política de versões e de desligamento do provedor? Quanto custa medir um substituto? A terceira resposta fica barata quando o trio guarda critério, entradas e comando. O que o sistema faz quando a troca acontece em produção é assunto da aula 5.</p>
+<figure class="ilustra"><figure class="diagrama forma-ciclo" aria-label="Escolha → Registro → Mudança. Retorno: A condição de revisão reabre a medição."><div class="trilha"><div class="no no-0" data-node="0"><strong>Escolha</strong><span>O mais barato que passa no critério e cabe nas restrições de latência e privacidade.</span></div><div class="no no-1" data-node="1"><strong>Registro</strong><span>A matriz guarda o identificador exato, a data da medição e a condição de revisão.</span></div><div class="no no-2" data-node="2"><strong>Mudança</strong><span>Chega uma versão nova, um preço novo ou o desligamento do modelo.</span></div></div><div class="retorno"><svg viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><path d="M 960 5 V 25 H 40 V 5"/><path d="M32 13 L40 5 L48 13"/></svg><span>A condição de revisão reabre a medição</span></div></figure><figcaption>Fluxograma do slide 18.</figcaption></figure>
+<div class="quadro marca"><span class="rot">Exemplo resolvido · O desligamento de 16 de agosto</span>
+<dl class="passos-caso"><dt>Entrada</dt><dd>Uma aplicação na camada gratuita da Groq podia usar o llama-3.1-8b-instant. Em 16 de agosto de 2026, a Groq desligou esse modelo e o llama-3.3-70b-versatile nos planos gratuito e de desenvolvedor.</dd><dt>O que fazer</dt><dd>A Groq sugeriu o gpt-oss-20b e o gpt-oss-120b como substitutos. Trocar o identificador é uma linha de configuração; medir o substituto contra o critério é o trabalho que decide.</dd>
+<dt>Resultado</dt><dd>Quem tinha critério escrito e entradas de teste mediu o substituto com o mesmo comando. Quem não tinha trocou o modelo sem saber se ele passava no critério.</dd></dl><p>A medição guardada é o que torna a troca de modelo barata.</p></div>
+<div class="lado"><div class="quadro aviso"><span class="rot">Confusão frequente · Dependência não é nota de rodapé</span><p>&quot;Se o provedor mudar, a gente troca de modelo depois.&quot;</p><p>Trocar depois exige um substituto disponível, entradas de teste e critério para medir. A matriz registra, antes da escolha, quantos provedores oferecem o modelo, a política de versões e a condição de revisão.</p></div>
+<div class="quadro certo"><span class="rot">Na prática</span><p>O trio preenche na seção 3 a linha de dependência de fornecedor e a condição que reabre a decisão.</p></div></div>
+<div class="quadro"><span class="rot">Para conferir · resposta no fim</span><p>Qual condição de revisão serve para a escolha de modelo da Fila Clara?</p></div>
+</section>
+<section class="secao"><h2>Glossário da aula</h2><div class="rolagem"><table><thead><tr><th>Termo</th><th>O que é</th></tr></thead><tbody><tr><td>Benchmark</td><td>Conjunto público de testes que compara modelos numa tarefa genérica.</td></tr><tr><td>Modelo aberto</td><td>Modelo com pesos publicados, que pode rodar fora do provedor original.</td></tr><tr><td>Critério de aceite</td><td>Condição verificável que diz se uma resposta serve.</td></tr><tr><td>Janela de contexto</td><td>Quantidade máxima de tokens que o modelo lê numa chamada.</td></tr><tr><td>Cascata</td><td>Padrão de custo: o modelo pequeno tenta primeiro, e o grande só recebe o que o pequeno não resolveu.</td></tr><tr><td>Roteamento</td><td>Aqui: escolher o modelo pela dificuldade ou pelo custo da entrada.</td></tr><tr><td>Dependência de fornecedor</td><td>Lock-in: custo de trocar de provedor ou de modelo.</td></tr><tr><td>Versão fixada</td><td>Uso de um identificador de modelo que não muda sem aviso.</td></tr></tbody></table></div></section>
+<section class="pratica">
+<div class="cab-pratica"><h2>Prática 1 · O modelo pequeno contra o critério</h2></div>
+<p><b>Objetivo.</b> Medir o modelo pequeno nas 15 entradas da Fila Clara contra um critério escrito antes.</p>
+<ol class="passos"><li><div><p>Antes de medir, copie para um arquivo seu o critério da Fila Clara, com data e hora: formato válido em 15 de 15, acerto de pelo menos 12 de 15 nos três campos e latência máxima abaixo de 60 s.</p></div></li><li><div><p>Abra o terminal em <code>ferramenta/</code> e rode a medição do ato 1.</p><pre>python medir.py --caso ../casos/fila-clara --modelo openai/gpt-oss-20b</pre><p class="obs">As 15 chamadas levam cerca de 1 minuto, pela pausa de 3 s entre elas.</p></div></li><li><div><p>Abra o <code>.md</code> gerado em <code>resultados/</code> e marque passa ou não passa em cada linha do critério.</p></div></li></ol>
+<div class="quadro"><span class="rot">O que observar</span><ul><li><span>A primeira linha da saída diz a origem: execução real, reprodução de gravação ou simulação.</span></li><li><span>O resumo traz acerto, acerto nas 6 difíceis, formato válido, latência mediana e máxima, tokens médios e custo de 1.000 chamadas.</span></li><li><span>No fim do resumo, a nota de amostra pequena lembra que 15 entradas pedem cautela.</span></li><li><span>No <code>.csv</code>, leia a linha de FC08: o modelo seguiu a regra de área comum?</span></li></ul></div>
+<div class="quadro"><span class="rot">Saída registrada</span><p>Ainda não há saída registrada do ato 1: ela entra depois do ensaio do professor. Até lá, compare a sua execução com a demonstração da aula, campo a campo.</p></div>
+<div class="quadro aviso"><span class="rot">Plano B</span><ul><li><span>Sem chave da Groq: rode o comando do ato 1 com <code>--provedor gemini</code> e, em <code>--modelo</code>, o nome que o console do Google AI Studio mostra. O resultado é execução real, em outro provedor.</span></li><li><span>Sem nenhuma API: se <code>gravacoes/LEIA-ME.md</code> listar a gravação do ato 1, acrescente <code>--gravado ../gravacoes/&lt;arquivo&gt;.jsonl</code> ao comando. O resultado é reprodução de gravação.</span></li><li><span>Com a pasta <code>gravacoes/</code> vazia: rode o ato 1 com <code>--provedor simulado</code> só para conferir o caminho e os arquivos. A simulação devolve a resposta esperada e não mede modelo: o número do modelo fica N/D.</span></li><li><span>Erro 429 no ato 1: espere 1 minuto e rode de novo com <code>--pausa 6</code>.</span></li></ul></div>
+<div class="quadro certo"><span class="rot">Está pronto quando</span><p>Cada linha do critério tem passa ou não passa, com o número do resumo ao lado, e a hora do critério é anterior à hora no nome do arquivo de <code>resultados/</code>.</p></div>
+
+</section>
+<section class="pratica">
+<div class="cab-pratica"><h2>Prática 2 · O modelo grande na mesma tarefa</h2></div>
+<p><b>Objetivo.</b> Trocar só o tamanho do modelo e decidir pela regra: entre os que passam, o mais barato.</p>
+<ol class="passos"><li><div><p>Rode a medição do ato 2: o mesmo comando, com o modelo grande.</p><pre>python medir.py --caso ../casos/fila-clara --modelo openai/gpt-oss-120b</pre></div></li><li><div><p>Confira, na linha Prompt dos dois resumos, que a versão do prompt é a mesma.</p></div></li><li><div><p>Monte uma tabela com uma coluna por modelo e as linhas acerto, acerto nas difíceis, formato válido, latência mediana e custo de 1.000 chamadas.</p></div></li><li><div><p>Marque passa ou não passa em cada coluna e escolha o mais barato entre os que passam.</p></div></li></ol>
+<div class="quadro"><span class="rot">O que observar</span><ul><li><span>Se a diferença de acerto for de uma ou duas entradas, leia o aviso de amostra pequena antes de concluir.</span></li><li><span>Compare os tokens médios de saída antes do custo: nos modelos de raciocínio, os tokens de raciocínio podem contar como saída.</span></li><li><span>O custo só compara modelos que passaram no critério.</span></li></ul></div>
+<div class="quadro"><span class="rot">Saída registrada</span><p>Ainda não há saída registrada do ato 2: ela entra depois do ensaio do professor. Até lá, compare a sua execução com a demonstração da aula, campo a campo.</p></div>
+<div class="quadro aviso"><span class="rot">Plano B</span><ul><li><span>Sem chave da Groq: rode o comando do ato 2 com <code>--provedor gemini</code> e, em <code>--modelo</code>, o nome que o console do Google AI Studio mostra. O resultado é execução real, em outro provedor.</span></li><li><span>Sem nenhuma API: se <code>gravacoes/LEIA-ME.md</code> listar a gravação do ato 2, acrescente <code>--gravado ../gravacoes/&lt;arquivo&gt;.jsonl</code> ao comando. O resultado é reprodução de gravação.</span></li><li><span>Com a pasta <code>gravacoes/</code> vazia: rode o ato 2 com <code>--provedor simulado</code> só para conferir o caminho e os arquivos. A simulação devolve a resposta esperada e não mede modelo: o número do modelo fica N/D.</span></li><li><span>Erro 429 no ato 2: espere 1 minuto e rode de novo com <code>--pausa 6</code>.</span></li></ul></div>
+<div class="quadro certo"><span class="rot">Está pronto quando</span><p>A tabela tem os dois modelos nas cinco medidas, com passa ou não passa, e uma frase nomeia o modelo escolhido e o motivo.</p></div>
+<div class="quadro marca"><span class="rot">Para ir além</span><p>Rode o modelo escolhido com <code>--repeticoes 2</code> e conte quantas entradas mudaram de resposta.</p></div>
+</section>
+<section class="pratica">
+<div class="cab-pratica"><h2>Prática 3 · Dois modelos em outro caso</h2></div>
+<p><b>Objetivo.</b> Repetir a comparação num caso que não é o do seu trio, com o critério escrito antes.</p>
+<ol class="passos"><li><div><p>Escolha um caso de <code>casos/</code> diferente do caso do seu trio e leia no README o volume, o tempo de resposta e o custo do erro.</p><p class="obs">A mesma comparação numa tarefa sua é a Atividade 1, que vale nota. Aqui o treino usa um caso pronto.</p></div></li><li><div><p>Escreva o critério, com data e hora: acerto mínimo, campos que contam e latência máxima.</p></div></li><li><div><p>Meça os dois modelos nas 5 primeiras entradas, com o mesmo prompt.</p><pre>python medir.py --caso ../casos/&lt;pasta-do-caso&gt; --modelo openai/gpt-oss-20b --limite 5
+python medir.py --caso ../casos/&lt;pasta-do-caso&gt; --modelo openai/gpt-oss-120b --limite 5</pre></div></li><li><div><p>Preencha uma matriz curta: um modelo por coluna, os critérios nas linhas, a escolha e uma condição de revisão.</p></div></li></ol>
+<div class="quadro"><span class="rot">O que observar</span><ul><li><span>Se o critério exige só alguns campos, use <code>--campos</code> para contar o acerto só neles.</span></li><li><span>Com 5 entradas, a amostra é ainda menor: a matriz serve de treino, não de decisão.</span></li><li><span>A condição de revisão é um fato que alguém consegue conferir, como o desligamento anunciado do modelo.</span></li></ul></div>
+
+<div class="quadro aviso"><span class="rot">Plano B</span><ul><li><span>Sem chave da Groq na prática 3: meça com <code>--provedor gemini</code> e dois modelos de tamanhos diferentes que o console do Google AI Studio mostra.</span></li><li><span>Erro 429 na prática 3: espere 1 minuto e rode de novo com <code>--pausa 6</code>.</span></li><li><span>Sem nenhuma API na prática 3: escreva o critério mesmo assim e preencha a matriz com N/D e o motivo.</span></li></ul></div>
+<div class="quadro certo"><span class="rot">Está pronto quando</span><p>A matriz tem o critério com hora anterior às medições, os dois modelos medidos com a mesma versão de prompt, a escolha e uma condição de revisão.</p></div>
+
+</section>
+<section class="secao"><h2>Autoavaliação</h2>
+<p>Marque o que você já consegue fazer sem consultar o material. O que ficar em branco indica o conceito para reler.</p>
+<ul class="checklist"><li><span>Consigo eliminar candidatos pelas restrições do caso antes de medir qualquer um.</span></li><li><span>Consigo dizer quem recebe o dado quando o modelo roda por API, em nuvem gerenciada ou na máquina local.</span></li><li><span>Consigo explicar por que um ranking público monta a lista curta, mas não decide.</span></li><li><span>Consigo escrever um critério de aceite com limites antes da medição.</span></li><li><span>Consigo dizer quando uma cascata economiza e qual erro ela não pega.</span></li><li><span>Consigo registrar o identificador exato do modelo e uma condição de revisão que alguém confere.</span></li></ul>
+<h2>Respostas das perguntas</h2><div class="resp"><p><b>1. Na Central de Serviços da Atlântico, que restrição pode tirar um provedor externo da lista antes de qualquer medição?</b><br>A política de segurança: chamado de segurança não vai a provedor externo sem anonimização. Ou o desenho anonimiza antes da chamada, ou esses chamados ficam com um modelo que roda dentro da empresa.</p><p><b>2. A turma usa o gpt-oss pela Groq. O texto das entradas de teste sai da máquina de quem roda a medição?</b><br>Sim. A chamada vai à API da Groq, que recebe o texto. Por isso os casos são fictícios e nenhuma prática usa dado do empregador.</p><p><b>3. Um modelo lidera um ranking público de raciocínio. O que isso garante na triagem da Fila Clara?</b><br>Nada sobre as regras da Fila Clara. O ranking justifica pôr o modelo na lista curta; só a medição nas 15 entradas diz se ele passa no critério.</p><p><b>4. Num exemplo hipotético, o critério pede 12 de 15. O modelo pequeno faz 12 e o grande faz 14. Qual eu escolho?</b><br>Os dois passam, então custo e latência desempatam, e o pequeno custa a metade por token. Como o pequeno ficou na borda do critério, eu repito a medição antes de fechar.</p><p><b>5. Nos comprovantes, alguns textos chegam com OCR ruim, como &quot;C0MPR0VANTE PlX&quot;. Como um roteamento por dificuldade trata esses textos?</b><br>Uma regra procura sinais de OCR ruim, como dígitos misturados com letras, e manda esses textos ao grande. A escolha vem antes da chamada: nenhum texto paga duas.</p><p><b>6. Qual condição de revisão serve para a escolha de modelo da Fila Clara?</b><br>Um fato que dá para observar: a Groq anuncia o desligamento do gpt-oss-20b, o preço público muda ou uma versão nova do prompt entra em uso. &quot;Quando surgir um modelo melhor&quot; não serve, porque não tem data nem sinal que alguém consiga conferir.</p></div>
+<h2>Para ler depois</h2><ul><li>Chen, Zaharia e Zou, “FrugalGPT” (2023): a cascata que manda ao modelo caro só o que o barato não resolve. <a href="https://arxiv.org/abs/2305.05176">https://arxiv.org/abs/2305.05176</a></li><li>Ong et al., “RouteLLM: Learning to Route LLMs with Preference Data” (2024): um roteador que escolhe entre modelo forte e fraco antes da chamada. <a href="https://arxiv.org/abs/2406.18665">https://arxiv.org/abs/2406.18665</a></li><li>Groq, modelos e preços: o identificador exato, a janela de contexto e o preço por token de cada modelo. <a href="https://console.groq.com/docs/models">https://console.groq.com/docs/models</a></li></ul>
+</section></main></body></html>

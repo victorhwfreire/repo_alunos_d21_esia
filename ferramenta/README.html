@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ferramenta da D2.1 · D2.1</title><link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../material.css">
+<style>:root{--accent:#e2231a;--accent-soft:#ff5a4d}</style></head><body><main>
+<header class="hero"><div class="kicker">CESAR School · Pós-graduação · 2026</div><h1>Ferramenta da D2.1</h1><p class="sub">D2.1 · Arquitetura de Aplicações com LLMs</p></header>
+<section class="secao"><p>Python 3.9 ou mais novo, só biblioteca padrão. Rode os comandos dentro desta pasta. A configuração da chave está no <a href="../guia-ambiente.html">guia do ambiente</a>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>Para que serve</th>
+<th>Aula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>medir.py</code></td>
+<td>roda as entradas de um caso num modelo e mede acerto, formato, latência, tokens e custo estimado</td>
+<td>3 e 4</td>
+</tr>
+<tr>
+<td><code>triagem.py</code></td>
+<td>esqueleto de aplicação da Fila Clara, com falhas injetáveis e registro de cada chamada</td>
+<td>1, 5 e 6</td>
+</tr>
+<tr>
+<td><code>llm.py</code></td>
+<td>cliente das APIs compatíveis com a da OpenAI (Groq e Google AI Studio)</td>
+<td>todas</td>
+</tr>
+<tr>
+<td><code>validar.py</code></td>
+<td>confere a saída contra <code>campos.json</code> e compara com a resposta esperada</td>
+<td>todas</td>
+</tr>
+<tr>
+<td><code>precos.json</code></td>
+<td>preço público por 1 milhão de tokens, com data e fonte</td>
+<td>3 e 4</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="medir-um-modelo">Medir um modelo</h2>
+<pre><code class="language-text">python medir.py --caso ../casos/caso-1-ouvidoria --modelo openai/gpt-oss-20b
+python medir.py --caso ../casos/caso-1-ouvidoria --modelo openai/gpt-oss-120b
+</code></pre>
+<p>Cada medição grava três arquivos em <code>resultados/</code>: <code>.md</code> (resumo), <code>.csv</code> (uma linha por entrada) e <code>.jsonl</code> (respostas brutas). Opções úteis:</p>
+<ul>
+<li><code>--prompt meu-prompt.md</code>: usa outro prompt no lugar do <code>prompt.md</code> do caso;</li>
+<li><code>--campos tipo,urgente</code>: conta acerto só nesses campos;</li>
+<li><code>--repeticoes 2</code>: roda cada entrada duas vezes, para ver a variação;</li>
+<li><code>--limite 5</code>: roda só as 5 primeiras entradas;</li>
+<li><code>--gravado resultados/arquivo.jsonl</code>: reproduz uma execução anterior sem chamar a API;</li>
+<li><code>--provedor simulado</code>: testa o caminho sem rede. A resposta simulada é a esperada: não mede modelo.</li>
+</ul>
+<h2 id="rodar-o-esqueleto-de-aplicacao">Rodar o esqueleto de aplicação</h2>
+<pre><code class="language-text">python triagem.py &quot;Vazamento de gás perto da bancada 4 do Laboratório!&quot; --tratamento sem --falha saida-invalida
+python triagem.py &quot;Vazamento de gás perto da bancada 4 do Laboratório!&quot; --tratamento com --falha saida-invalida --zerar-disjuntor
+</code></pre>
+<p>Falhas injetáveis: <code>indisponivel</code>, <code>limite</code>, <code>lenta</code>, <code>saida-invalida</code> e <code>errada</code>. O padrão é o provedor simulado; acrescente <code>--provedor groq</code> para chamar a API. Cada execução acrescenta uma linha em <code>resultados/registro.jsonl</code>.</p>
+<p>Não guarde a chave de API em nenhum arquivo desta pasta.</p></section><footer>D2.1 · Victor Hugo Wanderley Freire · CESAR School · Material didático em português brasileiro.</footer>
+</main></body></html>

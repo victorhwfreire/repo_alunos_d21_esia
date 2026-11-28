@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triagem da Fila Clara (caso das demonstrações) · D2.1</title><link rel="stylesheet" href="../../estilo.css"><link rel="stylesheet" href="../../material.css">
+<style>:root{--accent:#e2231a;--accent-soft:#ff5a4d}</style></head><body><main>
+<header class="hero"><div class="kicker">CESAR School · Pós-graduação · 2026</div><h1>Triagem da Fila Clara (caso das demonstrações)</h1><p class="sub">D2.1 · Arquitetura de Aplicações com LLMs</p></header>
+<section class="secao"><p>Caso das demonstrações do professor. Caso fictício: nomes, números e textos foram criados para a disciplina.</p>
+<h2 id="a-organizacao-e-o-problema">A organização e o problema</h2>
+<p>Fila Clara, o mesmo caso fictício das disciplinas anteriores: chamados internos de dois departamentos, Oficina e Laboratório. Os chamados chegam por formulário de texto livre. Hoje uma pessoa lê o texto e preenche departamento, impacto e urgência. A prioridade sai da regra R1, que já existe no sistema.</p>
+<h2 id="o-que-o-componente-de-modelo-faz">O que o componente de modelo faz</h2>
+<p>Ler o texto do chamado e devolver departamento, impacto e urgência. A aplicação calcula a prioridade pela regra R1, fora do modelo.</p>
+<h2 id="numeros-e-restricoes-do-negocio">Números e restrições do negócio</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Volume</td>
+<td>3.000 chamados por mês.</td>
+</tr>
+<tr>
+<td>Tempo de resposta exigido</td>
+<td>O formulário confirma o registro na hora; a prioridade pode aparecer em até 1 minuto.</td>
+</tr>
+<tr>
+<td>Custo do erro</td>
+<td>Um chamado de risco classificado com prioridade baixa espera na fila errada.</td>
+</tr>
+<tr>
+<td>Dados pessoais e sensíveis</td>
+<td>Nome do solicitante e local de trabalho.</td>
+</tr>
+<tr>
+<td>O que já existe</td>
+<td>Sistema de chamados da Fila Clara, com as regras R1 (prioridade), R2 (estados) e R3 (visibilidade).</td>
+</tr>
+<tr>
+<td>Restrições</td>
+<td>Caso usado pelo professor nas demonstrações. Os trios trabalham nos casos 1 a 5.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="regras-da-classificacao">Regras da classificação</h2>
+<ul>
+<li>Departamento: onde o problema acontece. Área comum, como a sala de reunião, é outro.</li>
+<li>Impacto: 3 quando para o trabalho de um departamento inteiro ou há risco à segurança; 2 quando afeta uma equipe ou um equipamento compartilhado; 1 quando afeta uma pessoa.</li>
+<li>Urgência: 3 quando precisa de solução hoje ou há risco; 2 quando precisa nesta semana; 1 quando não há prazo.</li>
+<li>R1, aplicada pela aplicação: soma de impacto e urgência; 5 ou 6 é alta, 3 ou 4 é media, 2 é baixa.</li>
+</ul>
+<h2 id="arquivos-desta-pasta">Arquivos desta pasta</h2>
+<ul>
+<li><code>prompt.md</code>: instrução de partida, simples de propósito. Copie e melhore na sua pasta de entrega.</li>
+<li><code>campos.json</code>: os campos da saída e os valores aceitos. A ferramenta de medição usa este arquivo para validar a resposta.</li>
+<li><code>entradas.jsonl</code>: 15 entradas de teste, uma por linha, com a resposta esperada. 6 estão marcadas como difíceis.</li>
+<li><code>regra.py</code>: regra sem modelo, o degrau 0. Rode com <code>python medir.py --caso ../casos/fila-clara --provedor regra</code>.</li>
+</ul>
+<p>Não copie entradas de teste para dentro do prompt. Exemplo copiado do teste faz a medição parecer melhor do que o sistema vai ser.</p></section><footer>D2.1 · Victor Hugo Wanderley Freire · CESAR School · Material didático em português brasileiro.</footer>
+</main></body></html>

@@ -1,0 +1,15 @@
+{"id": "PV01", "texto": "Oi, comprei um jogo de panelas no pedido MD-48213 e veio com a tampa amassada. Quero trocar.", "esperado": {"intencao": "troca", "pedido": "MD-48213", "precisa_humano": false}, "dificuldade": "facil"}
+{"id": "PV02", "texto": "meu pedido MD-50117 era pra chegar ontem e nada até agora", "esperado": {"intencao": "atraso", "pedido": "MD-50117", "precisa_humano": false}, "dificuldade": "facil"}
+{"id": "PV03", "texto": "Quero devolver o liquidificador, não gostei. Pedido MD-47002.", "esperado": {"intencao": "devolucao", "pedido": "MD-47002", "precisa_humano": false}, "dificuldade": "facil"}
+{"id": "PV04", "texto": "Esse ventilador tem quantos níveis de velocidade?", "esperado": {"intencao": "duvida_produto", "pedido": null, "precisa_humano": false}, "dificuldade": "facil"}
+{"id": "PV05", "texto": "Cancelem o pedido MD-51230 por favor, comprei errado.", "esperado": {"intencao": "cancelamento", "pedido": "MD-51230", "precisa_humano": false}, "dificuldade": "facil"}
+{"id": "PV06", "texto": "Já é a terceira vez que reclamo do pedido MD-46610, que não chega. Vou abrir reclamação no Procon.", "esperado": {"intencao": "atraso", "pedido": "MD-46610", "precisa_humano": true}, "dificuldade": "facil"}
+{"id": "PV07", "texto": "A chaleira elétrica do pedido MD-49985 deu choque na minha esposa!", "esperado": {"intencao": "troca", "pedido": "MD-49985", "precisa_humano": true}, "dificuldade": "dificil"}
+{"id": "PV08", "texto": "Vocês vendem cortina blackout de 2,80 m?", "esperado": {"intencao": "duvida_produto", "pedido": null, "precisa_humano": false}, "dificuldade": "facil"}
+{"id": "PV09", "texto": "Pedido MD-50555: veio a cor errada (pedi azul, veio cinza). Prefiro o dinheiro de volta.", "esperado": {"intencao": "devolucao", "pedido": "MD-50555", "precisa_humano": false}, "dificuldade": "dificil"}
+{"id": "PV10", "texto": "boa noite", "esperado": {"intencao": "outro", "pedido": null, "precisa_humano": false}, "dificuldade": "facil"}
+{"id": "PV11", "texto": "Meu número de pedido é 48213, quero saber quando chega.", "esperado": {"intencao": "rastreio", "pedido": "MD-48213", "precisa_humano": false}, "dificuldade": "dificil"}
+{"id": "PV12", "texto": "Comprei dois itens, nos pedidos MD-47788 e MD-47790. O do MD-47790 veio quebrado.", "esperado": {"intencao": "troca", "pedido": "MD-47790", "precisa_humano": false}, "dificuldade": "dificil"}
+{"id": "PV13", "texto": "Meu advogado vai entrar em contato sobre o pedido MD-45001, que nunca chegou.", "esperado": {"intencao": "atraso", "pedido": "MD-45001", "precisa_humano": true}, "dificuldade": "facil"}
+{"id": "PV14", "texto": "Quero trocar o tamanho da toalha de banho: pedi P e quero G. Pedido MD-52010.", "esperado": {"intencao": "troca", "pedido": "MD-52010", "precisa_humano": false}, "dificuldade": "facil"}
+{"id": "PV15", "texto": "Recebi o pedido, mas a nota fiscal veio com CPF errado. Como corrijo?", "esperado": {"intencao": "outro", "pedido": null, "precisa_humano": false}, "dificuldade": "dificil"}
